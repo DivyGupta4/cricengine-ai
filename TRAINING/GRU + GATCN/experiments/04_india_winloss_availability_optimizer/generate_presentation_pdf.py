@@ -33,7 +33,7 @@ class NumberedCanvas(canvas.Canvas):
         self.setFillColor(colors.HexColor("#555555"))
         if self._pageNumber > 1:
             self.drawString(54, 755, "CricEngine AI: Neural Player Rating & Constrained Selection Optimizer")
-            self.drawRightString(558, 755, "Technical Report — Experiment 4")
+            self.drawRightString(558, 755, "Technical Report — Experiments 3, 4 & 5")
             self.setStrokeColor(colors.HexColor("#CCCCCC"))
             self.setLineWidth(0.5)
             self.line(54, 747, 558, 747)
@@ -48,10 +48,15 @@ class NumberedCanvas(canvas.Canvas):
 def build_pdf():
     script_dir = os.path.dirname(os.path.abspath(__file__))
     results_dir = os.path.join(script_dir, "results")
+    exp5_dir = os.path.abspath(os.path.join(script_dir, "..", "05_scaled_bipartite_gru_gatcn"))
+    exp5_results_dir = os.path.join(exp5_dir, "results")
     json_path = os.path.join(results_dir, "winloss_availability_benchmark.json")
+    exp5_json_path = os.path.join(exp5_results_dir, "exp5_evaluation_results.json")
 
     with open(json_path, "r") as f:
         data = json.load(f) if os.path.exists(json_path) else {}
+    with open(exp5_json_path, "r") as f:
+        exp5 = json.load(f) if os.path.exists(exp5_json_path) else {}
 
     pdf_path = os.path.join(script_dir, "CRICENGINE_AI_TECHNICAL_REPORT.pdf")
     doc = SimpleDocTemplate(
@@ -92,17 +97,20 @@ def build_pdf():
     # ---------------------------------------------------------
     # HEADER & EXECUTIVE SUMMARY
     # ---------------------------------------------------------
-    story.append(Paragraph("CRICENGINE AI: NEURAL PLAYER RATING & CONSTRAINED PLAYING XI OPTIMIZER", title_style))
-    story.append(Paragraph("<b>Technical Report: Experiment 4 — Win/Loss Stratification & Availability-Constrained Selection</b><br/>Multi-Format GRU + GATCN Spatio-Temporal Graph Architecture & MILP Optimization", subtitle_style))
+    story.append(Paragraph("CRICENGINE AI: NEURAL PLAYER RATING & CONSTRAINED SELECTION OPTIMIZER", title_style))
+    story.append(Paragraph("<b>Technical Report: Experiments 3, 4 &amp; 5 — Bipartite Spatio-Temporal GRU + GATCN &amp; MILP Selection</b><br/>End-to-End Architecture, Exact Numerical Walkthroughs, Format-Wise Tolerance Accuracy &amp; Indian Squad/XI Evaluation", subtitle_style))
     story.append(HRFlowable(width="100%", thickness=2, color=c_primary, spaceBefore=2, spaceAfter=8))
 
     sum_data = data.get("overall_summary", {})
     wl_data = data.get("win_vs_loss_analysis", {})
     fmt_data = data.get("format_summary", {})
+    e5_reg = exp5.get("regression_by_format", {})
+    e5_sel = exp5.get("selection_overall", {})
+    e5_fmt = exp5.get("selection_by_format", {})
 
     exec_html = f"""
     <b>Executive Summary:</b><br/>
-    CricEngine AI predicts single-match batting runs and bowling wickets for every player in a fixture using a Multi-Format GRU + GATCN neural network trained on <b>6,090 international & franchise matches (&lt;2023)</b>, then selects the optimal 11-player Indian team via Mixed-Integer Linear Programming (MILP). Across <b>130 Indian National Team fixtures (2024–2026)</b>, incorporating point-in-time squad availability lifts team agreement from <b>{sum_data.get('unconstrained_mean_agreement', 25.66):.2f}%</b> (unfiltered pool) to <b>{sum_data.get('squad_constrained_mean_agreement', 69.65):.2f}%</b> (<b>~7.7 / 11 players</b>). Stratified within every individual format, model agreement is higher in Indian Wins than Losses (Test: <b>75.5% vs 74.4%</b>, ODI: <b>84.2% vs 83.6%</b>, T20I: <b>63.8% vs 59.4%</b>).
+    CricEngine AI operates in two decoupled stages: <b>Stage 1 (Neural Prediction)</b> forecasts single-match batting runs, bowling wickets, and match impact using a Multi-Format GRU + GATCN trained strictly on matches before 2023 (<b>6,090 matches</b>); <b>Stage 2 (Post-Training Optimization)</b> selects a tactical <b>15-player Touring Squad</b> (Settings A &amp; C) or <b>11-player Playing XI</b> (Setting B) using pair synergy and SciPy HiGHS MILP under standard BCCI rules. Upgrading from Experiment 3 (<i>92,979 params, complete graph, Softplus output</i>) to <b>Experiment 5</b> (<i>259,811 params, true opponent-only bipartite graph, unclipped linear heads, supervised rating_head</i>) drops <b>Runs MAE from 16.55 → {e5_reg.get('Overall', {}).get('runs_mae', 12.09):.2f}</b> (jumping <b>±10 runs tolerance accuracy from 24.7% → {e5_reg.get('Overall', {}).get('runs_acc_pm10', 59.14):.1f}%</b>) and <b>Wickets MAE from 0.775 → {e5_reg.get('Overall', {}).get('wkts_mae', 0.520):.3f}</b> (<b>±0.5 wickets accuracy 16.9% → {e5_reg.get('Overall', {}).get('wkts_acc_pm05', 63.41):.1f}%</b>). Across <b>130 India fixtures (2024–2026)</b>, Experiment 5 achieves <b>{e5_sel.get('set_b_mean', 70.00):.2f}% ± {e5_sel.get('set_b_std', 14.66):.2f}%</b> XI agreement (ODI: <b>{e5_fmt.get('ODI', {}).get('set_b_mean', 80.42):.1f}%</b>, Test: <b>{e5_fmt.get('Test', {}).get('set_b_mean', 73.74):.1f}%</b>) and <b>{e5_sel.get('set_c_mean', 43.53):.2f}% ± {e5_sel.get('set_c_std', 12.93):.2f}%</b> 15-man squad overlap.
     """
     exec_box = Table([[Paragraph(exec_html, body_style)]], colWidths=[504])
     exec_box.setStyle(TableStyle([('BACKGROUND', (0, 0), (-1, -1), c_bg_light), ('BOX', (0, 0), (-1, -1), 1, c_secondary), ('PADDING', (0, 0), (-1, -1), 6)]))
@@ -173,26 +181,26 @@ def build_pdf():
         body_style
     ))
 
-    story.append(Paragraph("<b>B. Worked Example of Multi-Format GRU + GATCN (Virat Kohli vs Mitchell Starc in an ODI):</b>", h2_style))
+    story.append(Paragraph("<b>B. Real Dataset Walkthrough: Match 1478904 (India vs Australia ODI, 2025-10-19) — Kohli vs Starc:</b>", h2_style))
     gru_gat_ex = """
-    <b>Step 1 — Trailing History Sequence (x_i):</b> Look up Kohli's last <i>L = 5</i> matches before match day (each match has 16 Z-scored numbers), giving a <b>5 × 16</b> table.<br/>
-    <b>Step 2 — Attach Format Tag (e_fmt):</b> Look up the learned 16-number vector for <i>ODI (index=1)</i> and append it to every row of Kohli's table → now <b>5 × 32</b>. This warns the network: "Interpret 45 off 30 balls under ODI rules, not Test or T20."<br/>
-    <b>Step 3 — Temporal GRU (h_i):</b> The GRU reads Match 1 → Match 2 → Match 3 → Match 4 → Match 5 in order, updating a 64-number memory vector (forgetting stale form, keeping recent momentum). Output <i>h_Kohli ∈ R^64</i> summarizes Kohli's standalone form.<br/>
-    <b>Step 4 — Graph Attention GATCN (α_ij and h'_i):</b> All 22 match players become connected nodes in a graph. GATCN computes an attention score <b>α_(Kohli, Starc)</b> (how strongly Starc's left-arm pace profile interacts with Kohli's form), and mixes opponent/teammate vectors into <b>h'_Kohli = Σ_j α_(Kohli,j) W h_j</b>. Now Kohli's representation knows WHO he is facing today!<br/>
-    <b>Step 5 — Output Heads:</b> Two small neural layers read <i>h'_Kohli</i> to predict <b>pred_runs_z</b> and <b>pred_wkts_z</b> for this single match. Note: Although <i>model.py</i> also has a <i>rating_head</i> layer, <i>train_full.py</i> only supervised <i>batting_head</i> and <i>bowling_head</i>; therefore, Experiment 4 scores players using the trained cricket match-equity score <b>Value = pred_runs_raw + 20 × pred_wkts_raw</b> (since 1 wicket ≈ 20 runs).
+    <b>Step 1 — Trailing History Sequence (x_i):</b> Look up Virat Kohli's last <i>L = 5</i> matches before 2025-10-19 (each has 16 Z-scored features), forming a <b>5 × 16</b> matrix.<br/>
+    <b>Step 2 — Format Embedding Lookup (e_fmt):</b> During <i>__init__</i>, PyTorch initializes a learnable <b>3 × 16</b> (Exp 3) or <b>3 × 32</b> (Exp 5) weight table (row 0 = Test, 1 = ODI, 2 = T20). Every batch during training, gradients update these numbers via backpropagation so the table learns format rules; during inference, they are frozen constants. Appending row 1 (ODI) to each row turns 5 × 16 → <b>5 × 32</b>.<br/>
+    <b>Step 3 — Temporal GRU (h_i):</b> Reads Match 1 → 5 sequentially into a 64-dim vector (Exp 3) → <i>node_proj(gru_norm(h_n[-1]))</i> yields <b>h[Kohli][:5] = [0.0000, 0.0000, 0.2735, 2.6120, 2.5432]</b>.<br/>
+    <b>Step 4 — GATCN Weight Calculation (Where α_ij Comes From):</b> Every GATConv head holds learned matrices <i>W</i>, <i>att_src</i>, and <i>att_dst</i>. On Match 1478904:<br/>
+    &nbsp;&nbsp;• Transformed vectors (Head 0): <i>(W·h[Starc])[:5] = [-1.3717, 1.4227, -1.2950, -1.6608, 0.6569]</i> and <i>(W·h[Kohli])[:5] = [-0.8606, 1.1166, 2.3787, -2.2449, 0.0084]</i>.<br/>
+    &nbsp;&nbsp;• Raw edge score: <i>e(Starc → Kohli) = LeakyReLU(att_src·(W h[Starc]) + att_dst·(W h[Kohli])) = <b>-1.3611</b></i>.<br/>
+    &nbsp;&nbsp;• Softmax across Kohli's incoming neighbors: <i>α(Starc → Kohli, Head 0) = <b>0.0357</b></i> (mean across 4 heads: <i>0.0465</i>; top Australian opponents were Ellis 0.0841, Hazlewood 0.0806, Connolly 0.0777).<br/>
+    &nbsp;&nbsp;• Why Exp 5 switched to a <b>True Bipartite Graph</b>: Exp 3 used all 22 × 22 pairs (including teammates like Sundar 0.1065); Exp 5 restricts edges strictly to opposing teams (<i>p_teams[:, None] != p_teams[None, :]</i>) plus self-loops so GATCN focuses purely on batter-vs-bowler matchups.<br/>
+    <b>Step 5 — Output Prediction (batting_head):</b> Updated <i>emb[Kohli][:6] = [-0.6926, 0.5499, -0.6353, 1.8036, -0.4962, 0.2077]</i> → 32-dim ReLU hidden layer <i>[0.9511, 0.4876, 0.0, 1.2122, 0.0, 1.2018]</i> → linear score <i>-0.4110</i> → Exp 3 Softplus Z-score <b>+0.5086</b> → unstandardized: <b>0.5086 × 27.27 + 17.40 = 31.27 predicted runs</b>.
     """
     story.append(Paragraph(gru_gat_ex, body_style))
 
-    story.append(Paragraph("<b>C. Worked Example of Synergy Matrix S_ij, MILP &amp; McCormick Linearization:</b>", h2_style))
+    story.append(Paragraph("<b>C. Stage 2 (Strictly Post-Training): Human-Constrained Synergy Matrix S_ij &amp; MILP:</b>", h2_style))
     milp_ex = """
-    <b>1. Pairwise Synergy (S_ij):</b> Consider two pairs:<br/>
-    &nbsp;&nbsp;• <i>Yashasvi Jaiswal (LHB) + Rohit Sharma (RHB):</i> Neural cosine similarity (0.72) + Left-Right batting bonus (<b>+0.50</b>) = <b>1.22</b>.<br/>
-    &nbsp;&nbsp;• <i>Jasprit Bumrah (PACE) + Kuldeep Yadav (SPIN):</i> Neural cosine similarity (0.65) + Pace-Spin attack bonus (<b>+0.50</b>) = <b>1.15</b>.<br/>
-    <b>2. MILP Objective &amp; Constraints:</b> Suppose we have 17 squad players (N=17). Each player gets a binary switch <i>z_i ∈ {0, 1}</i> (1 = in XI). We maximize <b>Σ R_i z_i + 0.35 Σ_(i&lt;j) 2 S_ij w_ij</b> subject to: Σ z_i = 11; Keepers ≥ 1; Frontline Bowlers ≥ 3; Bowling Options ≥ 5; Pace ≥ 3 (4 in Tests); Spin ≥ 2 (1 in Tests); Batters/AR/WK ≥ 6.<br/>
-    <b>3. Why McCormick Linearization Works (Numerical Proof):</b> We only earn bonus <i>S_(Bumrah, Kuldeep)</i> when BOTH play (<i>w_ij = z_i × z_j</i>). Linear solvers cannot multiply variables, so we add 3 linear rules:<br/>
-    &nbsp;&nbsp;• <i>Rule 1: w_ij ≤ z_i</i> &nbsp;&nbsp;|&nbsp;&nbsp; <i>Rule 2: w_ij ≤ z_j</i> &nbsp;&nbsp;|&nbsp;&nbsp; <i>Rule 3: w_ij ≥ z_i + z_j - 1</i><br/>
-    <b>Case A (Bumrah=1, Kuldeep=0):</b> Rule 2 forces <i>w_ij ≤ 0</i> → <i>w_ij = 0</i> (no bonus).<br/>
-    <b>Case B (Bumrah=1, Kuldeep=1):</b> Rules 1–2 give <i>w_ij ≤ 1</i>, Rule 3 gives <i>w_ij ≥ 1 + 1 - 1 = 1</i> → forces <b>w_ij = 1</b> (synergy bonus earned!).
+    <b>Training vs Selection Separation:</b> Synergy matrices and MILP constraints do <b>NOT</b> run inside neural network training. Neural training only minimizes run/wicket/rating prediction error. Only at final selection time does a human (or standard BCCI ruleset) specify pool constraints and squad size (<b>15-man Squad</b> for Settings A/C; <b>11-man XI</b> for Setting B).<br/>
+    <b>1. Pairwise Synergy (S_ij):</b> Computed post-prediction as <i>S_ij = cos(emb_i, emb_j) + 0.5·I(LHB≠RHB) + 0.5·I(Pace &amp; Spin)</i>. Example bonuses:<br/>
+    &nbsp;&nbsp;• <i>Jaiswal (LHB) + Rohit (RHB):</i> <b>+0.50</b> left-right opening pair bonus. &nbsp;|&nbsp; <i>Bumrah (PACE) + Kuldeep (SPIN):</i> <b>+0.50</b> pace-spin pairing bonus.<br/>
+    <b>2. MILP Objective &amp; McCormick Linearization:</b> Each candidate <i>i</i> has binary switch <i>z_i ∈ {0, 1}</i> maximizing <i>Σ R_i z_i + 0.35 Σ_(i&lt;j) 2 S_ij w_ij</i> subject to BCCI quotas (e.g. for 11-man XI: WK ≥ 1, Frontline Bowlers ≥ 3, Bowling Options ≥ 5, Pace ≥ 3 [4 Test], Spin ≥ 2 [1 Test], Batters ≥ 6; scaled proportionally for 15-man Squads: Batters ≥ 8, WK ≥ 2, Frontline Bowlers ≥ 4, Bowling Options ≥ 7). Helper variable <i>w_ij</i> enforces <i>w_ij = z_i × z_j</i> linearly via <i>w_ij ≤ z_i</i>, <i>w_ij ≤ z_j</i>, and <i>w_ij ≥ z_i + z_j - 1</i>.
     """
     story.append(Paragraph(milp_ex, body_style))
 
@@ -235,64 +243,75 @@ def build_pdf():
     story.append(Paragraph(fig1_explain, body_style))
 
     # ---------------------------------------------------------
-    # 5. CANDIDATE POOL REGIMES & WIN/LOSS BENCHMARK
+    # 5. CANDIDATE POOL REGIMES (15-MAN SQUAD & 11-MAN XI) + EXP 5 SCALED BIPARTITE
     # ---------------------------------------------------------
     story.append(PageBreak())
-    story.append(Paragraph("5. India Candidate Pool Regimes &amp; Win/Loss Benchmark (130 Matches)", h1_style))
+    story.append(Paragraph("5. India 15-Man Squad / 11-Man XI Benchmark &amp; Exp 5 Scaled Bipartite Results", h1_style))
     story.append(Paragraph(
-        "Out of the <b>1,628 Indian cricketers</b> across the full 2001–2026 database (which includes domestic SMAT/IPL and retired players), exactly <b>92 players</b> played for the Indian National Team between 2021 and 2026 (45 in Tests, 60 in ODIs, 70 in T20Is). To evaluate how real-world constraints affect team matching across the <b>130 India test matches (2024–2026)</b>, we compared three candidate pools scored by the trained model's point-in-time match-value (<i>pred_runs + 20 × pred_wkts</i>):",
+        "Out of <b>1,628 Indian cricketers</b> in the archive, <b>92 players</b> represented India in 2021–2026. Settings A &amp; C select a <b>15-player Touring Squad</b> evaluated against the real India series squad (+ Starting XI coverage), while Setting B selects the <b>11-player Playing XI</b> from the touring squad across all <b>130 India matches (2024–2026)</b>. Values report <b>Mean ± Std Dev</b>:",
         body_style
     ))
 
     regime_rows = [
-        [Paragraph("<b>Method / Regime</b>", table_header), Paragraph("<b>How Pool Is Built &amp; Where Stored</b>", table_header), Paragraph("<b>Overall Match %</b>", table_header), Paragraph("<b>Matched (/11)</b>", table_header)],
-        [Paragraph("<b>Setting A: Active National Pool (Unfiltered)</b>", table_cell), Paragraph("Top 36 role contenders from the 92 active India-capped players (2021–2026) in <i>india_pool.py</i>. Has no injury or format-retirement knowledge.", table_cell), Paragraph(f"<b>{sum_data.get('unconstrained_mean_agreement', 25.66):.2f}%</b>", table_cell), Paragraph(f"{sum_data.get('unconstrained_mean_agreement', 25.66)/100*11:.1f} / 11", table_cell)],
-        [Paragraph("<b>Setting C: Injury &amp; Retirement Filtered</b>", table_cell), Paragraph("Same 36 contenders filtered by <i>is_player_available()</i> in <i>src/india_pool.py</i> (hardcoded BCCI timeline: Shami ankle surgery, Pant recovery, Kohli paternity leave, Hardik Test sabbatical, post-WC24 T20I retirements).", table_cell), Paragraph(f"<b>{sum_data.get('injury_filtered_mean_agreement', 30.70):.2f}%</b>", table_cell), Paragraph(f"{sum_data.get('injury_filtered_mean_agreement', 30.70)/100*11:.1f} / 11", table_cell)],
-        [Paragraph("<b>Setting B: Squad-Constrained (FINALIZED)</b>", table_cell), Paragraph("Strictly the <b>~15–18 touring squad players</b> extracted per series from <i>fact_match_participation</i> (±35-day format window). Accounts for bilateral workload rest &amp; youth tours.", table_cell), Paragraph(f"<b>{sum_data.get('squad_constrained_mean_agreement', 69.65):.2f}%</b>", table_cell), Paragraph(f"<b>{sum_data.get('squad_constrained_mean_agreement', 69.65)/100*11:.1f} / 11</b>", table_cell)],
+        [Paragraph("<b>Selection Regime</b>", table_header), Paragraph("<b>Target Output &amp; Pool Definition</b>", table_header), Paragraph("<b>Exp 4 (Exp 3 Model)</b>", table_header), Paragraph("<b>Exp 5 (Scaled Bipartite)</b>", table_header)],
+        [Paragraph("<b>Setting A: Active National Pool</b>", table_cell), Paragraph("<b>15-Man Squad</b> from top 36 role contenders (no injury/retirement filter).", table_cell), Paragraph(f"{sum_data.get('unconstrained_mean_agreement', 36.28):.2f}% ± {sum_data.get('unconstrained_std_agreement', 13.32):.2f}%<br/>(XI Cov: {sum_data.get('unconstrained_xi_coverage_pct', 34.20):.1f}%)", table_cell), Paragraph(f"<b>{e5_sel.get('set_a_mean', 39.78):.2f}% ± {e5_sel.get('set_a_std', 15.31):.2f}%</b><br/>(XI Cov: {e5_sel.get('set_a_xi_cov', 37.76):.1f}%, ODI <b>{e5_fmt.get('ODI', {}).get('set_a_mean', 50.49):.1f}%</b>)", table_cell)],
+        [Paragraph("<b>Setting C: Injury &amp; Retirement Filtered</b>", table_cell), Paragraph("<b>15-Man Squad</b> after point-in-time medical &amp; post-WC24 retirement filter.", table_cell), Paragraph(f"{sum_data.get('injury_filtered_mean_agreement', 42.52):.2f}% ± {sum_data.get('injury_filtered_std_agreement', 10.23):.2f}%<br/>(XI Cov: {sum_data.get('injury_filtered_xi_coverage_pct', 41.61):.1f}%)", table_cell), Paragraph(f"<b>{e5_sel.get('set_c_mean', 43.53):.2f}% ± {e5_sel.get('set_c_std', 12.93):.2f}%</b><br/>(XI Cov: {e5_sel.get('set_c_xi_cov', 41.89):.1f}%)", table_cell)],
+        [Paragraph("<b>Setting B: Squad-Constrained (XI)</b>", table_cell), Paragraph("<b>11-Man Playing XI</b> chosen strictly from that series' real touring squad.", table_cell), Paragraph(f"{sum_data.get('squad_constrained_mean_agreement', 69.65):.2f}% ± {sum_data.get('squad_constrained_std_agreement', 15.91):.2f}%", table_cell), Paragraph(f"<b>{e5_sel.get('set_b_mean', 70.00):.2f}% ± {e5_sel.get('set_b_std', 14.66):.2f}%</b><br/>(ODI: <b>{e5_fmt.get('ODI', {}).get('set_b_mean', 80.42):.1f}%</b> | Test: <b>{e5_fmt.get('Test', {}).get('set_b_mean', 73.74):.1f}%</b>)", table_cell)],
     ]
-    story.append(make_table(regime_rows, [118, 240, 74, 72]))
+    story.append(make_table(regime_rows, [112, 188, 102, 102]))
     story.append(Spacer(1, 6))
 
-    why_diff_html = """
-    <b>Why Top Players Match Across All 3 Methods, Yet Averages Differ (25.7% vs 30.7% vs 69.7%):</b><br/>
-    With trained value scores, India's top stars (Bumrah, Rohit, Kohli, Pant, Kuldeep, Arshdeep) DO consistently appear at the top of Setting A, C, and B! For example, in the 2024 T20 World Cup opener vs Ireland, Setting A already matched <b>6/11</b> starters (Rohit, Kohli, Pant, Bumrah, Siraj, Arshdeep). Why is Setting A's overall average lower (25.7%) than Setting B (69.7%)? Three concrete reasons:<br/>
-    &nbsp;&nbsp;1. <b>Cross-format &amp; injury overlap in Setting A:</b> Setting A also picked Shami (injured all 2024), plus white-ball stars (Varun, Chahal, KL Rahul) for Tests. Filtering documented injuries/retirements in Setting C immediately raised Test agreement from 35.7% → <b>41.1%</b> and T20 from 17.5% → <b>23.5%</b>.<br/>
-    &nbsp;&nbsp;2. <b>Bilateral Rest &amp; Youngster Rotation:</b> In 2024–2026 bilateral tours (e.g. Zimbabwe/SA T20Is), India rested 6–8 senior stars simultaneously. Only <b>Setting B (Squad-Constrained)</b> knows who actually boarded the plane, jumping agreement to <b>69.65%</b> (<b>84.3%</b> in ODIs, <b>75.4%</b> in Tests).<br/>
-    <b>Finalized Method for Win/Loss Analysis:</b> <b>Setting B (Squad-Constrained)</b> is finalized for Win/Loss stratification because it isolates true <i>selection quality</i> from external medical/rest absences.
-    """
-    story.append(Paragraph(why_diff_html, body_style))
-
-    fmt_rows = [
-        [Paragraph("<b>Format</b>", table_header), Paragraph("<b>Matches (W / L / D)</b>", table_header), Paragraph("<b>Setting A (Unfilt.)</b>", table_header), Paragraph("<b>Setting C (Inj. Filt.)</b>", table_header), Paragraph("<b>Setting B: Wins %</b>", table_header), Paragraph("<b>Setting B: Losses %</b>", table_header)],
+    story.append(Paragraph("<b>Experiment 5 Format-Wise Tolerance Accuracy &amp; Error Across All 50,647 Test Player-Matches:</b>", h2_style))
+    tol_rows = [
+        [Paragraph("<b>Format (N)</b>", table_header), Paragraph("<b>Exp 3 / Exp 5 Runs MAE</b>", table_header), Paragraph("<b>Exp 5 Runs ±10r</b>", table_header), Paragraph("<b>Exp 5 Runs ±15r</b>", table_header), Paragraph("<b>Exp 3 / Exp 5 Wkts MAE</b>", table_header), Paragraph("<b>Exp 5 Wkts ±0.5w</b>", table_header), Paragraph("<b>Exp 5 Wkts ±1.0w</b>", table_header)],
     ]
-    for fmt_name, nr in [("Test", "27 (13W / 11L / 3D)"), ("ODI", "26 (15W / 10L / 1NR)"), ("T20", "77 (56W / 15L / 6NR)")]:
-        fd = fmt_data.get(fmt_name, {})
-        fmt_rows.append([
-            Paragraph(f"<b>{fmt_name}</b>", table_cell),
-            Paragraph(nr, table_cell),
-            Paragraph(f"{fd.get('unconstrained_pct', 0.0):.1f}%", table_cell),
-            Paragraph(f"{fd.get('injury_filtered_pct', 0.0):.1f}%", table_cell),
-            Paragraph(f"<b>{fd.get('wins_agreement_pct', 0.0):.1f}%</b>", table_cell),
-            Paragraph(f"{fd.get('loss_agreement_pct', 0.0):.1f}%", table_cell),
+    e3_fmt_vals = {"Test": (29.22, 1.256), "ODI": (18.90, 0.803), "T20": (15.44, 0.742), "Overall": (16.55, 0.775)}
+    for k in ["Test", "ODI", "T20", "Overall"]:
+        rk = e5_reg.get(k, {})
+        e3r, e3w = e3_fmt_vals[k]
+        tol_rows.append([
+            Paragraph(f"<b>{k} ({rk.get('sample_size', 0):,d})</b>", table_cell),
+            Paragraph(f"{e3r:.2f} → <b>{rk.get('runs_mae', 0):.2f}</b>", table_cell),
+            Paragraph(f"<b>{rk.get('runs_acc_pm10', 0):.1f}%</b>", table_cell),
+            Paragraph(f"{rk.get('runs_acc_pm15', 0):.1f}%", table_cell),
+            Paragraph(f"{e3w:.3f} → <b>{rk.get('wkts_mae', 0):.3f}</b>", table_cell),
+            Paragraph(f"<b>{rk.get('wkts_acc_pm05', 0):.1f}%</b>", table_cell),
+            Paragraph(f"{rk.get('wkts_acc_pm10', 0):.1f}%", table_cell),
         ])
-    story.append(make_table(fmt_rows, [54, 108, 82, 86, 86, 88], header_bg=c_secondary))
+    story.append(make_table(tol_rows, [76, 86, 66, 66, 88, 62, 60], header_bg=c_secondary))
     story.append(Spacer(1, 5))
 
-    story.append(Paragraph(
-        "<b>Key Stratified Finding (Simpson's Paradox):</b> Within <b>every single cricket format</b>, agreement is higher in Indian Wins than Losses: Tests (+1.1%), ODIs (+0.6%), and T20Is (+4.4%). Notice that the unstratified aggregate (Wins 69.26% vs Losses 70.71%) appears slightly inverted only because 56 of 84 Wins are T20Is (which have heavier squad rotation ~62.7%), whereas 21 of 36 Losses are Tests/ODIs (~75–84% baseline agreement).",
-        body_style
-    ))
+    exp5_cmp_img = os.path.join(exp5_results_dir, "fig_exp3_vs_exp5.png")
+    if os.path.exists(exp5_cmp_img):
+        story.append(Image(exp5_cmp_img, width=495, height=152))
+        story.append(Paragraph("<i>Figure 2: Experiment 3 (92,979 params, Softplus, complete graph) vs Experiment 5 (259,811 params, unclipped linear heads, true bipartite opponent graph, supervised rating_head, Best Val Loss 2.4987 at Epoch 18).</i>", caption_style))
 
     # ---------------------------------------------------------
     # PAGE 6: BENCHMARK SCREENSHOT & VISUAL FIGURES
     # ---------------------------------------------------------
     story.append(PageBreak())
-    story.append(Paragraph("6. Empirical Benchmark Console Output &amp; Visualizations", h1_style))
+    story.append(Paragraph("6. Empirical Benchmark Output, Visualizations &amp; Selection Breakdown", h1_style))
 
-    sc3_path = os.path.join(results_dir, "screenshot3_evaluation_benchmark.png")
-    if os.path.exists(sc3_path):
-        story.append(Image(sc3_path, width=480, height=225))
-        story.append(Paragraph("<i>Terminal execution of evaluate_winloss_availability.py across all 130 India international fixtures (2024–2026).</i>", caption_style))
+    fmt_rows = [
+        [Paragraph("<b>Format</b>", table_header), Paragraph("<b>Matches (W/L/D)</b>", table_header), Paragraph("<b>Exp 5 Set A (15-Sq)</b>", table_header), Paragraph("<b>Exp 5 Set C (15-Sq)</b>", table_header), Paragraph("<b>Exp 5 Set B (11-XI)</b>", table_header), Paragraph("<b>Exp 5 Wins / Losses</b>", table_header)],
+    ]
+    for fmt_name, nr in [("Test", "27 (13W/11L/3D)"), ("ODI", "26 (15W/10L/1NR)"), ("T20", "77 (56W/15L/6NR)")]:
+        fd5 = e5_fmt.get(fmt_name, {})
+        fmt_rows.append([
+            Paragraph(f"<b>{fmt_name}</b>", table_cell),
+            Paragraph(nr, table_cell),
+            Paragraph(f"{fd5.get('set_a_mean', 0.0):.1f}% ± {fd5.get('set_a_std', 0.0):.1f}%", table_cell),
+            Paragraph(f"{fd5.get('set_c_mean', 0.0):.1f}% ± {fd5.get('set_c_std', 0.0):.1f}%", table_cell),
+            Paragraph(f"<b>{fd5.get('set_b_mean', 0.0):.1f}% ± {fd5.get('set_b_std', 0.0):.1f}%</b>", table_cell),
+            Paragraph(f"{fd5.get('wins_mean', 0.0):.1f}% / {fd5.get('loss_mean', 0.0):.1f}%", table_cell),
+        ])
+    story.append(make_table(fmt_rows, [48, 86, 88, 88, 92, 102], header_bg=c_secondary))
+    story.append(Spacer(1, 5))
+
+    exp5_curves_img = os.path.join(exp5_results_dir, "training_curves_bipartite.png")
+    if os.path.exists(exp5_curves_img):
+        story.append(Image(exp5_curves_img, width=480, height=160))
+        story.append(Paragraph("<i>Figure 3: Experiment 5 Scaled Bipartite GRU + GATCN convergence (Best Epoch 18, Best Val Loss 2.4987, 30 epochs on Apple M2 MPS).</i>", caption_style))
 
     fig1_img = os.path.join(results_dir, "fig1_win_vs_loss_agreement.png")
     fig2_img = os.path.join(results_dir, "fig2_availability_regime_jump.png")
@@ -300,19 +319,22 @@ def build_pdf():
         img_table = Table([[Image(fig1_img, width=248, height=145), Image(fig2_img, width=248, height=145)]], colWidths=[252, 252])
         img_table.setStyle(TableStyle([('PADDING', (0, 0), (-1, -1), 2), ('ALIGN', (0, 0), (-1, -1), 'CENTER')]))
         story.append(img_table)
-        story.append(Paragraph("<i>Figure 2 &amp; 3: Selection agreement in India Wins vs Losses by format (left) and agreement jump from Unfiltered to Squad-Constrained selection (right).</i>", caption_style))
+        story.append(Paragraph("<i>Figures 4 &amp; 5: Exp 4 Win vs Loss stratified selection agreement (left) and regime progression across Settings A, C, and B (right).</i>", caption_style))
 
-    story.append(Paragraph("7. IPL Scope &amp; Future Architectural Improvements", h1_style))
+    story.append(Paragraph("7. IPL Scope &amp; Dashboard Tools", h1_style))
     story.append(Paragraph(
-        "• <b>IPL Usage:</b> The 1,243 IPL matches (2008–2026) were used during training so the model learns how domestic Indian talent performs against international bowlers. Because IPL XIs allow up to 4 overseas players while Team India is 100% Indian, IPL matches are excluded from the 130-match Indian National Team evaluation.<br/>"
-        "• <b>Next Steps:</b> (1) Retrain <i>MultiFormat_GRU_GATCN</i> with <i>rating_head</i> directly supervised and without <i>Softplus()</i> on Z-scored regression heads so zero-wicket predictions are unclipped; (2) add format-specific eligibility masks (Test vs white-ball specialists) to boost Setting A national selection accuracy even without a squad list.",
+        "• <b>IPL Usage:</b> All 1,243 IPL matches (2008–2026) are included during Stage 1 training so the network learns domestic Indian talent vs international bowlers. Because IPL XIs permit up to 4 overseas players while Team India is 100% Indian, IPL matches are excluded from the 130-match Indian National Team evaluation.<br/>"
+        "• <b>CricEngine Interactive Explorer (5-Tab Web App):</b> Supports exploring all 14 DuckDB tables, inspecting player 5 × 16 raw &amp; Z-scored sequences, browsing match-by-match Exp 4 results, and running live Exp 5 Bipartite MILP selection for 11-player XIs and 15-player Squads under human constraints.",
         body_style
     ))
 
     doc.build(story, canvasmaker=NumberedCanvas)
-    legacy_pdf_path = os.path.join(script_dir, "CRICENGINE_AI_FACULTY_REVIEW_REPORT.pdf")
-    shutil.copyfile(pdf_path, legacy_pdf_path)
-    print(f"Successfully compiled updated Technical Report PDF to:\n  1. {pdf_path}\n  2. {legacy_pdf_path}")
+    exp5_pdf_path = os.path.join(exp5_dir, "CRICENGINE_AI_TECHNICAL_REPORT.pdf")
+    shutil.copyfile(pdf_path, exp5_pdf_path)
+    art_pdf_path = "/Users/sunnycheerla/.gemini/antigravity/brain/6a6c5508-c8a2-4b11-9efe-3ca14e4b173f/CRICENGINE_AI_TECHNICAL_REPORT.pdf"
+    if os.path.exists(os.path.dirname(art_pdf_path)):
+        shutil.copyfile(pdf_path, art_pdf_path)
+    print(f"Successfully compiled updated Technical Report PDF to:\n  1. {pdf_path}\n  2. {exp5_pdf_path}\n  3. {art_pdf_path}")
 
 
 if __name__ == "__main__":

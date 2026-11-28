@@ -90,6 +90,7 @@
       <button onclick="switchTab('tables', this)">14 Tables &amp; Data Lake</button>
       <button onclick="switchTab('players', this)">Player &amp; 5×16 Matrix</button>
       <button onclick="switchTab('exp4', this)">Exp 4 Predictions</button>
+      <button onclick="switchTab('selector', this)">Team Selector (MILP)</button>
     </nav>
   </header>
 
@@ -188,6 +189,26 @@
         <div class="tbl-wrap"><table id="e4-table"></table></div>
       </div>
     </section>
+
+    <!-- TAB 5: HUMAN-CONSTRAINED MILP TEAM SELECTOR -->
+    <section id="tab-selector" class="panel">
+      <div class="card">
+        <div style="font-weight:700;color:var(--blue);margin-bottom:8px">Stage 2 Human-Constrained Team Selector (MILP — Outside Neural Training)</div>
+        <div class="filters" style="margin-bottom:0;border:none;padding:0">
+          <label>Format: <select id="s-fmt" onchange="applyBcciDefaults()"><option>ODI</option><option>Test</option><option>T20</option></select></label>
+          <label>Size: <select id="s-size" onchange="applyBcciDefaults()"><option value="11">11-Player Playing XI</option><option value="15">15-Player Touring Squad</option></select></label>
+          <label>As of Date: <input id="s-date" type="date" value="2025-10-19" /></label>
+          <label>Min Keepers: <input id="s-wk" type="number" value="1" min="0" max="4" style="width:60px" /></label>
+          <label>Min Pace: <input id="s-pace" type="number" value="3" min="0" max="8" style="width:60px" /></label>
+          <label>Min Spin: <input id="s-spin" type="number" value="2" min="0" max="6" style="width:60px" /></label>
+          <label>Min Bowlers: <input id="s-bowl" type="number" value="5" min="3" max="9" style="width:60px" /></label>
+          <label>Synergy λ: <input id="s-syn" type="number" value="0.35" step="0.05" min="0" max="2" style="width:70px" /></label>
+          <label><input id="s-inj" type="checkbox" checked /> Exclude Injured / Retired</label>
+          <button class="btn" onclick="runTeamOptimizer()">Solve Optimal Team</button>
+        </div>
+      </div>
+      <div id="s-result"></div>
+    </section>
   </div>
 
 <script>
@@ -204,6 +225,53 @@ function switchTab(name, btn) {
   document.getElementById('tab-' + name).classList.add('active');
   btn.classList.add('active');
   if (name === 'exp4' && !exp4Loaded) loadExp4();
+  if (name === 'selector' && !document.getElementById('s-result').innerHTML) runTeamOptimizer();
+}
+
+function applyBcciDefaults() {
+  const fmt = document.getElementById('s-fmt').value;
+  const sz = parseInt(document.getElementById('s-size').value, 10);
+  if (sz === 15) {
+    document.getElementById('s-wk').value = 2;
+    document.getElementById('s-pace').value = fmt === 'Test' ? 5 : 4;
+    document.getElementById('s-spin').value = 3;
+    document.getElementById('s-bowl').value = 7;
+  } else {
+    document.getElementById('s-wk').value = 1;
+    document.getElementById('s-pace').value = fmt === 'Test' ? 4 : 3;
+    document.getElementById('s-spin').value = fmt === 'Test' ? 1 : 2;
+    document.getElementById('s-bowl').value = 5;
+  }
+}
+
+async function runTeamOptimizer() {
+  const qs = new URLSearchParams({
+    format: document.getElementById('s-fmt').value,
+    target_size: document.getElementById('s-size').value,
+    before_date: document.getElementById('s-date').value,
+    min_keepers: document.getElementById('s-wk').value,
+    k_pace: document.getElementById('s-pace').value,
+    k_spin: document.getElementById('s-spin').value,
+    min_bowlers: document.getElementById('s-bowl').value,
+    synergy_weight: document.getElementById('s-syn').value,
+    filter_inj: document.getElementById('s-inj').checked ? '1' : '0'
+  });
+  const d = await api('/api/optimize_team?' + qs.toString());
+  document.getElementById('s-result').innerHTML = `
+    <div class="stats-row">
+      <div class="stat-box"><div class="lbl">Neural Engine</div><div class="val" style="font-size:15px">${d.model_used}</div></div>
+      <div class="stat-box"><div class="lbl">Candidate Pool</div><div class="val">${d.candidate_pool_size} Indians</div></div>
+      <div class="stat-box"><div class="lbl">MILP Objective Score</div><div class="val" style="color:var(--nav)">${d.objective_value}</div></div>
+      <div class="stat-box"><div class="lbl">Pairwise Synergy Bonus</div><div class="val">+${d.total_synergy}</div></div>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 8px 0;color:var(--nav)">Selected Optimal Team (${d.selected.length} Players)</h3>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>#</th><th>Player</th><th>Role</th><th>Bowling Class</th><th>Pred Runs (Raw)</th><th>Pred Wkts (Raw)</th><th>Composite Rating</th></tr></thead>
+        <tbody>${d.selected.map((p, idx) => `<tr><td>${idx+1}</td><td><strong>${p.canonical_name}</strong></td><td>${p.tactical_role}</td><td>${p.bowling_class}</td><td>${p.pred_runs}</td><td>${p.pred_wkts}</td><td><strong>${p.model_rating}</strong></td></tr>`).join('')}</tbody>
+      </table></div>
+    </div>
+  `;
 }
 
 async function init() {

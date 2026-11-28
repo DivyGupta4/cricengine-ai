@@ -8,6 +8,7 @@ import urllib.parse
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 import duckdb
 import numpy as np
+import pandas as pd
 import torch
 
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -19,8 +20,21 @@ RATING_CURR_PARQUET = os.path.join(DATA_DIR, "rating_store_v4", "player_rating_c
 RATING_HIST_PARQUET = os.path.join(DATA_DIR, "rating_store_v4", "player_rating_history", "**", "*.parquet")
 VORP_PARQUET = os.path.join(DATA_DIR, "predictive_store_v4c", "player_match_vorp", "**", "*.parquet")
 EXP4_JSON = os.path.join(BASE_DIR, "experiments", "04_india_winloss_availability_optimizer", "results", "winloss_availability_benchmark.json")
+EXP5_DIR = os.path.join(BASE_DIR, "experiments", "05_scaled_bipartite_gru_gatcn")
+EXP5_CKPT = os.path.join(EXP5_DIR, "checkpoints", "best_bipartite_scaled.pt")
 CKPT_PATH = os.path.join(BASE_DIR, "experiments", "03_full_scale_training", "checkpoints", "best_gru_gatcn_100epochs.pt")
 STATIC_DIR = os.path.join(os.path.dirname(__file__), "static")
+
+import importlib.util
+sys.path.insert(0, os.path.join(BASE_DIR, "experiments", "04_india_winloss_availability_optimizer"))
+from src.india_pool import IndiaPlayerPool
+from src.optimizer import PlayingXIOptimizer
+from src.model import MultiFormat_GRU_GATCN
+
+_spec5 = importlib.util.spec_from_file_location("exp5_model", os.path.join(EXP5_DIR, "src", "model.py"))
+_mod5 = importlib.util.module_from_spec(_spec5)
+_spec5.loader.exec_module(_mod5)
+BipartiteScaled_GRU_GATCN = _mod5.BipartiteScaled_GRU_GATCN
 
 FEATURE_COLS = [
     "runs_scored", "balls_faced", "strike_rate", "boundary_pct", "dot_pct_faced",
@@ -432,6 +446,81 @@ class DashboardHandler(BaseHTTPRequestHandler):
                     "format_summary": d.get("format_summary", {}),
                     "win_vs_loss": d.get("win_vs_loss_analysis", {}),
                     "fixtures": fixtures
+                })
+
+            if path == "/api/optimize_team":
+                fmt = qget("format", "ODI")
+                target_size = int(qget("target_size", "11"))
+                k_pace = int(qget("k_pace", "3"))
+                k_spin = int(qget("k_spin", "2"))
+                min_keepers = int(qget("min_keepers", "1"))
+                min_bowlers = int(qget("min_bowlers", "5"))
+                synergy_weight = float(qget("synergy_weight", "0.35"))
+                before_date = qget("before_date", "2026-10-25")
+                filter_inj = qget("filter_inj", "1") == "1"
+
+                pool = IndiaPlayerPool()
+                active_india = pool.get_active_india_pool(active_india_since="2021-01-01", min_india_matches=1)
+                role_quotas = {"BATTER": 10, "WICKETKEEPER": 4, "ALLROUNDER": 7, "PACE_BOWLER": 9, "SPIN_BOWLER": 6}
+                cand_df = pd.concat([active_india[active_india["tactical_role"] == r].head(q) for r, q in role_quotas.items()]).drop_duplicates("player_id").reset_index(drop=True)
+                if filter_inj:
+                    cand_df = cand_df[cand_df.apply(lambda r: pool.is_player_available(r["canonical_name"], before_date, fmt), axis=1)].copy().reset_index(drop=True)
+
+                use_exp5 = os.path.exists(EXP5_CKPT)
+                m_ckpt = torch.load(EXP5_CKPT if use_exp5 else CKPT_PATH, map_location="cpu", weights_only=False)
+                sm, ss = m_ckpt["scaler_stats"]["mean"], m_ckpt["scaler_stats"]["std"]
+
+                if use_exp5:
+                    mdl = BipartiteScaled_GRU_GATCN(input_dim=16, format_emb_dim=32, gru_hidden_dim=128, gru_num_layers=2, gat_hidden_dim=128, gat_heads=8)
+                else:
+                    mdl = MultiFormat_GRU_GATCN(input_dim=16, format_emb_dim=16, gru_hidden_dim=64, gru_num_layers=2, gat_hidden_dim=64, gat_heads=4)
+                mdl.load_state_dict(m_ckpt["model_state_dict"])
+                mdl.eval()
+
+                N = len(cand_df)
+                pids_str = ", ".join([f"'{p}'" for p in cand_df["player_id"].values])
+                with db_lock:
+                    hdf = con.execute(f"""
+                        SELECT player_id, start_date, {", ".join(FEATURE_COLS)}
+                        FROM read_parquet('{FEATURE_PARQUET}', hive_partitioning=true)
+                        WHERE in_starting_xi = TRUE AND player_id IN ({pids_str}) AND CAST(start_date AS VARCHAR) < '{sql_escape(before_date)}'
+                        ORDER BY start_date ASC
+                    """).df()
+                for col in FEATURE_COLS:
+                    hdf[col] = pd.to_numeric(hdf[col], errors="coerce").fillna(0.0).astype(np.float32)
+                hdf[FEATURE_COLS] = ((hdf[FEATURE_COLS].values - sm) / ss).astype(np.float32)
+
+                seqs = np.zeros((N, 5, 16), dtype=np.float32)
+                for i, r in cand_df.iterrows():
+                    sub = hdf[hdf["player_id"] == r["player_id"]][FEATURE_COLS].values[-5:]
+                    if len(sub) > 0:
+                        seqs[i, 5 - len(sub):] = sub
+
+                fmt_map = {"Test": 0, "ODI": 1, "T20": 2}
+                ei = torch.empty((2, 0), dtype=torch.long) if use_exp5 else torch.tensor(np.stack([np.repeat(np.arange(N), N), np.tile(np.arange(N), N)]), dtype=torch.long)
+                with torch.no_grad():
+                    rat, pr_z, pw_z, emb = mdl(torch.tensor(seqs), torch.tensor(fmt_map.get(fmt, 1), dtype=torch.long), ei)
+                    lhb = torch.tensor(cand_df["is_lhb"].values)
+                    bc = [{"PACE": 1, "SPIN": 2, "NONE": 0}.get(c, 0) for c in cand_df["bowling_class"].values]
+                    S = mdl.extract_synergy_matrix(emb, lhb, bc).numpy()
+                    pr_raw = pr_z.numpy() * ss[0] + sm[0]
+                    pw_raw = pw_z.numpy() * ss[7] + sm[7]
+                    raw_val = (0.5 * (pr_raw + 20.0 * pw_raw) + 0.5 * rat.numpy() * 20.0) if use_exp5 else (pr_raw + 20.0 * pw_raw)
+                    ratings = 50.0 + (raw_val - raw_val.min()) / (raw_val.max() - raw_val.min() + 1e-6) * 45.0
+
+                cand_df["pred_runs"] = np.round(pr_raw, 1)
+                cand_df["pred_wkts"] = np.round(pw_raw, 2)
+                cand_df["model_rating"] = np.round(ratings, 1)
+                opt = PlayingXIOptimizer(cand_df, ratings, S, synergy_weight=synergy_weight)
+                res = opt.solve(format_name=fmt, target_size=target_size, k_pace=k_pace, k_spin=k_spin, min_keepers=min_keepers, min_bowlers=min_bowlers)
+                sel = res["selected_xi"][["player_id", "canonical_name", "tactical_role", "bowling_class", "pred_runs", "pred_wkts", "model_rating"]]
+                return self._send_json({
+                    "model_used": "Exp 5 Scaled Bipartite GRU+GATCN" if use_exp5 else "Exp 3 GRU+GATCN",
+                    "candidate_pool_size": int(N),
+                    "objective_value": round(res["objective_value"], 2),
+                    "total_synergy": round(res["total_synergy"], 2),
+                    "selected": df_to_records(sel),
+                    "all_candidates": df_to_records(cand_df[["canonical_name", "tactical_role", "bowling_class", "pred_runs", "pred_wkts", "model_rating"]].sort_values("model_rating", ascending=False))
                 })
 
             return self._send_json({"error": "Not found"}, 404)

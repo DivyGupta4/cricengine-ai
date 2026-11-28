@@ -170,11 +170,9 @@ def run_evaluation():
         b_classes = [b_class_map.get(c, 0) for c in cand_df['bowling_class'].values]
         return x_seq, edge_index, lhb_mask, b_classes
 
-    def solve_for_pool(cand_df, fmt, match_date_str):
-        if len(cand_df) < 11:
+    def solve_for_pool(cand_df, fmt, match_date_str, target_size=11):
+        if len(cand_df) < target_size:
             return set(), []
-        kp = 4 if fmt == "Test" else 3
-        ks = 1 if fmt == "Test" else 2
         f_idx = Config.FORMAT_MAP.get(fmt, 2)
         
         x_seq, edge_idx, lhb_mask, b_classes = build_point_in_time_tensors(cand_df, match_date_str)
@@ -189,13 +187,15 @@ def run_evaluation():
         ratings = 50.0 + (raw_value - raw_value.min()) / (raw_value.max() - raw_value.min() + 1e-6) * 45.0
         
         opt = PlayingXIOptimizer(cand_df, ratings, S, synergy_weight=Config.SYNERGY_WEIGHT)
-        res = opt.solve(format_name=fmt, k_pace=kp, k_spin=ks)
+        res = opt.solve(format_name=fmt, target_size=target_size)
         if not res:
             return set(), []
         return set(res["selected_xi"]["player_id"].values), list(res["selected_xi"]["canonical_name"].values)
 
     records = []
     print("Evaluating point-in-time selection agreement across all 130 fixtures...")
+    print("  • Setting A & C: Predict 15-player Touring Squad (compare vs Series Squad & XI Coverage)")
+    print("  • Setting B:     Predict 11-player Playing XI from Touring Squad (finalized for Win/Loss)\n")
     with torch.no_grad():
         for _, row in tqdm(matches_df.iterrows(), total=len(matches_df), desc="Benchmarking Matches"):
             m_id = row['match_id']
@@ -205,25 +205,30 @@ def run_evaluation():
             venue = row['venue_name']
             outcome = row['outcome_cat']
             actual_xi_ids = set(row['actual_xi_ids'])
+            squad_ids = set(row['series_squad_ids']) if row['series_squad_ids'] is not None else set()
+            squad_ids = squad_ids.union(actual_xi_ids)
+            denom_squad = float(min(15, max(len(squad_ids), 11)))
             
-            # Setting A: Unconstrained Active National Pool (~36 contenders, point-in-time form)
-            pred_a_ids, names_a = solve_for_pool(cand_active_pool, fmt, s_date)
-            overlap_a = len(pred_a_ids.intersection(actual_xi_ids))
-            agree_pct_a = (overlap_a / 11.0) * 100.0
+            # Setting A: Active National Pool -> Predict 15-player Squad
+            pred_a_ids, names_a = solve_for_pool(cand_active_pool, fmt, s_date, target_size=15)
+            overlap_a_xi = len(pred_a_ids.intersection(actual_xi_ids))
+            overlap_a_sq = len(pred_a_ids.intersection(squad_ids))
+            agree_pct_a = (overlap_a_sq / denom_squad) * 100.0
+            xi_cov_a = (overlap_a_xi / 11.0) * 100.0
             
-            # Setting C: Injury, Retirement & Format-Availability Filtered Pool
+            # Setting C: Injury & Retirement Filtered Pool -> Predict 15-player Squad
             cand_inj = cand_active_pool[cand_active_pool.apply(
                 lambda r: pool.is_player_available(r['canonical_name'], s_date, fmt), axis=1
             )].copy().reset_index(drop=True)
-            pred_c_ids, names_c = solve_for_pool(cand_inj, fmt, s_date)
-            overlap_c = len(pred_c_ids.intersection(actual_xi_ids))
-            agree_pct_c = (overlap_c / 11.0) * 100.0
+            pred_c_ids, names_c = solve_for_pool(cand_inj, fmt, s_date, target_size=15)
+            overlap_c_xi = len(pred_c_ids.intersection(actual_xi_ids))
+            overlap_c_sq = len(pred_c_ids.intersection(squad_ids))
+            agree_pct_c = (overlap_c_sq / denom_squad) * 100.0
+            xi_cov_c = (overlap_c_xi / 11.0) * 100.0
             
-            # Setting B: Squad-Constrained (~15-18 players on tour)
-            squad_ids = set(row['series_squad_ids']) if row['series_squad_ids'] is not None else set()
-            squad_ids = squad_ids.union(actual_xi_ids)
+            # Setting B: Squad-Constrained -> Predict 11-player Playing XI
             cand_squad = all_india_eligible[all_india_eligible['player_id'].isin(squad_ids)].copy().reset_index(drop=True)
-            pred_b_ids, names_b = solve_for_pool(cand_squad, fmt, s_date)
+            pred_b_ids, names_b = solve_for_pool(cand_squad, fmt, s_date, target_size=11)
             overlap_b = len(pred_b_ids.intersection(actual_xi_ids))
             agree_pct_b = (overlap_b / 11.0) * 100.0
             squad_size = len(cand_squad)
@@ -237,9 +242,13 @@ def run_evaluation():
                 "venue": venue,
                 "outcome": outcome,
                 "squad_size": squad_size,
-                "unconstrained_overlap": overlap_a,
+                "unconstrained_overlap": overlap_a_sq,
+                "unconstrained_xi_coverage_cnt": overlap_a_xi,
+                "unconstrained_xi_coverage_pct": xi_cov_a,
                 "unconstrained_agreement_pct": agree_pct_a,
-                "injury_filtered_overlap": overlap_c,
+                "injury_filtered_overlap": overlap_c_sq,
+                "injury_filtered_xi_coverage_cnt": overlap_c_xi,
+                "injury_filtered_xi_coverage_pct": xi_cov_c,
                 "injury_filtered_agreement_pct": agree_pct_c,
                 "squad_constrained_overlap": overlap_b,
                 "squad_constrained_agreement_pct": agree_pct_b,
@@ -259,12 +268,9 @@ def run_evaluation():
     print("=" * 75)
     
     print(f"\n[OVERALL SELECTION AGREEMENT (130 Matches)]")
-    for label, col_pct, col_ov in [
-        ("1. Setting A (Active National Pool, Unfiltered):", "unconstrained_agreement_pct", "unconstrained_overlap"),
-        ("2. Setting C (Injury & Retirement Filtered):    ", "injury_filtered_agreement_pct", "injury_filtered_overlap"),
-        ("3. Setting B (Squad-Constrained Match Pool):    ", "squad_constrained_agreement_pct", "squad_constrained_overlap"),
-    ]:
-        print(f"{label} {res_df[col_pct].mean():.2f}% +/- {res_df[col_pct].std(ddof=1):.2f}% ({res_df[col_ov].mean():.1f} +/- {res_df[col_ov].std(ddof=1):.1f} / 11)")
+    print(f"1. Setting A (15-Man Squad from Active Pool):   {res_df['unconstrained_agreement_pct'].mean():.2f}% +/- {res_df['unconstrained_agreement_pct'].std(ddof=1):.2f}% vs Series Squad | XI Coverage: {res_df['unconstrained_xi_coverage_pct'].mean():.2f}% ({res_df['unconstrained_xi_coverage_cnt'].mean():.1f}/11)")
+    print(f"2. Setting C (15-Man Squad, Injury-Filtered):   {res_df['injury_filtered_agreement_pct'].mean():.2f}% +/- {res_df['injury_filtered_agreement_pct'].std(ddof=1):.2f}% vs Series Squad | XI Coverage: {res_df['injury_filtered_xi_coverage_pct'].mean():.2f}% ({res_df['injury_filtered_xi_coverage_cnt'].mean():.1f}/11)")
+    print(f"3. Setting B (11-Man XI from Touring Squad):    {res_df['squad_constrained_agreement_pct'].mean():.2f}% +/- {res_df['squad_constrained_agreement_pct'].std(ddof=1):.2f}% ({res_df['squad_constrained_overlap'].mean():.1f} +/- {res_df['squad_constrained_overlap'].std(ddof=1):.1f} / 11)")
     
     wins_df = res_df[res_df['outcome'] == 'WIN']
     loss_df = res_df[res_df['outcome'] == 'LOSS']
@@ -347,16 +353,17 @@ def run_evaluation():
     plt.close()
     
     fig, ax = plt.subplots(figsize=(8.5, 5), dpi=300)
-    regimes = ["Setting A:\nActive National Pool\n(Unfiltered)", "Setting C:\nInjury & Retirement\nFiltered", "Setting B:\nSquad-Constrained\nMatch Pool"]
+    regimes = ["Setting A:\n15-Player Squad\n(Active National Pool)", "Setting C:\n15-Player Squad\n(Injury Filtered)", "Setting B:\n11-Player XI\n(From Tour Squad)"]
     regime_vals = [res_df['unconstrained_agreement_pct'].mean(), res_df['injury_filtered_agreement_pct'].mean(), res_df['squad_constrained_agreement_pct'].mean()]
     bars = ax.bar(regimes, regime_vals, color=['#aec7e8', '#ff7f0e', '#2ca02c'], edgecolor='black', width=0.55, linewidth=1.2)
     ax.set_ylabel('Mean Selection Agreement (%)', fontsize=12, fontweight='bold')
-    ax.set_title('Impact of Availability & Squad Constraints on Agreement (130 India Matches)', fontsize=11.5, fontweight='bold', pad=12)
+    ax.set_title('Stage 1 (15-Man Squad Selection) vs Stage 2 (11-Man Playing XI Selection)', fontsize=11.5, fontweight='bold', pad=12)
     ax.set_ylim(0, 100)
     ax.grid(axis='y', linestyle='--', alpha=0.5)
-    for bar in bars:
+    bar_notes = [f"{regime_vals[0]:.1f}%\n(XI Cov: {res_df['unconstrained_xi_coverage_cnt'].mean():.1f}/11)", f"{regime_vals[1]:.1f}%\n(XI Cov: {res_df['injury_filtered_xi_coverage_cnt'].mean():.1f}/11)", f"{regime_vals[2]:.1f}%\n({res_df['squad_constrained_overlap'].mean():.1f}/11)"]
+    for bar, note in zip(bars, bar_notes):
         h = bar.get_height()
-        ax.annotate(f'{h:.1f}%\n({(h/100*11):.1f}/11)', xy=(bar.get_x() + bar.get_width() / 2, h), xytext=(0, 4), textcoords="offset points", ha='center', va='bottom', fontsize=11, fontweight='bold')
+        ax.annotate(note, xy=(bar.get_x() + bar.get_width() / 2, h), xytext=(0, 4), textcoords="offset points", ha='center', va='bottom', fontsize=10, fontweight='bold')
     fig.tight_layout()
     fig2_path = os.path.join(Config.RESULTS_DIR, "fig2_availability_regime_jump.png")
     fig.savefig(fig2_path)
@@ -368,8 +375,12 @@ def run_evaluation():
             "active_pool_size": len(cand_active_pool),
             "unconstrained_mean_agreement": float(res_df['unconstrained_agreement_pct'].mean()),
             "unconstrained_std_agreement": float(res_df['unconstrained_agreement_pct'].std(ddof=1)),
+            "unconstrained_xi_coverage_pct": float(res_df['unconstrained_xi_coverage_pct'].mean()),
+            "unconstrained_xi_coverage_std": float(res_df['unconstrained_xi_coverage_pct'].std(ddof=1)),
             "injury_filtered_mean_agreement": float(res_df['injury_filtered_agreement_pct'].mean()),
             "injury_filtered_std_agreement": float(res_df['injury_filtered_agreement_pct'].std(ddof=1)),
+            "injury_filtered_xi_coverage_pct": float(res_df['injury_filtered_xi_coverage_pct'].mean()),
+            "injury_filtered_xi_coverage_std": float(res_df['injury_filtered_xi_coverage_pct'].std(ddof=1)),
             "squad_constrained_mean_agreement": float(res_df['squad_constrained_agreement_pct'].mean()),
             "squad_constrained_std_agreement": float(res_df['squad_constrained_agreement_pct'].std(ddof=1))
         },
