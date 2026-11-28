@@ -1,0 +1,231 @@
+{
+  "best_epoch": 21,
+  "best_val_loss": 3.0821944781489927,
+  "regression_metrics_by_format": {
+    "overall": {
+      "sample_size": 50647,
+      "batting_runs": {
+        "mae": 0.6068816184997559,
+        "rmse": 0.7909415364265442,
+        "pearson_r": 0.40314459800720215,
+        "spearman_rho": 0.4975669423245411
+      },
+      "bowling_wkts": {
+        "mae": 0.6557854413986206,
+        "rmse": 0.8293293118476868,
+        "pearson_r": 0.49489113688468933,
+        "spearman_rho": 0.5594711224701776
+      }
+    },
+    "Test": {
+      "sample_size": 2442,
+      "batting_runs": {
+        "mae": 1.0715781450271606,
+        "rmse": 1.6055638790130615,
+        "pearson_r": 0.39042484760284424,
+        "spearman_rho": 0.42977806619121833
+      },
+      "bowling_wkts": {
+        "mae": 1.0628283023834229,
+        "rmse": 1.5264805555343628,
+        "pearson_r": 0.6715537905693054,
+        "spearman_rho": 0.7509325264230441
+      }
+    },
+    "ODI": {
+      "sample_size": 6532,
+      "batting_runs": {
+        "mae": 0.693044126033783,
+        "rmse": 0.944000244140625,
+        "pearson_r": 0.32098156213760376,
+        "spearman_rho": 0.4601645920386881
+      },
+      "bowling_wkts": {
+        "mae": 0.6791907548904419,
+        "rmse": 0.8490742444992065,
+        "pearson_r": 0.487435519695282,
+        "spearman_rho": 0.595949509494794
+      }
+    },
+    "T20": {
+      "sample_size": 41673,
+      "batting_runs": {
+        "mae": 0.5661453604698181,
+        "rmse": 0.6852484345436096,
+        "pearson_r": 0.28840941190719604,
+        "spearman_rho": 0.46397781360294926
+      },
+      "bowling_wkts": {
+        "mae": 0.6282644867897034,
+        "rmse": 0.7657363414764404,
+        "pearson_r": 0.40374624729156494,
+        "spearman_rho": 0.5292489217108465
+      }
+    }
+  },
+  "team_selection_agreement_summary": {
+    "Test": {
+      "evaluated_matches": 27,
+      "mean_agreement_pct": 23.905723905723903,
+      "min_agreement_pct": 9.090909090909092,
+      "max_agreement_pct": 36.36363636363637
+    },
+    "ODI": {
+      "evaluated_matches": 26,
+      "mean_agreement_pct": 41.25874125874125,
+      "min_agreement_pct": 27.27272727272727,
+      "max_agreement_pct": 54.54545454545454
+    },
+    "T20": {
+      "evaluated_matches": 77,
+      "mean_agreement_pct": 11.452184179456907,
+      "min_agreement_pct": 0.0,
+      "max_agreement_pct": 36.36363636363637
+    },
+    "overall": {
+      "total_evaluated_matches": 130,
+      "mean_agreement_pct": 20.000000000000004
+    }
+  },
+  "sample_detailed_matches": [
+    {
+      "match_id": "1387604",
+      "format": "Test",
+      "date": "2024-01-03 00:00:00",
+      "opposition": "South Africa",
+      "venue": "Newlands, Cape Town",
+      "overlap_count": 4,
+      "agreement_pct": 36.36363636363637,
+      "matched_players": [
+        "Shubman Gill",
+        "SS Iyer",
+        "KL Rahul",
+        "RA Jadeja"
+      ]
+    },
+    {
+      "match_id": "1389399",
+      "format": "Test",
+      "date": "2024-01-25 00:00:00",
+      "opposition": "England",
+      "venue": "Rajiv Gandhi International Stadium, Uppal, Hyderabad",
+      "overlap_count": 4,
+      "agreement_pct": 36.36363636363637,
+      "matched_players": [
+        "Shubman Gill",
+        "SS Iyer",
+        "KL Rahul",
+        "RA Jadeja"
+      ]
+    },
+    {
+      "match_id": "1389400",
+      "format": "Test",
+      "date": "2024-02-02 00:00:00",
+      "opposition": "England",
+      "venue": "Dr. Y.S. Rajasekhara Reddy ACA-VDCA Cricket Stadium, Visakhapatnam",
+      "overlap_count": 2,
+      "agreement_pct": 18.181818181818183,
+      "matched_players": [
+        "Shubman Gill",
+        "SS Iyer"
+      ]
+    },
+    {
+      "match_id": "1389401",
+      "format": "Test",
+      "date": "2024-02-15 00:00:00",
+      "opposition": "England",
+      "venue": "Saurashtra Cricket Association Stadium, Rajkot",
+      "overlap_count": 2,
+      "agreement_pct": 18.181818181818183,
+      "matched_players": [
+        "Shubman Gill",
+        "RA Jadeja"
+      ]
+    },
+    {
+      "match_id": "1389402",
+      "format": "Test",
+      "date": "2024-02-23 00:00:00",
+      "opposition": "England",
+      "venue": "JSCA International Stadium Complex, Ranchi",
+      "overlap_count": 2,
+      "agreement_pct": 18.181818181818183,
+      "matched_players": [
+        "Shubman Gill",
+        "RA Jadeja"
+      ]
+    },
+    {
+      "match_id": "1389403",
+      "format": "Test",
+      "date": "2024-03-07 00:00:00",
+      "opposition": "England",
+      "venue": "Himachal Pradesh Cricket Association Stadium, Dharamsala",
+      "overlap_count": 2,
+      "agreement_pct": 18.181818181818183,
+      "matched_players": [
+        "Shubman Gill",
+        "RA Jadeja"
+      ]
+    },
+    {
+      "match_id": "1415708",
+      "format": "T20",
+      "date": "2024-06-05 00:00:00",
+      "opposition": "Ireland",
+      "venue": "Nassau County International Cricket Stadium, New York",
+      "overlap_count": 3,
+      "agreement_pct": 27.27272727272727,
+      "matched_players": [
+        "RG Sharma",
+        "RA Jadeja",
+        "AR Patel"
+      ]
+    },
+    {
+      "match_id": "1415719",
+      "format": "T20",
+      "date": "2024-06-09 00:00:00",
+      "opposition": "Pakistan",
+      "venue": "Nassau County International Cricket Stadium, New York",
+      "overlap_count": 3,
+      "agreement_pct": 27.27272727272727,
+      "matched_players": [
+        "RG Sharma",
+        "RA Jadeja",
+        "AR Patel"
+      ]
+    },
+    {
+      "match_id": "1415725",
+      "format": "T20",
+      "date": "2024-06-12 00:00:00",
+      "opposition": "United States of America",
+      "venue": "Nassau County International Cricket Stadium, New York",
+      "overlap_count": 3,
+      "agreement_pct": 27.27272727272727,
+      "matched_players": [
+        "RG Sharma",
+        "RA Jadeja",
+        "AR Patel"
+      ]
+    },
+    {
+      "match_id": "1415747",
+      "format": "T20",
+      "date": "2024-06-22 00:00:00",
+      "opposition": "Bangladesh",
+      "venue": "Sir Vivian Richards Stadium, North Sound, Antigua",
+      "overlap_count": 4,
+      "agreement_pct": 36.36363636363637,
+      "matched_players": [
+        "RG Sharma",
+        "RA Jadeja",
+        "AR Patel",
+        "Kuldeep Yadav"
+      ]
+    }
+  ]
+}
