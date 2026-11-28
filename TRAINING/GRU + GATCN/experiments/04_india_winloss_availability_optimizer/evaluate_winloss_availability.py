@@ -259,27 +259,32 @@ def run_evaluation():
     print("=" * 75)
     
     print(f"\n[OVERALL SELECTION AGREEMENT (130 Matches)]")
-    print(f"1. Setting A (Active National Pool, Unfiltered):   {res_df['unconstrained_agreement_pct'].mean():.2f}% ({res_df['unconstrained_overlap'].mean():.1f} / 11 players)")
-    print(f"2. Setting C (Injury & Retirement Filtered):       {res_df['injury_filtered_agreement_pct'].mean():.2f}% ({res_df['injury_filtered_overlap'].mean():.1f} / 11 players)")
-    print(f"3. Setting B (Squad-Constrained Match Pool):       {res_df['squad_constrained_agreement_pct'].mean():.2f}% ({res_df['squad_constrained_overlap'].mean():.1f} / 11 players)")
+    for label, col_pct, col_ov in [
+        ("1. Setting A (Active National Pool, Unfiltered):", "unconstrained_agreement_pct", "unconstrained_overlap"),
+        ("2. Setting C (Injury & Retirement Filtered):    ", "injury_filtered_agreement_pct", "injury_filtered_overlap"),
+        ("3. Setting B (Squad-Constrained Match Pool):    ", "squad_constrained_agreement_pct", "squad_constrained_overlap"),
+    ]:
+        print(f"{label} {res_df[col_pct].mean():.2f}% +/- {res_df[col_pct].std(ddof=1):.2f}% ({res_df[col_ov].mean():.1f} +/- {res_df[col_ov].std(ddof=1):.1f} / 11)")
     
     wins_df = res_df[res_df['outcome'] == 'WIN']
     loss_df = res_df[res_df['outcome'] == 'LOSS']
     
     win_mean_b = wins_df['squad_constrained_agreement_pct'].mean()
+    win_std_b = wins_df['squad_constrained_agreement_pct'].std(ddof=1)
     loss_mean_b = loss_df['squad_constrained_agreement_pct'].mean()
+    loss_std_b = loss_df['squad_constrained_agreement_pct'].std(ddof=1)
     
     t_stat_b, p_val_b = ttest_ind(wins_df['squad_constrained_agreement_pct'], loss_df['squad_constrained_agreement_pct'], equal_var=False)
     u_stat_b, mwu_p_b = mannwhitneyu(wins_df['squad_constrained_agreement_pct'], loss_df['squad_constrained_agreement_pct'])
     
     print(f"\n[WIN VS LOSS STRATIFICATION (Setting B: Squad-Constrained)]")
-    print(f"  • Indian Wins (N = {len(wins_df)}):   {win_mean_b:.2f}% agreement ({wins_df['squad_constrained_overlap'].mean():.1f} / 11 players)")
-    print(f"  • Indian Losses (N = {len(loss_df)}): {loss_mean_b:.2f}% agreement ({loss_df['squad_constrained_overlap'].mean():.1f} / 11 players)")
+    print(f"  • Indian Wins (N = {len(wins_df)}):   {win_mean_b:.2f}% +/- {win_std_b:.2f}% ({wins_df['squad_constrained_overlap'].mean():.1f} / 11)")
+    print(f"  • Indian Losses (N = {len(loss_df)}): {loss_mean_b:.2f}% +/- {loss_std_b:.2f}% ({loss_df['squad_constrained_overlap'].mean():.1f} / 11)")
     print(f"  • Difference (Wins - Losses):     {win_mean_b - loss_mean_b:+.2f}%")
     print(f"  • Welch's t-test:                 t = {t_stat_b:.3f}, p-value = {p_val_b:.4e}")
     print(f"  • Mann-Whitney U test:            U = {u_stat_b:.1f}, p-value = {mwu_p_b:.4e}")
     
-    print(f"\n[BREAKDOWN BY CRICKET FORMAT (Setting B: Squad-Constrained)]")
+    print(f"\n[BREAKDOWN BY CRICKET FORMAT (ALL 3 SETTINGS, MEAN +/- STD)]")
     format_summary = {}
     for fmt in ["Test", "ODI", "T20"]:
         fmt_all = res_df[res_df['format'] == fmt]
@@ -287,21 +292,31 @@ def run_evaluation():
         fmt_loss = fmt_all[fmt_all['outcome'] == 'LOSS']
         
         all_m = fmt_all['squad_constrained_agreement_pct'].mean()
+        all_s = fmt_all['squad_constrained_agreement_pct'].std(ddof=1)
         w_m = fmt_wins['squad_constrained_agreement_pct'].mean() if len(fmt_wins) > 0 else 0.0
+        w_s = fmt_wins['squad_constrained_agreement_pct'].std(ddof=1) if len(fmt_wins) > 1 else 0.0
         l_m = fmt_loss['squad_constrained_agreement_pct'].mean() if len(fmt_loss) > 0 else 0.0
+        l_s = fmt_loss['squad_constrained_agreement_pct'].std(ddof=1) if len(fmt_loss) > 1 else 0.0
+        a_m, a_s = fmt_all['unconstrained_agreement_pct'].mean(), fmt_all['unconstrained_agreement_pct'].std(ddof=1)
+        c_m, c_s = fmt_all['injury_filtered_agreement_pct'].mean(), fmt_all['injury_filtered_agreement_pct'].std(ddof=1)
         
         format_summary[fmt] = {
             "total_matches": len(fmt_all),
             "wins_count": len(fmt_wins),
             "loss_count": len(fmt_loss),
             "overall_agreement_pct": float(all_m),
+            "overall_std_pct": float(all_s),
             "wins_agreement_pct": float(w_m),
+            "wins_std_pct": float(w_s),
             "loss_agreement_pct": float(l_m),
+            "loss_std_pct": float(l_s),
             "delta_pct": float(w_m - l_m),
-            "unconstrained_pct": float(fmt_all['unconstrained_agreement_pct'].mean()),
-            "injury_filtered_pct": float(fmt_all['injury_filtered_agreement_pct'].mean())
+            "unconstrained_pct": float(a_m),
+            "unconstrained_std_pct": float(a_s),
+            "injury_filtered_pct": float(c_m),
+            "injury_filtered_std_pct": float(c_s)
         }
-        print(f"  • {fmt:5s} | Unconst: {fmt_all['unconstrained_agreement_pct'].mean():.1f}% | InjFilt: {fmt_all['injury_filtered_agreement_pct'].mean():.1f}% | Squad: {all_m:.1f}% (Wins {len(fmt_wins)}: {w_m:.1f}%, Losses {len(fmt_loss)}: {l_m:.1f}%)")
+        print(f"  • {fmt:5s} | A: {a_m:.1f}+/-{a_s:.1f}% | C: {c_m:.1f}+/-{c_s:.1f}% | B: {all_m:.1f}+/-{all_s:.1f}% | B-Wins ({len(fmt_wins)}): {w_m:.1f}+/-{w_s:.1f}% | B-Losses ({len(fmt_loss)}): {l_m:.1f}+/-{l_s:.1f}%")
 
     # -------------------------------------------------------------
     # 5. Generate Visual Figures
@@ -352,14 +367,19 @@ def run_evaluation():
             "total_matches_evaluated": len(res_df),
             "active_pool_size": len(cand_active_pool),
             "unconstrained_mean_agreement": float(res_df['unconstrained_agreement_pct'].mean()),
+            "unconstrained_std_agreement": float(res_df['unconstrained_agreement_pct'].std(ddof=1)),
             "injury_filtered_mean_agreement": float(res_df['injury_filtered_agreement_pct'].mean()),
-            "squad_constrained_mean_agreement": float(res_df['squad_constrained_agreement_pct'].mean())
+            "injury_filtered_std_agreement": float(res_df['injury_filtered_agreement_pct'].std(ddof=1)),
+            "squad_constrained_mean_agreement": float(res_df['squad_constrained_agreement_pct'].mean()),
+            "squad_constrained_std_agreement": float(res_df['squad_constrained_agreement_pct'].std(ddof=1))
         },
         "win_vs_loss_analysis": {
             "wins_count": len(wins_df),
             "losses_count": len(loss_df),
             "wins_squad_constrained_agreement_pct": float(win_mean_b),
+            "wins_squad_constrained_std_pct": float(win_std_b),
             "loss_squad_constrained_agreement_pct": float(loss_mean_b),
+            "loss_squad_constrained_std_pct": float(loss_std_b),
             "delta_agreement_pct": float(win_mean_b - loss_mean_b),
             "welch_t_stat": float(t_stat_b),
             "welch_p_val": float(p_val_b),
@@ -367,7 +387,7 @@ def run_evaluation():
             "mann_whitney_p": float(mwu_p_b)
         },
         "format_summary": format_summary,
-        "sample_fixtures": records[:15]
+        "all_fixtures": records
     }
     json_path = os.path.join(Config.RESULTS_DIR, "winloss_availability_benchmark.json")
     with open(json_path, "w") as f:

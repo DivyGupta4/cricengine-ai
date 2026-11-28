@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CricEngine AI — Data & Match Explorer</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --nav: #004f3b;
+      --nav-dark: #00382a;
+      --accent: #0f766e;
+      --blue: #0b2545;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #64748b;
+      --win: #dcfce7;
+      --win-txt: #166534;
+      --loss: #fee2e2;
+      --loss-txt: #991b1b;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); font-size: 13.5px; }
+    header { background: var(--nav); color: #fff; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; height: 54px; box-shadow: 0 2px 6px rgba(0,0,0,.15); position: sticky; top: 0; z-index: 20; }
+    .brand { font-weight: 800; font-size: 17px; letter-spacing: .3px; display: flex; align-items: center; gap: 10px; }
+    .brand span.badge { background: rgba(255,255,255,.18); padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+    nav { display: flex; gap: 6px; }
+    nav button { background: transparent; border: none; color: #d1fae5; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 13px; }
+    nav button.active { background: #ffffff; color: var(--nav-dark); }
+    nav button:hover:not(.active) { background: rgba(255,255,255,.12); }
+    .container { max-width: 1400px; margin: 16px auto; padding: 0 16px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .filters { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 12px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+    .filters select, .filters input { padding: 7px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; background: #fff; }
+    .btn { background: var(--nav); color: #fff; border: none; border-radius: 6px; padding: 7px 13px; cursor: pointer; font-weight: 600; font-size: 13px; }
+    .btn.secondary { background: #475569; }
+    .btn.sm { padding: 4px 9px; font-size: 12px; }
+    .btn:disabled { opacity: .45; cursor: default; }
+    .grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 12px; }
+    .match-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; cursor: pointer; transition: transform .1s, box-shadow .1s; }
+    .match-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,.08); border-color: var(--accent); }
+    .mc-top { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); margin-bottom: 6px; }
+    .fmt-pill { background: var(--blue); color: #fff; padding: 1px 7px; border-radius: 4px; font-weight: 700; font-size: 11px; }
+    .fmt-pill.T20 { background: #7c3aed; }
+    .fmt-pill.ODI { background: #0369a1; }
+    .fmt-pill.Test { background: #9f1239; }
+    .mc-teams { font-size: 15px; font-weight: 700; margin-bottom: 4px; color: var(--text); }
+    .mc-scores { font-size: 12.5px; color: #334155; font-weight: 600; margin-bottom: 6px; }
+    .mc-result { font-size: 12px; color: var(--nav); font-weight: 600; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 14px; margin-bottom: 14px; }
+    .split-layout { display: grid; grid-template-columns: 280px 1fr; gap: 14px; align-items: start; }
+    .table-list { background: var(--card); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .tl-head { background: #f8fafc; padding: 9px 12px; font-weight: 700; border-bottom: 1px solid var(--border); font-size: 12px; text-transform: uppercase; color: var(--muted); }
+    .tl-item { padding: 8px 12px; border-bottom: 1px solid #f1f5f9; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .tl-item:hover { background: #f8fafc; }
+    .tl-item.active { background: #ecfdf5; border-left: 3px solid var(--nav); font-weight: 700; }
+    .tl-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12.5px; }
+    .tl-cnt { font-size: 11px; color: var(--muted); background: #f1f5f9; padding: 1px 6px; border-radius: 99px; flex-shrink: 0; }
+    .tbl-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 6px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th { background: #f8fafc; text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); font-weight: 700; color: #334155; white-space: nowrap; }
+    td { padding: 6px 10px; border-bottom: 1px solid #f1f5f9; white-space: nowrap; }
+    tr:hover td { background: #f8fafc; }
+    .subtabs { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .subtabs button { background: #e2e8f0; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 12.5px; color: #334155; }
+    .subtabs button.active { background: var(--nav); color: #fff; }
+    .pill-win { background: var(--win); color: var(--win-txt); padding: 2px 8px; border-radius: 99px; font-weight: 700; font-size: 11px; }
+    .pill-loss { background: var(--loss); color: var(--loss-txt); padding: 2px 8px; border-radius: 99px; font-weight: 700; font-size: 11px; }
+    .pager { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-size: 12.5px; color: var(--muted); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .chip { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; padding: 4px 10px; border-radius: 99px; cursor: pointer; font-size: 12px; font-weight: 600; }
+    .chip.matched { background: #dcfce7; color: #166534; border-color: #86efac; }
+    .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .stat-box { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; }
+    .stat-box .lbl { font-size: 11.5px; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+    .stat-box .val { font-size: 20px; font-weight: 800; color: var(--blue); margin-top: 2px; }
+    @media (max-width: 900px) { .split-layout { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      🏏 CricEngine AI Explorer
+      <span class="badge">14 DuckDB Tables • Feature & Rating Stores</span>
+    </div>
+    <nav>
+      <button class="active" onclick="switchTab('matches', this)">Match Center</button>
+      <button onclick="switchTab('tables', this)">14 Tables &amp; Data Lake</button>
+      <button onclick="switchTab('players', this)">Player &amp; 5×16 Matrix</button>
+      <button onclick="switchTab('exp4', this)">Exp 4 Predictions</button>
+    </nav>
+  </header>
+
+  <div class="container">
+    <!-- TAB 1: MATCH CENTER -->
+    <section id="tab-matches" class="panel active">
+      <div id="match-list-view">
+        <div class="filters">
+          <select id="m-format"><option value="">All Formats</option></select>
+          <select id="m-team"><option value="">All Teams</option></select>
+          <select id="m-year"><option value="">All Years</option></select>
+          <input id="m-q" type="text" placeholder="Search match ID, venue, series..." style="min-width:220px;flex:1" />
+          <button class="btn" onclick="loadMatches(1)">Filter Matches</button>
+        </div>
+        <div id="match-cards" class="grid-cards"></div>
+        <div class="pager">
+          <span id="m-info"></span>
+          <div>
+            <button class="btn sm secondary" id="m-prev" onclick="loadMatches(mPage-1)">Prev</button>
+            <button class="btn sm secondary" id="m-next" onclick="loadMatches(mPage+1)">Next</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="match-detail-view" style="display:none">
+        <button class="btn sm secondary" onclick="closeMatchDetail()" style="margin-bottom:10px">← Back to Matches</button>
+        <div id="match-header" class="card"></div>
+        <div class="subtabs" id="match-subtabs">
+          <button class="active" onclick="showMatchSection('scorecard', this)">Scorecards</button>
+          <button onclick="showMatchSection('balls', this)">Ball-by-Ball (fact_ball_by_ball)</button>
+          <button onclick="showMatchSection('features', this)">16 ML Features (feature_store_v3b)</button>
+        </div>
+        <div id="msec-scorecard"></div>
+        <div id="msec-balls" style="display:none"></div>
+        <div id="msec-features" style="display:none"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 14 TABLES & DATA LAKE EXPLORER -->
+    <section id="tab-tables" class="panel">
+      <div class="split-layout">
+        <div class="table-list">
+          <div class="tl-head">14 DuckDB Tables &amp; Lake Views</div>
+          <div id="table-sidebar"></div>
+        </div>
+        <div>
+          <div class="filters">
+            <strong id="t-active-name" style="color:var(--blue)">dim_match</strong>
+            <input id="t-match-id" type="text" placeholder="Filter match_id (optional)" style="width:140px" />
+            <select id="t-format"><option value="">Format: Any</option><option>Test</option><option>ODI</option><option>T20</option></select>
+            <input id="t-q" type="text" placeholder="Text search across columns..." style="flex:1;min-width:160px" />
+            <button class="btn" onclick="loadTableData(1)">Query</button>
+            <button class="btn secondary" onclick="exportTableCSV()">Download CSV</button>
+          </div>
+          <div class="card" style="padding:10px 12px">
+            <details>
+              <summary style="cursor:pointer;font-weight:700;color:var(--secondary)">View Exact Schema &amp; Column Types (<span id="t-col-cnt">0</span> columns)</summary>
+              <div id="t-schema" style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px"></div>
+            </details>
+          </div>
+          <div class="card" style="padding:10px">
+            <div class="tbl-wrap"><table id="t-grid"></table></div>
+            <div class="pager">
+              <span id="t-info"></span>
+              <div>
+                <button class="btn sm secondary" id="t-prev" onclick="loadTableData(tPage-1)">Prev</button>
+                <button class="btn sm secondary" id="t-next" onclick="loadTableData(tPage+1)">Next</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PLAYER PROFILE & 5x16 MATRIX -->
+    <section id="tab-players" class="panel">
+      <div class="filters">
+        <input id="p-q" type="text" placeholder="Search player name (e.g. Kohli, Bumrah, Pant)..." style="flex:1;min-width:220px" />
+        <select id="p-nat"><option value="">All Countries</option><option value="India" selected>India</option></select>
+        <input id="p-before-date" type="date" value="2025-10-19" title="Inspect 5-match GRU sequence strictly BEFORE this date" />
+        <button class="btn" onclick="searchPlayers()">Search Player</button>
+      </div>
+      <div id="p-results" class="chips"></div>
+      <div id="p-detail"></div>
+    </section>
+
+    <!-- TAB 4: EXP 4 PREDICTIONS EXPLORER -->
+    <section id="tab-exp4" class="panel">
+      <div class="stats-row" id="e4-stats"></div>
+      <div class="filters">
+        <select id="e4-fmt"><option value="">All Formats</option><option>Test</option><option>ODI</option><option>T20</option></select>
+        <select id="e4-out"><option value="">All Outcomes</option><option value="WIN">India Wins</option><option value="LOSS">India Losses</option><option value="OTHER">Draw / Tie / NR</option></select>
+        <button class="btn" onclick="loadExp4()">Filter 130 India Matches</button>
+      </div>
+      <div class="card">
+        <div class="tbl-wrap"><table id="e4-table"></table></div>
+      </div>
+    </section>
+  </div>
+
+<script>
+let meta = {}, mPage = 1, tPage = 1, activeTable = 'dim_match', currentMatchData = null, exp4Loaded = false;
+
+async function api(url) {
+  const r = await fetch(url);
+  return r.json();
+}
+
+function switchTab(name, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+  if (name === 'exp4' && !exp4Loaded) loadExp4();
+}
+
+async function init() {
+  meta = await api('/api/meta');
+  const mf = document.getElementById('m-format');
+  meta.formats.forEach(f => mf.innerHTML += `<option value="${f}">${f}</option>`);
+  const mt = document.getElementById('m-team');
+  meta.teams.forEach(t => mt.innerHTML += `<option value="${t}" ${t==='India'?'selected':''}>${t}</option>`);
+  const my = document.getElementById('m-year');
+  meta.years.forEach(y => my.innerHTML += `<option value="${y}">${y}</option>`);
+
+  const sb = document.getElementById('table-sidebar');
+  sb.innerHTML = meta.tables.map(t => `
+    <div class="tl-item ${t.name===activeTable?'active':''}" onclick="selectTable('${t.name}', this)">
+      <div>
+        <div class="tl-name">${t.name}</div>
+        <div style="font-size:10.5px;color:#64748b">${t.kind}</div>
+      </div>
+      <span class="tl-cnt">${t.rows.toLocaleString()}</span>
+    </div>
+  `).join('');
+
+  loadMatches(1);
+  loadTableData(1);
+  searchPlayers('Kohli');
+}
+
+async function loadMatches(page) {
+  mPage = Math.max(1, page);
+  const fmt = document.getElementById('m-format').value;
+  const team = document.getElementById('m-team').value;
+  const yr = document.getElementById('m-year').value;
+  const q = document.getElementById('m-q').value;
+  const res = await api(`/api/matches?format=${encodeURIComponent(fmt)}&team=${encodeURIComponent(team)}&year=${encodeURIComponent(yr)}&q=${encodeURIComponent(q)}&page=${mPage}&limit=24`);
+  const cards = document.getElementById('match-cards');
+  cards.innerHTML = res.matches.map(m => {
+    let outcomeTxt = m.outcome_winner ? `${m.outcome_winner} won` + (m.win_by_margin ? ` by ${m.win_by_margin} ${m.win_by_type}` : '') : (m.outcome_result || 'Completed');
+    return `
+      <div class="match-card" onclick="openMatch('${m.match_id}')">
+        <div class="mc-top">
+          <span><span class="fmt-pill ${m.match_format}">${m.match_format}</span> &nbsp;${m.start_date || ''}</span>
+          <span>ID: ${m.match_id}</span>
+        </div>
+        <div class="mc-teams">${m.team_1} vs ${m.team_2}</div>
+        <div class="mc-scores">${m.scores_summary || ''}</div>
+        <div style="font-size:11.5px;color:#64748b;margin-bottom:4px">${m.venue_name || ''} ${m.city ? '• '+m.city : ''}</div>
+        <div class="mc-result">${outcomeTxt}</div>
+      </div>
+    `;
+  }).join('');
+  document.getElementById('m-info').textContent = `Showing page ${res.page} (${res.total.toLocaleString()} matches total)`;
+  document.getElementById('m-prev').disabled = mPage <= 1;
+  document.getElementById('m-next').disabled = mPage * res.limit >= res.total;
+}
+
+async function openMatch(id) {
+  const d = await api(`/api/match/${encodeURIComponent(id)}`);
+  currentMatchData = d;
+  document.getElementById('match-list-view').style.display = 'none';
+  document.getElementById('match-detail-view').style.display = 'block';
+
+  const info = d.info;
+  const resTxt = info.outcome_winner ? `${info.outcome_winner} won` + (info.win_by_margin ? ` by ${info.win_by_margin} ${info.win_by_type}` : '') : (info.outcome_result || '');
+  document.getElementById('match-header').innerHTML = `
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center">
+      <div>
+        <span class="fmt-pill ${info.match_format}">${info.match_format}</span>
+        <span style="color:#64748b;margin-left:8px">${info.competition_name || ''} • ${String(info.start_date).slice(0,10)} • Match ID: ${info.match_id}</span>
+        <h2 style="margin:6px 0 4px 0;color:var(--blue)">${info.team_1} vs ${info.team_2}</h2>
+        <div style="color:#475569">${info.venue_name || ''} ${info.city ? '('+info.city+')' : ''} • Toss: ${info.toss_winner || '-'} (${info.toss_decision || '-'})</div>
+      </div>
+      <div style="background:#ecfdf5;border:1px solid #a7f3d0;padding:8px 14px;border-radius:8px;font-weight:700;color:var(--nav)">${resTxt}</div>
+    </div>
+  `;
+
+  // Scorecards
+  let scHtml = '';
+  d.innings.forEach(inn => {
+    const bats = d.batting.filter(b => b.innings_num === inn.innings_num);
+    const bowls = d.bowling.filter(b => b.innings_num === inn.innings_num);
+    scHtml += `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <strong style="font-size:15px;color:var(--nav)">Innings ${inn.innings_num}: ${inn.batting_team}</strong>
+          <strong style="font-size:15px">${inn.total_runs_scored}/${inn.total_wickets_lost} (${Math.floor(inn.total_legal_deliveries/6)}.${inn.total_legal_deliveries%6} ov)</strong>
+        </div>
+        <div class="tbl-wrap" style="margin-bottom:10px">
+          <table>
+            <thead><tr><th>Batter</th><th>Dismissal</th><th>R</th><th>B</th><th>4s</th><th>6s</th><th>SR</th></tr></thead>
+            <tbody>${bats.map(b => {
+              let dis = b.dismissal_kind === 'not out' ? '<span style="color:#059669;font-weight:600">not out</span>' : `${b.dismissal_kind} ${b.dismissal_fielders ? '('+b.dismissal_fielders+') ' : ''}${b.dismissal_bowler ? 'b '+b.dismissal_bowler : ''}`;
+              return `<tr><td><a href="#" onclick="jumpToPlayer('${b.player_id}','${String(info.start_date).slice(0,10)}');return false;" style="color:#0369a1;font-weight:600;text-decoration:none">${b.player_name}</a></td><td>${dis}</td><td><strong>${b.runs}</strong></td><td>${b.balls}</td><td>${b.fours}</td><td>${b.sixes}</td><td>${b.sr}</td></tr>`;
+            }).join('')}</tbody>
+          </table>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Bowler</th><th>O</th><th>R</th><th>W</th><th>Econ</th><th>Dots</th></tr></thead>
+            <tbody>${bowls.map(b => `<tr><td><a href="#" onclick="jumpToPlayer('${b.player_id}','${String(info.start_date).slice(0,10)}');return false;" style="color:#0369a1;font-weight:600;text-decoration:none">${b.player_name}</a></td><td>${b.overs}</td><td>${b.runs_conceded}</td><td><strong>${b.wickets}</strong></td><td>${b.econ}</td><td>${b.dots}</td></tr>`).join('')}</tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  });
+  document.getElementById('msec-scorecard').innerHTML = scHtml;
+
+  // Ball by Ball
+  document.getElementById('msec-balls').innerHTML = `
+    <div class="card"><div class="tbl-wrap" style="max-height:520px"><table>
+      <thead><tr><th>Inn</th><th>Over.Ball</th><th>Phase</th><th>Batter</th><th>Bowler</th><th>Bat Runs</th><th>Extras</th><th>Total</th><th>Wicket</th></tr></thead>
+      <tbody>${d.balls.map(b => `<tr style="${b.is_wicket?'background:#fef2f2':''}"><td>${b.innings_num}</td><td>${b.over_num}.${b.delivery_num}</td><td>${b.match_phase||''}</td><td>${b.batter}</td><td>${b.bowler}</td><td>${b.runs_batter}</td><td>${b.runs_extras}</td><td><strong>${b.runs_total}</strong></td><td>${b.is_wicket ? '<span class="pill-loss">'+(b.dismissal_kind||'OUT')+'</span>' : ''}</td></tr>`).join('')}</tbody>
+    </table></div></div>`;
+
+  // 16 ML Features
+  if (d.features.length > 0) {
+    const fCols = Object.keys(d.features[0]);
+    document.getElementById('msec-features').innerHTML = `
+      <div class="card">
+        <div style="margin-bottom:8px;color:#475569">Exact rows from <code>feature_store_v3b/player_match</code> for this match (the 16 features fed to GRU+GATCN):</div>
+        <div class="tbl-wrap"><table>
+          <thead><tr>${fCols.map(c => `<th>${c}</th>`).join('')}</tr></thead>
+          <tbody>${d.features.map(r => `<tr>${fCols.map(c => `<td>${r[c] ?? ''}</td>`).join('')}</tr>`).join('')}</tbody>
+        </table></div>
+      </div>`;
+  }
+  showMatchSection('scorecard', document.querySelector('#match-subtabs button'));
+}
+
+function closeMatchDetail() {
+  document.getElementById('match-detail-view').style.display = 'none';
+  document.getElementById('match-list-view').style.display = 'block';
+}
+
+function showMatchSection(sec, btn) {
+  ['scorecard', 'balls', 'features'].forEach(s => document.getElementById('msec-' + s).style.display = s === sec ? 'block' : 'none');
+  document.querySelectorAll('#match-subtabs button').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+}
+
+function selectTable(name, el) {
+  activeTable = name;
+  document.querySelectorAll('.tl-item').forEach(i => i.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('t-active-name').textContent = name;
+  loadTableData(1);
+}
+
+async function loadTableData(page) {
+  tPage = Math.max(1, page);
+  const mid = document.getElementById('t-match-id').value;
+  const fmt = document.getElementById('t-format').value;
+  const q = document.getElementById('t-q').value;
+  const res = await api(`/api/table?name=${encodeURIComponent(activeTable)}&match_id=${encodeURIComponent(mid)}&format=${encodeURIComponent(fmt)}&q=${encodeURIComponent(q)}&page=${tPage}&limit=40`);
+  document.getElementById('t-col-cnt').textContent = res.schema.length;
+  document.getElementById('t-schema').innerHTML = res.schema.map(s => `<span style="background:#f1f5f9;padding:2px 7px;border-radius:4px;font-size:11.5px"><strong>${s.column_name}</strong>: <span style="color:#64748b">${s.column_type}</span></span>`).join('');
+  const cols = res.schema.map(s => s.column_name);
+  document.getElementById('t-grid').innerHTML = `
+    <thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead>
+    <tbody>${res.rows.map(r => `<tr>${cols.map(c => `<td>${r[c] === null ? '<span style="color:#cbd5e1">NULL</span>' : String(r[c]).slice(0, 60)}</td>`).join('')}</tr>`).join('')}</tbody>
+  `;
+  document.getElementById('t-info').textContent = `Page ${res.page} • ${res.total.toLocaleString()} matching rows`;
+  document.getElementById('t-prev').disabled = tPage <= 1;
+  document.getElementById('t-next').disabled = tPage * res.limit >= res.total;
+}
+
+function exportTableCSV() {
+  const mid = document.getElementById('t-match-id').value;
+  const fmt = document.getElementById('t-format').value;
+  const q = document.getElementById('t-q').value;
+  window.location = `/api/table?name=${encodeURIComponent(activeTable)}&match_id=${encodeURIComponent(mid)}&format=${encodeURIComponent(fmt)}&q=${encodeURIComponent(q)}&export=csv`;
+}
+
+async function searchPlayers(overrideQ) {
+  const q = overrideQ !== undefined ? overrideQ : document.getElementById('p-q').value;
+  if (overrideQ !== undefined) document.getElementById('p-q').value = overrideQ;
+  const nat = document.getElementById('p-nat').value;
+  const res = await api(`/api/players?q=${encodeURIComponent(q)}&nationality=${encodeURIComponent(nat)}&limit=18`);
+  document.getElementById('p-results').innerHTML = res.players.map(p => `<span class="chip" onclick="loadPlayer('${p.player_id}')">${p.canonical_name} (${p.nationality||'?'})</span>`).join('');
+  if (res.players.length > 0 && overrideQ) loadPlayer(res.players[0].player_id);
+}
+
+function jumpToPlayer(pid, dateStr) {
+  document.getElementById('p-before-date').value = dateStr;
+  switchTab('players', document.querySelectorAll('nav button')[2]);
+  loadPlayer(pid);
+}
+
+async function loadPlayer(pid) {
+  const bdate = document.getElementById('p-before-date').value || '2099-12-31';
+  const d = await api(`/api/player/${encodeURIComponent(pid)}?before_date=${encodeURIComponent(bdate)}`);
+  const b = d.bio;
+  const fcols = meta.feature_cols || [];
+  document.getElementById('p-detail').innerHTML = `
+    <div class="card">
+      <h2 style="margin:0 0 4px 0;color:var(--blue)">${b.canonical_name} <span style="font-size:13px;color:#64748b">(${b.full_name || ''} • ID: ${b.player_id})</span></h2>
+      <div style="color:#475569;margin-bottom:10px">Country: <strong>${b.nationality || '-'}</strong> | Role: <strong>${b.current_role || b.observed_historical_role || '-'}</strong> | Batting: <strong>${b.batting_hand || '-'}</strong> | Bowling: <strong>${b.bowling_style || '-'}</strong></div>
+      <div class="tbl-wrap" style="margin-bottom:10px">
+        <table>
+          <thead><tr><th>Format</th><th>Matches</th><th>Runs</th><th>Balls</th><th>Avg SR</th><th>High Score</th><th>Wickets</th><th>Avg Econ</th></tr></thead>
+          <tbody>${d.career.map(c => `<tr><td><span class="fmt-pill ${c.match_format}">${c.match_format}</span></td><td>${c.matches}</td><td><strong>${c.runs}</strong></td><td>${c.balls}</td><td>${c.avg_sr}</td><td>${c.high_score}</td><td><strong>${c.wickets}</strong></td><td>${c.avg_econ ?? '-'}</td></tr>`).join('')}</tbody>
+        </table>
+      </div>
+      ${d.ratings.length ? `<div style="margin-bottom:6px;font-weight:700;color:var(--nav)">Baseline Rating Store (rating_store_v4.player_rating_current):</div>
+      <div class="tbl-wrap"><table><thead><tr><th>Format</th><th>Bat Rating</th><th>Bowl Rating</th><th>All-Round</th><th>VORP Rating</th><th>Inferred Role</th><th>Last Match</th></tr></thead>
+      <tbody>${d.ratings.map(r => `<tr><td>${r.match_format}</td><td>${r.r_bat} ± ${r.rd_bat}</td><td>${r.r_bowl} ± ${r.rd_bowl}</td><td>${r.r_allround}</td><td>${r.vorp_rating}</td><td>${r.inferred_role}</td><td>${r.last_match_date}</td></tr>`).join('')}</tbody></table></div>` : ''}
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 6px 0;color:var(--blue)">Exact 5 × 16 Input Sequence Before ${bdate} (Raw Values → GRU Input)</h3>
+      <div class="tbl-wrap" style="margin-bottom:12px"><table>
+        <thead><tr><th>Date</th><th>Fmt</th><th>Opposition</th>${fcols.map(c => `<th>${c}</th>`).join('')}</tr></thead>
+        <tbody>${d.recent5_raw.map(r => `<tr><td>${String(r.start_date).slice(0,10)}</td><td>${r.match_format}</td><td>${r.opposition_team}</td>${fcols.map(c => `<td>${r[c] ?? 0}</td>`).join('')}</tr>`).join('')}</tbody>
+      </table></div>
+
+      <h3 style="margin:0 0 6px 0;color:var(--nav)">Exact 5 × 16 Z-Scored Matrix (z = (x - μ) / σ Fed Directly Into Neural Network)</h3>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Date</th><th>Fmt</th><th>Opposition</th>${fcols.map(c => `<th>${c}</th>`).join('')}</tr></thead>
+        <tbody>${d.recent5_z.map(r => `<tr><td>${r.start_date}</td><td>${r.match_format}</td><td>${r.opposition_team}</td>${fcols.map(c => `<td style="color:${r[c]>0.5?'#166534':(r[c]<-0.5?'#991b1b':'#334155')}">${r[c]}</td>`).join('')}</tr>`).join('')}</tbody>
+      </table></div>
+    </div>
+  `;
+}
+
+async function loadExp4() {
+  exp4Loaded = true;
+  const fmt = document.getElementById('e4-fmt').value;
+  const out = document.getElementById('e4-out').value;
+  const d = await api(`/api/exp4_matches?format=${encodeURIComponent(fmt)}&outcome=${encodeURIComponent(out)}`);
+  const s = d.summary;
+  document.getElementById('e4-stats').innerHTML = `
+    <div class="stat-box"><div class="lbl">India Matches (2024–26)</div><div class="val">${s.total_matches_evaluated}</div></div>
+    <div class="stat-box"><div class="lbl">Setting A (Active Pool)</div><div class="val">${s.unconstrained_mean_agreement?.toFixed(1)}% ± ${s.unconstrained_std_agreement?.toFixed(1)}%</div></div>
+    <div class="stat-box"><div class="lbl">Setting C (Injury Filtered)</div><div class="val">${s.injury_filtered_mean_agreement?.toFixed(1)}% ± ${s.injury_filtered_std_agreement?.toFixed(1)}%</div></div>
+    <div class="stat-box"><div class="lbl">Setting B (Squad — Finalized)</div><div class="val" style="color:var(--nav)">${s.squad_constrained_mean_agreement?.toFixed(1)}% ± ${s.squad_constrained_std_agreement?.toFixed(1)}%</div></div>
+  `;
+  document.getElementById('e4-table').innerHTML = `
+    <thead><tr><th>Date</th><th>Fmt</th><th>Opposition</th><th>Outcome</th><th>Squad</th><th>Set A</th><th>Set C</th><th>Set B (Squad)</th><th>Actual XI vs Setting B Selected XI</th></tr></thead>
+    <tbody>${d.fixtures.map(m => {
+      const act = new Set(m.actual_xi_names || []);
+      const predChips = (m.squad_selected_xi_names || []).map(n => `<span class="chip ${act.has(n)?'matched':''}" style="padding:1px 6px;font-size:11px">${n}</span>`).join(' ');
+      const pill = m.outcome === 'WIN' ? '<span class="pill-win">WIN</span>' : (m.outcome === 'LOSS' ? '<span class="pill-loss">LOSS</span>' : '<span class="tl-cnt">OTHER</span>');
+      return `<tr>
+        <td>${m.start_date}</td>
+        <td><span class="fmt-pill ${m.format}">${m.format}</span></td>
+        <td>${m.opposition}</td>
+        <td>${pill}</td>
+        <td>${m.squad_size}</td>
+        <td>${m.unconstrained_overlap}/11</td>
+        <td>${m.injury_filtered_overlap}/11</td>
+        <td><strong>${m.squad_constrained_overlap}/11 (${m.squad_constrained_agreement_pct.toFixed(0)}%)</strong></td>
+        <td style="white-space:normal;min-width:340px">${predChips}</td>
+      </tr>`;
+    }).join('')}</tbody>
+  `;
+}
+
+init();
+</script>
+</body>
+</html>
