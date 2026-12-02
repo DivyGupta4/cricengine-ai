@@ -1,0 +1,154 @@
+{
+  "duckdb_participation_roles": [
+    {
+      "participation_role": "STARTING_XI",
+      "in_starting_xi": true,
+      "cnt": 194219
+    },
+    {
+      "participation_role": "BENCH_NOMINATED",
+      "in_starting_xi": false,
+      "cnt": 5770
+    },
+    {
+      "participation_role": "IMPACT_PLAYER",
+      "in_starting_xi": false,
+      "cnt": 670
+    },
+    {
+      "participation_role": "CONCUSSION_SUB",
+      "in_starting_xi": false,
+      "cnt": 50
+    }
+  ],
+  "enrichment_v3b_roles": [
+    {
+      "participation_role": "STARTING_XI",
+      "in_starting_xi": true,
+      "cnt": 194219
+    },
+    {
+      "participation_role": "STARTING_XI_INACTIVE",
+      "in_starting_xi": true,
+      "cnt": 5485
+    },
+    {
+      "participation_role": "IMPACT_PLAYER",
+      "in_starting_xi": false,
+      "cnt": 670
+    },
+    {
+      "participation_role": "BENCH_NOMINATED",
+      "in_starting_xi": false,
+      "cnt": 285
+    },
+    {
+      "participation_role": "CONCUSSION_SUB",
+      "in_starting_xi": false,
+      "cnt": 50
+    }
+  ],
+  "duckdb_vs_v3b_reconciliation": [
+    {
+      "duck_role": "STARTING_XI",
+      "duck_xi": true,
+      "v3b_role": "STARTING_XI",
+      "v3b_xi": true,
+      "cnt": 194219
+    },
+    {
+      "duck_role": "BENCH_NOMINATED",
+      "duck_xi": false,
+      "v3b_role": "STARTING_XI_INACTIVE",
+      "v3b_xi": true,
+      "cnt": 5485
+    },
+    {
+      "duck_role": "IMPACT_PLAYER",
+      "duck_xi": false,
+      "v3b_role": "IMPACT_PLAYER",
+      "v3b_xi": false,
+      "cnt": 670
+    },
+    {
+      "duck_role": "BENCH_NOMINATED",
+      "duck_xi": false,
+      "v3b_role": "BENCH_NOMINATED",
+      "v3b_xi": false,
+      "cnt": 285
+    },
+    {
+      "duck_role": "CONCUSSION_SUB",
+      "duck_xi": false,
+      "v3b_role": "CONCUSSION_SUB",
+      "v3b_xi": false,
+      "cnt": 50
+    }
+  ],
+  "non_xi_1005_vs_replacement_825": [
+    {
+      "non_xi_role": "IMPACT_PLAYER",
+      "replacement_reason": "impact_player",
+      "cnt": 670,
+      "active_count": 645.0
+    },
+    {
+      "non_xi_role": "BENCH_NOMINATED",
+      "replacement_reason": "NO_REPLACEMENT_RECORD",
+      "cnt": 269,
+      "active_count": 0.0
+    },
+    {
+      "non_xi_role": "IN_STARTING_XI_OR_OTHER",
+      "replacement_reason": "supersub",
+      "cnt": 84,
+      "active_count": 0.0
+    },
+    {
+      "non_xi_role": "CONCUSSION_SUB",
+      "replacement_reason": "concussion_substitute",
+      "cnt": 50,
+      "active_count": 46.0
+    },
+    {
+      "non_xi_role": "BENCH_NOMINATED",
+      "replacement_reason": "supersub",
+      "cnt": 13,
+      "active_count": 0.0
+    },
+    {
+      "non_xi_role": "IN_STARTING_XI_OR_OTHER",
+      "replacement_reason": "covid_replacement",
+      "cnt": 3,
+      "active_count": 0.0
+    },
+    {
+      "non_xi_role": "IN_STARTING_XI_OR_OTHER",
+      "replacement_reason": "unknown",
+      "cnt": 2,
+      "active_count": 0.0
+    },
+    {
+      "non_xi_role": "BENCH_NOMINATED",
+      "replacement_reason": "covid_replacement",
+      "cnt": 2,
+      "active_count": 0.0
+    },
+    {
+      "non_xi_role": "BENCH_NOMINATED",
+      "replacement_reason": "unknown",
+      "cnt": 1,
+      "active_count": 0.0
+    }
+  ],
+  "bayesian_rating_temporal_integrity": {
+    "total_snapshots": 73039,
+    "future_last_match_violations": 0,
+    "invalid_dates": 0
+  },
+  "fielding_runout_reconciliation": {
+    "unique_runout_dismissals": 9163,
+    "total_fielder_involvement_rows_incl_subs": 11865,
+    "player_match_credited_involvements_excl_subs": 11702
+  }
+}

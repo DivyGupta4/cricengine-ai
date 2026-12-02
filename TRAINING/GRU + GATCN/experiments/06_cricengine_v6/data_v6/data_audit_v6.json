@@ -1,0 +1,23 @@
+{
+  "player_match_v6_rows": 199704,
+  "unique_matches": 9085,
+  "seq_feature_count": 42,
+  "rating_feature_count": 12,
+  "history_summary_count": 19,
+  "match_context_count": 10,
+  "total_prematch_context_count": 41,
+  "edge_feature_count": 7,
+  "player_age_excluded": true,
+  "prior_rating_coverage_pct": 95.14,
+  "temporal_leakage_violations": 0,
+  "duplicate_player_match_rows": 0,
+  "nan_or_inf_columns": {},
+  "odi_fixed_phase_total_runs": {
+    "pp_0_9": 223570,
+    "mid_10_39": 663860,
+    "death_40_49": 214835
+  },
+  "h2h_nonempty_edges": 508854,
+  "h2h_matches_with_history": 7946,
+  "build_seconds": 2.9
+}
