@@ -1,0 +1,54 @@
+{
+  "formats_included": [
+    "ODI",
+    "T20"
+  ],
+  "test_format_rows": 0,
+  "player_match_v7_rows": 179969,
+  "unique_matches": 8188,
+  "split_breakdown": [
+    {
+      "split": "Test",
+      "match_format": "ODI",
+      "matches": 297,
+      "rows": 6532
+    },
+    {
+      "split": "Test",
+      "match_format": "T20",
+      "matches": 1901,
+      "rows": 41673
+    },
+    {
+      "split": "Train",
+      "match_format": "ODI",
+      "matches": 2115,
+      "rows": 46592
+    },
+    {
+      "split": "Train",
+      "match_format": "T20",
+      "matches": 3222,
+      "rows": 70876
+    },
+    {
+      "split": "Val",
+      "match_format": "ODI",
+      "matches": 195,
+      "rows": 4287
+    },
+    {
+      "split": "Val",
+      "match_format": "T20",
+      "matches": 458,
+      "rows": 10009
+    }
+  ],
+  "prior_rating_coverage_pct": 95.2,
+  "temporal_leakage_violations": 0,
+  "duplicate_player_match_rows": 0,
+  "nan_or_inf_columns": {},
+  "h2h_nonempty_edges": 414214,
+  "h2h_matches_with_history": 7047,
+  "build_seconds": 3.05
+}
