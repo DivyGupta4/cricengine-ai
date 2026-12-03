@@ -3,17 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CricEngine AI — Data & Match Explorer</title>
+  <title>CricEngine AI — Exp 6 Explorer &amp; Team Optimizer</title>
   <style>
     :root {
-      --bg: #f1f5f9;
+      --bg: #f4f6fa;
       --card: #ffffff;
-      --nav: #004f3b;
-      --nav-dark: #00382a;
-      --accent: #0f766e;
-      --blue: #0b2545;
-      --border: #cbd5e1;
-      --text: #0f172a;
+      --nav: #1e3a5f;
+      --nav-dark: #132842;
+      --accent: #c87651;
+      --teal: #306d54;
+      --blue: #1e3a5f;
+      --border: #d8e0eb;
+      --text: #1e293b;
       --muted: #64748b;
       --win: #dcfce7;
       --win-txt: #166534;
@@ -22,19 +23,22 @@
     }
     * { box-sizing: border-box; }
     body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); font-size: 13.5px; }
-    header { background: var(--nav); color: #fff; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; height: 54px; box-shadow: 0 2px 6px rgba(0,0,0,.15); position: sticky; top: 0; z-index: 20; }
-    .brand { font-weight: 800; font-size: 17px; letter-spacing: .3px; display: flex; align-items: center; gap: 10px; }
-    .brand span.badge { background: rgba(255,255,255,.18); padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
-    nav { display: flex; gap: 6px; }
-    nav button { background: transparent; border: none; color: #d1fae5; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 13px; }
+    header { background: var(--nav); color: #fff; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; min-height: 56px; gap: 12px; flex-wrap: wrap; box-shadow: 0 2px 6px rgba(0,0,0,.12); position: sticky; top: 0; z-index: 20; }
+    .brand { font-weight: 800; font-size: 16.5px; letter-spacing: .2px; display: flex; align-items: center; gap: 10px; }
+    .brand span.badge { background: rgba(255,255,255,.16); padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; color: #e2e8f0; }
+    nav { display: flex; gap: 6px; flex-wrap: wrap; padding: 6px 0; }
+    nav button { background: transparent; border: none; color: #cbd5e1; padding: 8px 13px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 12.8px; }
     nav button.active { background: #ffffff; color: var(--nav-dark); }
-    nav button:hover:not(.active) { background: rgba(255,255,255,.12); }
-    .container { max-width: 1400px; margin: 16px auto; padding: 0 16px; }
+    nav button:hover:not(.active) { background: rgba(255,255,255,.12); color: #fff; }
+    .container { max-width: 1440px; margin: 16px auto; padding: 0 16px; }
     .panel { display: none; }
     .panel.active { display: block; }
-    .filters { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 12px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
-    .filters select, .filters input { padding: 7px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; background: #fff; }
-    .btn { background: var(--nav); color: #fff; border: none; border-radius: 6px; padding: 7px 13px; cursor: pointer; font-weight: 600; font-size: 13px; }
+    .filters { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 11px 12px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+    .filters select, .filters input { padding: 6px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 12.8px; background: #fff; color: var(--text); }
+    .filters label { display: flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 600; color: #334155; }
+    .btn { background: var(--nav); color: #fff; border: none; border-radius: 6px; padding: 7px 13px; cursor: pointer; font-weight: 600; font-size: 12.8px; }
+    .btn:hover { background: var(--nav-dark); }
+    .btn.accent { background: var(--accent); }
     .btn.secondary { background: #475569; }
     .btn.sm { padding: 4px 9px; font-size: 12px; }
     .btn:disabled { opacity: .45; cursor: default; }
@@ -42,55 +46,64 @@
     .match-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; cursor: pointer; transition: transform .1s, box-shadow .1s; }
     .match-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,.08); border-color: var(--accent); }
     .mc-top { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); margin-bottom: 6px; }
-    .fmt-pill { background: var(--blue); color: #fff; padding: 1px 7px; border-radius: 4px; font-weight: 700; font-size: 11px; }
-    .fmt-pill.T20 { background: #7c3aed; }
-    .fmt-pill.ODI { background: #0369a1; }
-    .fmt-pill.Test { background: #9f1239; }
+    .fmt-pill { background: var(--blue); color: #fff; padding: 2px 7px; border-radius: 4px; font-weight: 700; font-size: 11px; }
+    .fmt-pill.T20 { background: #6d4c9c; }
+    .fmt-pill.ODI { background: #356594; }
+    .fmt-pill.Test { background: #9a434c; }
     .mc-teams { font-size: 15px; font-weight: 700; margin-bottom: 4px; color: var(--text); }
     .mc-scores { font-size: 12.5px; color: #334155; font-weight: 600; margin-bottom: 6px; }
-    .mc-result { font-size: 12px; color: var(--nav); font-weight: 600; }
+    .mc-result { font-size: 12px; color: var(--teal); font-weight: 700; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 14px; margin-bottom: 14px; }
-    .split-layout { display: grid; grid-template-columns: 280px 1fr; gap: 14px; align-items: start; }
+    .split-layout { display: grid; grid-template-columns: 290px 1fr; gap: 14px; align-items: start; }
     .table-list { background: var(--card); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
-    .tl-head { background: #f8fafc; padding: 9px 12px; font-weight: 700; border-bottom: 1px solid var(--border); font-size: 12px; text-transform: uppercase; color: var(--muted); }
+    .tl-head { background: #f8fafc; padding: 9px 12px; font-weight: 700; border-bottom: 1px solid var(--border); font-size: 11.5px; text-transform: uppercase; color: var(--muted); }
     .tl-item { padding: 8px 12px; border-bottom: 1px solid #f1f5f9; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
     .tl-item:hover { background: #f8fafc; }
-    .tl-item.active { background: #ecfdf5; border-left: 3px solid var(--nav); font-weight: 700; }
-    .tl-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12.5px; }
+    .tl-item.active { background: #ebf2f8; border-left: 3px solid var(--nav); font-weight: 700; }
+    .tl-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12.3px; }
     .tl-cnt { font-size: 11px; color: var(--muted); background: #f1f5f9; padding: 1px 6px; border-radius: 99px; flex-shrink: 0; }
+    .tl-tag { font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 4px; display: inline-block; margin-top: 2px; }
+    .tl-tag.v6 { background: #fcf1eb; color: #a65433; border: 1px solid #eac7b6; }
     .tbl-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 6px; }
-    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-    th { background: #f8fafc; text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); font-weight: 700; color: #334155; white-space: nowrap; }
-    td { padding: 6px 10px; border-bottom: 1px solid #f1f5f9; white-space: nowrap; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.3px; }
+    th { background: #f8fafc; text-align: left; padding: 8px 9px; border-bottom: 1px solid var(--border); font-weight: 700; color: #334155; white-space: nowrap; }
+    td { padding: 6px 9px; border-bottom: 1px solid #f1f5f9; white-space: nowrap; }
     tr:hover td { background: #f8fafc; }
-    .subtabs { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .subtabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
     .subtabs button { background: #e2e8f0; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 12.5px; color: #334155; }
     .subtabs button.active { background: var(--nav); color: #fff; }
     .pill-win { background: var(--win); color: var(--win-txt); padding: 2px 8px; border-radius: 99px; font-weight: 700; font-size: 11px; }
     .pill-loss { background: var(--loss); color: var(--loss-txt); padding: 2px 8px; border-radius: 99px; font-weight: 700; font-size: 11px; }
+    .pill-tag { background: #ebf2f8; color: #356594; border: 1px solid #c0d4e6; padding: 1px 6px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+    .pill-tag.same { background: #ebf5f0; color: #306d54; border-color: #b8d9c9; }
     .pager { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-size: 12.5px; color: var(--muted); }
     .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
     .chip { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; padding: 4px 10px; border-radius: 99px; cursor: pointer; font-size: 12px; font-weight: 600; }
     .chip.matched { background: #dcfce7; color: #166534; border-color: #86efac; }
-    .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 10px; margin-bottom: 14px; }
     .stat-box { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; }
-    .stat-box .lbl { font-size: 11.5px; color: var(--muted); text-transform: uppercase; font-weight: 700; }
-    .stat-box .val { font-size: 20px; font-weight: 800; color: var(--blue); margin-top: 2px; }
+    .stat-box .lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+    .stat-box .val { font-size: 19px; font-weight: 800; color: var(--blue); margin-top: 2px; }
+    .stat-box .sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .attn-pill { display: inline-block; background: #fcf1eb; color: #a65433; border: 1px solid #eac7b6; padding: 1px 6px; border-radius: 4px; font-size: 11px; margin-right: 4px; }
+    .good-txt { color: #166534; font-weight: 700; }
+    .ctx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 6px; }
+    .ctx-item { background: #f8fafc; border: 1px solid var(--border); border-radius: 5px; padding: 5px 8px; font-size: 11.8px; display: flex; justify-content: space-between; gap: 8px; }
     @media (max-width: 900px) { .split-layout { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <header>
     <div class="brand">
-      🏏 CricEngine AI Explorer
-      <span class="badge">14 DuckDB Tables • Feature & Rating Stores</span>
+      CricEngine AI — Exp 6 Explorer
+      <span class="badge">3-Seed Bipartite GRU+GATCN (387k) • Robust[-10,10] • Conformal PI90</span>
     </div>
     <nav>
       <button class="active" onclick="switchTab('matches', this)">Match Center</button>
-      <button onclick="switchTab('tables', this)">14 Tables &amp; Data Lake</button>
-      <button onclick="switchTab('players', this)">Player &amp; 5×16 Matrix</button>
-      <button onclick="switchTab('exp4', this)">Exp 4 Predictions</button>
-      <button onclick="switchTab('selector', this)">Team Selector (MILP)</button>
+      <button onclick="switchTab('tables', this)">14 Tables &amp; v6 Lake</button>
+      <button onclick="switchTab('players', this)">Player &amp; 15×42 Tensor</button>
+      <button onclick="switchTab('exp6', this)">Exp 6 Benchmarks &amp; 130 XI</button>
+      <button onclick="switchTab('selector', this)">Team Selector (Exp 6 MILP)</button>
     </nav>
   </header>
 
@@ -102,8 +115,9 @@
           <select id="m-format"><option value="">All Formats</option></select>
           <select id="m-team"><option value="">All Teams</option></select>
           <select id="m-year"><option value="">All Years</option></select>
-          <input id="m-q" type="text" placeholder="Search match ID, venue, series..." style="min-width:220px;flex:1" />
+          <input id="m-q" type="text" placeholder="Search match ID, venue, series..." style="min-width:200px;flex:1" />
           <button class="btn" onclick="loadMatches(1)">Filter Matches</button>
+          <button class="btn accent" onclick="openMatch('1478904')" title="Open our paper's worked trace IND vs AUS ODI">Trace Match: IND vs AUS (1478904)</button>
         </div>
         <div id="match-cards" class="grid-cards"></div>
         <div class="pager">
@@ -121,24 +135,26 @@
         <div class="subtabs" id="match-subtabs">
           <button class="active" onclick="showMatchSection('scorecard', this)">Scorecards</button>
           <button onclick="showMatchSection('balls', this)">Ball-by-Ball (fact_ball_by_ball)</button>
-          <button onclick="showMatchSection('features', this)">16 ML Features (feature_store_v3b)</button>
+          <button onclick="showMatchSection('exp6pred', this)">Exp 6 Live Predictions &amp; Opponent Attention</button>
+          <button onclick="showMatchSection('features', this)">Exp 6 v6 Features &amp; Prior H2H Edges</button>
         </div>
         <div id="msec-scorecard"></div>
         <div id="msec-balls" style="display:none"></div>
+        <div id="msec-exp6pred" style="display:none"></div>
         <div id="msec-features" style="display:none"></div>
       </div>
     </section>
 
-    <!-- TAB 2: 14 TABLES & DATA LAKE EXPLORER -->
+    <!-- TAB 2: 14 TABLES & V6 DATA LAKE -->
     <section id="tab-tables" class="panel">
       <div class="split-layout">
         <div class="table-list">
-          <div class="tl-head">14 DuckDB Tables &amp; Lake Views</div>
+          <div class="tl-head">14 DuckDB Tables &amp; v6/Lake Stores</div>
           <div id="table-sidebar"></div>
         </div>
         <div>
           <div class="filters">
-            <strong id="t-active-name" style="color:var(--blue)">dim_match</strong>
+            <strong id="t-active-name" style="color:var(--blue)">v6.player_match_v6</strong>
             <input id="t-match-id" type="text" placeholder="Filter match_id (optional)" style="width:140px" />
             <select id="t-format"><option value="">Format: Any</option><option>Test</option><option>ODI</option><option>T20</option></select>
             <input id="t-q" type="text" placeholder="Text search across columns..." style="flex:1;min-width:160px" />
@@ -147,7 +163,7 @@
           </div>
           <div class="card" style="padding:10px 12px">
             <details>
-              <summary style="cursor:pointer;font-weight:700;color:var(--secondary)">View Exact Schema &amp; Column Types (<span id="t-col-cnt">0</span> columns)</summary>
+              <summary style="cursor:pointer;font-weight:700;color:var(--blue)">View Exact Schema &amp; Column Types (<span id="t-col-cnt">0</span> columns)</summary>
               <div id="t-schema" style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px"></div>
             </details>
           </div>
@@ -165,44 +181,63 @@
       </div>
     </section>
 
-    <!-- TAB 3: PLAYER PROFILE & 5x16 MATRIX -->
+    <!-- TAB 3: PLAYER PROFILE & 15x42 HYBRID TENSOR -->
     <section id="tab-players" class="panel">
       <div class="filters">
-        <input id="p-q" type="text" placeholder="Search player name (e.g. Kohli, Bumrah, Pant)..." style="flex:1;min-width:220px" />
+        <input id="p-q" type="text" placeholder="Search player name (e.g. Kohli, Bumrah, Pant)..." style="flex:1;min-width:200px" />
         <select id="p-nat"><option value="">All Countries</option><option value="India" selected>India</option></select>
-        <input id="p-before-date" type="date" value="2025-10-19" title="Inspect 5-match GRU sequence strictly BEFORE this date" />
+        <label>Target Fmt: <select id="p-fmt"><option>ODI</option><option>Test</option><option>T20</option></select></label>
+        <label>As of: <input id="p-before-date" type="date" value="2025-10-19" title="Inspect 15-match hybrid GRU sequence strictly BEFORE this date" /></label>
+        <label>Feature Group:
+          <select id="p-fgroup" onchange="reRenderPlayerSeq()">
+            <option value="all">All 42 Sequence Cols</option>
+            <option value="bat">Batting + Phases (18)</option>
+            <option value="bowl">Bowling + Phases (17)</option>
+            <option value="field">Fielding + Load (7)</option>
+          </select>
+        </label>
         <button class="btn" onclick="searchPlayers()">Search Player</button>
       </div>
       <div id="p-results" class="chips"></div>
       <div id="p-detail"></div>
     </section>
 
-    <!-- TAB 4: EXP 4 PREDICTIONS EXPLORER -->
-    <section id="tab-exp4" class="panel">
-      <div class="stats-row" id="e4-stats"></div>
-      <div class="filters">
-        <select id="e4-fmt"><option value="">All Formats</option><option>Test</option><option>ODI</option><option>T20</option></select>
-        <select id="e4-out"><option value="">All Outcomes</option><option value="WIN">India Wins</option><option value="LOSS">India Losses</option><option value="OTHER">Draw / Tie / NR</option></select>
-        <button class="btn" onclick="loadExp4()">Filter 130 India Matches</button>
+    <!-- TAB 4: EXP 6 BENCHMARKS & 130 INDIA XI -->
+    <section id="tab-exp6" class="panel">
+      <div class="stats-row" id="e6-stats"></div>
+      <div class="subtabs" id="e6-subtabs">
+        <button class="active" onclick="showExp6View('test', this)">Test Metrics (By Format)</button>
+        <button onclick="showExp6View('ablation', this)">Ablations &amp; Tuning</button>
+        <button onclick="showExp6View('subgroups', this)">Subgroups, Rolling &amp; PI90</button>
+        <button onclick="showExp6View('india130', this)">130 India Stage 2 Matches (2024–26)</button>
       </div>
-      <div class="card">
-        <div class="tbl-wrap"><table id="e4-table"></table></div>
+      <div id="e6sec-test"></div>
+      <div id="e6sec-ablation" style="display:none"></div>
+      <div id="e6sec-subgroups" style="display:none"></div>
+      <div id="e6sec-india130" style="display:none">
+        <div class="filters">
+          <select id="e6-fmt"><option value="">All Formats (130)</option><option>Test</option><option>ODI</option><option>T20</option></select>
+          <select id="e6-out"><option value="">All Outcomes</option><option value="WIN">India Wins</option><option value="LOSS">India Losses</option><option value="OTHER">Draw / Tie / NR</option></select>
+          <button class="btn" onclick="loadExp6Matches()">Filter India Matches</button>
+        </div>
+        <div class="card"><div class="tbl-wrap"><table id="e6-table"></table></div></div>
       </div>
     </section>
 
-    <!-- TAB 5: HUMAN-CONSTRAINED MILP TEAM SELECTOR -->
+    <!-- TAB 5: EXP 6 BIPARTITE MILP TEAM SELECTOR -->
     <section id="tab-selector" class="panel">
       <div class="card">
-        <div style="font-weight:700;color:var(--blue);margin-bottom:8px">Stage 2 Human-Constrained Team Selector (MILP — Outside Neural Training)</div>
+        <div style="font-weight:700;color:var(--blue);margin-bottom:8px">Stage 2 Human-Constrained Team Selector (Exp 6 3-Seed Bipartite GRU+GATCN + HiGHS MILP)</div>
         <div class="filters" style="margin-bottom:0;border:none;padding:0">
           <label>Format: <select id="s-fmt" onchange="applyBcciDefaults()"><option>ODI</option><option>Test</option><option>T20</option></select></label>
           <label>Size: <select id="s-size" onchange="applyBcciDefaults()"><option value="11">11-Player Playing XI</option><option value="15">15-Player Touring Squad</option></select></label>
+          <label>Opponent XI: <select id="s-opp"><option value="Australia" selected>Australia</option></select></label>
           <label>As of Date: <input id="s-date" type="date" value="2025-10-19" /></label>
-          <label>Min Keepers: <input id="s-wk" type="number" value="1" min="0" max="4" style="width:60px" /></label>
-          <label>Min Pace: <input id="s-pace" type="number" value="3" min="0" max="8" style="width:60px" /></label>
-          <label>Min Spin: <input id="s-spin" type="number" value="2" min="0" max="6" style="width:60px" /></label>
-          <label>Min Bowlers: <input id="s-bowl" type="number" value="5" min="3" max="9" style="width:60px" /></label>
-          <label>Synergy λ: <input id="s-syn" type="number" value="0.35" step="0.05" min="0" max="2" style="width:70px" /></label>
+          <label>Min Keepers: <input id="s-wk" type="number" value="1" min="0" max="4" style="width:58px" /></label>
+          <label>Min Pace: <input id="s-pace" type="number" value="3" min="0" max="8" style="width:58px" /></label>
+          <label>Min Spin: <input id="s-spin" type="number" value="2" min="0" max="6" style="width:58px" /></label>
+          <label>Min Bowlers: <input id="s-bowl" type="number" value="5" min="3" max="9" style="width:58px" /></label>
+          <label title="0.0 = Pure Role-Constrained MILP (best 70.77% Exp 6 XI agreement); 0.35 = Heuristic Synergy">Synergy λ: <input id="s-syn" type="number" value="0.0" step="0.05" min="0" max="2" style="width:66px" /></label>
           <label><input id="s-inj" type="checkbox" checked /> Exclude Injured / Retired</label>
           <button class="btn" onclick="runTeamOptimizer()">Solve Optimal Team</button>
         </div>
@@ -212,7 +247,8 @@
   </div>
 
 <script>
-let meta = {}, mPage = 1, tPage = 1, activeTable = 'dim_match', currentMatchData = null, exp4Loaded = false;
+let meta = {}, mPage = 1, tPage = 1, activeTable = 'v6.player_match_v6';
+let currentMatchData = null, currentPlayerData = null, exp6OverviewLoaded = false, exp6MatchesLoaded = false;
 
 async function api(url) {
   const r = await fetch(url);
@@ -224,8 +260,17 @@ function switchTab(name, btn) {
   document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
   document.getElementById('tab-' + name).classList.add('active');
   btn.classList.add('active');
-  if (name === 'exp4' && !exp4Loaded) loadExp4();
+  if (name === 'exp6') {
+    if (!exp6OverviewLoaded) loadExp6Overview();
+    if (!exp6MatchesLoaded) loadExp6Matches();
+  }
   if (name === 'selector' && !document.getElementById('s-result').innerHTML) runTeamOptimizer();
+}
+
+function showExp6View(sec, btn) {
+  ['test', 'ablation', 'subgroups', 'india130'].forEach(s => document.getElementById('e6sec-' + s).style.display = s === sec ? 'block' : 'none');
+  document.querySelectorAll('#e6-subtabs button').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
 }
 
 function applyBcciDefaults() {
@@ -245,9 +290,11 @@ function applyBcciDefaults() {
 }
 
 async function runTeamOptimizer() {
+  document.getElementById('s-result').innerHTML = '<div class="card">Running Exp 6 3-Seed Bipartite Inference + HiGHS MILP...</div>';
   const qs = new URLSearchParams({
     format: document.getElementById('s-fmt').value,
     target_size: document.getElementById('s-size').value,
+    opponent: document.getElementById('s-opp').value,
     before_date: document.getElementById('s-date').value,
     min_keepers: document.getElementById('s-wk').value,
     k_pace: document.getElementById('s-pace').value,
@@ -257,19 +304,33 @@ async function runTeamOptimizer() {
     filter_inj: document.getElementById('s-inj').checked ? '1' : '0'
   });
   const d = await api('/api/optimize_team?' + qs.toString());
+  if (d.error) {
+    document.getElementById('s-result').innerHTML = `<div class="card" style="color:var(--loss-txt)">${d.error}</div>`;
+    return;
+  }
+  const fmtAttn = (arr) => (arr && arr.length) ? arr.map(a => `<span class="attn-pill">${a.source_name}: ${a.attention}${a.h2h_balls ? ` (${a.h2h_balls}b/${a.h2h_wkts}w)` : ''}</span>`).join('') : '<span style="color:#94a3b8">—</span>';
   document.getElementById('s-result').innerHTML = `
     <div class="stats-row">
-      <div class="stat-box"><div class="lbl">Neural Engine</div><div class="val" style="font-size:15px">${d.model_used}</div></div>
-      <div class="stat-box"><div class="lbl">Candidate Pool</div><div class="val">${d.candidate_pool_size} Indians</div></div>
-      <div class="stat-box"><div class="lbl">MILP Objective Score</div><div class="val" style="color:var(--nav)">${d.objective_value}</div></div>
-      <div class="stat-box"><div class="lbl">Pairwise Synergy Bonus</div><div class="val">+${d.total_synergy}</div></div>
+      <div class="stat-box"><div class="lbl">Neural Engine</div><div class="val" style="font-size:14.5px">${d.model_used}</div><div class="sub">${d.opponent_context}</div></div>
+      <div class="stat-box"><div class="lbl">Candidate Pool &amp; Graph</div><div class="val">${d.candidate_pool_size} India</div><div class="sub">${d.graph_edges} opponent bipartite edges</div></div>
+      <div class="stat-box"><div class="lbl">MILP Objective Score</div><div class="val" style="color:var(--teal)">${d.objective_value}</div><div class="sub">Synergy Bonus: +${d.total_synergy}</div></div>
+      <div class="stat-box"><div class="lbl">90% Conformal Width</div><div class="val">±${d.pi90_halfwidth} r</div><div class="sub">91.17% empirical test coverage</div></div>
     </div>
     <div class="card">
-      <h3 style="margin:0 0 8px 0;color:var(--nav)">Selected Optimal Team (${d.selected.length} Players)</h3>
+      <h3 style="margin:0 0 8px 0;color:var(--teal)">Selected Optimal Team (${d.selected.length} Players)</h3>
       <div class="tbl-wrap"><table>
-        <thead><tr><th>#</th><th>Player</th><th>Role</th><th>Bowling Class</th><th>Pred Runs (Raw)</th><th>Pred Wkts (Raw)</th><th>Composite Rating</th></tr></thead>
-        <tbody>${d.selected.map((p, idx) => `<tr><td>${idx+1}</td><td><strong>${p.canonical_name}</strong></td><td>${p.tactical_role}</td><td>${p.bowling_class}</td><td>${p.pred_runs}</td><td>${p.pred_wkts}</td><td><strong>${p.model_rating}</strong></td></tr>`).join('')}</tbody>
+        <thead><tr><th>#</th><th>Player</th><th>Role</th><th>Bowl</th><th>Pred Runs (±σ)</th><th>90% Interval</th><th>Pred Wkts</th><th>Composite Score</th><th>Top Opponent GAT1 Attention</th></tr></thead>
+        <tbody>${d.selected.map((p, idx) => `<tr><td>${idx+1}</td><td><strong>${p.canonical_name}</strong></td><td>${p.tactical_role}</td><td>${p.bowling_class}</td><td><strong>${p.pred_runs}</strong> <span style="color:#64748b">(±${p.runs_std})</span></td><td>[${p.pi90_low}, ${p.pi90_high}]</td><td>${p.pred_wkts}</td><td><strong>${p.model_rating}</strong></td><td style="white-space:normal">${fmtAttn(p.top_h2h_attn)}</td></tr>`).join('')}</tbody>
       </table></div>
+    </div>
+    <div class="card">
+      <details>
+        <summary style="cursor:pointer;font-weight:700;color:var(--blue)">Inspect Full Candidate Pool Rankings (${d.all_candidates.length} Eligible Indian Players)</summary>
+        <div class="tbl-wrap" style="margin-top:10px"><table>
+          <thead><tr><th>#</th><th>Player</th><th>Role</th><th>Bowl</th><th>Pred Runs (±σ)</th><th>90% PI</th><th>Pred Wkts</th><th>Composite Score</th></tr></thead>
+          <tbody>${d.all_candidates.map((p, idx) => `<tr><td>${idx+1}</td><td>${p.canonical_name}</td><td>${p.tactical_role}</td><td>${p.bowling_class}</td><td>${p.pred_runs} (±${p.runs_std})</td><td>[${p.pi90_low}, ${p.pi90_high}]</td><td>${p.pred_wkts}</td><td><strong>${p.model_rating}</strong></td></tr>`).join('')}</tbody>
+        </table></div>
+      </details>
     </div>
   `;
 }
@@ -279,7 +340,12 @@ async function init() {
   const mf = document.getElementById('m-format');
   meta.formats.forEach(f => mf.innerHTML += `<option value="${f}">${f}</option>`);
   const mt = document.getElementById('m-team');
-  meta.teams.forEach(t => mt.innerHTML += `<option value="${t}" ${t==='India'?'selected':''}>${t}</option>`);
+  const sopp = document.getElementById('s-opp');
+  meta.teams.forEach(t => {
+    mt.innerHTML += `<option value="${t}" ${t==='India'?'selected':''}>${t}</option>`;
+    if (t !== 'India' && t !== 'Australia') sopp.innerHTML += `<option value="${t}">${t}</option>`;
+  });
+  sopp.innerHTML += `<option value="NONE">None (No Opponent Graph)</option>`;
   const my = document.getElementById('m-year');
   meta.years.forEach(y => my.innerHTML += `<option value="${y}">${y}</option>`);
 
@@ -288,7 +354,7 @@ async function init() {
     <div class="tl-item ${t.name===activeTable?'active':''}" onclick="selectTable('${t.name}', this)">
       <div>
         <div class="tl-name">${t.name}</div>
-        <div style="font-size:10.5px;color:#64748b">${t.kind}</div>
+        <span class="tl-tag ${t.kind==='Exp 6 Store'?'v6':''}" style="${t.kind!=='Exp 6 Store'?'font-size:10.5px;color:#64748b':''}">${t.kind}</span>
       </div>
       <span class="tl-cnt">${t.rows.toLocaleString()}</span>
     </div>
@@ -329,6 +395,7 @@ async function loadMatches(page) {
 
 async function openMatch(id) {
   const d = await api(`/api/match/${encodeURIComponent(id)}`);
+  if (d.error) { alert(d.error); return; }
   currentMatchData = d;
   document.getElementById('match-list-view').style.display = 'none';
   document.getElementById('match-detail-view').style.display = 'block';
@@ -343,7 +410,7 @@ async function openMatch(id) {
         <h2 style="margin:6px 0 4px 0;color:var(--blue)">${info.team_1} vs ${info.team_2}</h2>
         <div style="color:#475569">${info.venue_name || ''} ${info.city ? '('+info.city+')' : ''} • Toss: ${info.toss_winner || '-'} (${info.toss_decision || '-'})</div>
       </div>
-      <div style="background:#ecfdf5;border:1px solid #a7f3d0;padding:8px 14px;border-radius:8px;font-weight:700;color:var(--nav)">${resTxt}</div>
+      <div style="background:#ecfdf5;border:1px solid #a7f3d0;padding:8px 14px;border-radius:8px;font-weight:700;color:var(--teal)">${resTxt}</div>
     </div>
   `;
 
@@ -355,7 +422,7 @@ async function openMatch(id) {
     scHtml += `
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-          <strong style="font-size:15px;color:var(--nav)">Innings ${inn.innings_num}: ${inn.batting_team}</strong>
+          <strong style="font-size:15px;color:var(--teal)">Innings ${inn.innings_num}: ${inn.batting_team}</strong>
           <strong style="font-size:15px">${inn.total_runs_scored}/${inn.total_wickets_lost} (${Math.floor(inn.total_legal_deliveries/6)}.${inn.total_legal_deliveries%6} ov)</strong>
         </div>
         <div class="tbl-wrap" style="margin-bottom:10px">
@@ -363,14 +430,14 @@ async function openMatch(id) {
             <thead><tr><th>Batter</th><th>Dismissal</th><th>R</th><th>B</th><th>4s</th><th>6s</th><th>SR</th></tr></thead>
             <tbody>${bats.map(b => {
               let dis = b.dismissal_kind === 'not out' ? '<span style="color:#059669;font-weight:600">not out</span>' : `${b.dismissal_kind} ${b.dismissal_fielders ? '('+b.dismissal_fielders+') ' : ''}${b.dismissal_bowler ? 'b '+b.dismissal_bowler : ''}`;
-              return `<tr><td><a href="#" onclick="jumpToPlayer('${b.player_id}','${String(info.start_date).slice(0,10)}');return false;" style="color:#0369a1;font-weight:600;text-decoration:none">${b.player_name}</a></td><td>${dis}</td><td><strong>${b.runs}</strong></td><td>${b.balls}</td><td>${b.fours}</td><td>${b.sixes}</td><td>${b.sr}</td></tr>`;
+              return `<tr><td><a href="#" onclick="jumpToPlayer('${b.player_id}','${String(info.start_date).slice(0,10)}','${info.match_format}');return false;" style="color:#0369a1;font-weight:600;text-decoration:none">${b.player_name}</a></td><td>${dis}</td><td><strong>${b.runs}</strong></td><td>${b.balls}</td><td>${b.fours}</td><td>${b.sixes}</td><td>${b.sr}</td></tr>`;
             }).join('')}</tbody>
           </table>
         </div>
         <div class="tbl-wrap">
           <table>
             <thead><tr><th>Bowler</th><th>O</th><th>R</th><th>W</th><th>Econ</th><th>Dots</th></tr></thead>
-            <tbody>${bowls.map(b => `<tr><td><a href="#" onclick="jumpToPlayer('${b.player_id}','${String(info.start_date).slice(0,10)}');return false;" style="color:#0369a1;font-weight:600;text-decoration:none">${b.player_name}</a></td><td>${b.overs}</td><td>${b.runs_conceded}</td><td><strong>${b.wickets}</strong></td><td>${b.econ}</td><td>${b.dots}</td></tr>`).join('')}</tbody>
+            <tbody>${bowls.map(b => `<tr><td><a href="#" onclick="jumpToPlayer('${b.player_id}','${String(info.start_date).slice(0,10)}','${info.match_format}');return false;" style="color:#0369a1;font-weight:600;text-decoration:none">${b.player_name}</a></td><td>${b.overs}</td><td>${b.runs_conceded}</td><td><strong>${b.wickets}</strong></td><td>${b.econ}</td><td>${b.dots}</td></tr>`).join('')}</tbody>
           </table>
         </div>
       </div>
@@ -385,18 +452,53 @@ async function openMatch(id) {
       <tbody>${d.balls.map(b => `<tr style="${b.is_wicket?'background:#fef2f2':''}"><td>${b.innings_num}</td><td>${b.over_num}.${b.delivery_num}</td><td>${b.match_phase||''}</td><td>${b.batter}</td><td>${b.bowler}</td><td>${b.runs_batter}</td><td>${b.runs_extras}</td><td><strong>${b.runs_total}</strong></td><td>${b.is_wicket ? '<span class="pill-loss">'+(b.dismissal_kind||'OUT')+'</span>' : ''}</td></tr>`).join('')}</tbody>
     </table></div></div>`;
 
-  // 16 ML Features
-  if (d.features.length > 0) {
-    const fCols = Object.keys(d.features[0]);
-    document.getElementById('msec-features').innerHTML = `
+  // Exp 6 Live 3-Seed Predictions & Opponent Attention
+  if (d.exp6_predictions && d.exp6_predictions.length > 0) {
+    const gs = d.graph_stats || {nodes: 0, opponent_edges: 0, teammate_edges: 0};
+    document.getElementById('msec-exp6pred').innerHTML = `
+      <div class="stats-row">
+        <div class="stat-box"><div class="lbl">Bipartite Graph Nodes</div><div class="val">${gs.nodes} Players</div></div>
+        <div class="stat-box"><div class="lbl">Opponent-Only Edges</div><div class="val">${gs.opponent_edges}</div></div>
+        <div class="stat-box"><div class="lbl">Teammate Leakage Edges</div><div class="val" style="color:var(--teal)">${gs.teammate_edges} (Blocked)</div></div>
+      </div>
       <div class="card">
-        <div style="margin-bottom:8px;color:#475569">Exact rows from <code>feature_store_v3b/player_match</code> for this match (the 16 features fed to GRU+GATCN):</div>
+        <h3 style="margin:0 0 8px 0;color:var(--blue)">Exp 6 3-Seed Pre-Match Forecasts vs Actual Outcomes (Strictly &lt; ${String(info.start_date).slice(0,10)})</h3>
         <div class="tbl-wrap"><table>
+          <thead><tr><th>Team</th><th>Player</th><th>Role</th><th>Pre Bat / Bowl Rtg</th><th>Pred Runs (±σ)</th><th>90% PI</th><th>Actual Runs</th><th>Pred Wkts</th><th>Actual Wkts</th><th>Composite</th><th>Top 3 Incoming Opponent GAT1 Attention</th></tr></thead>
+          <tbody>${d.exp6_predictions.map(p => {
+            const attStr = (p.top_opp_attention || []).map(a => `<span class="attn-pill">${a.source_name}: ${a.attention}${a.h2h_balls?` (${a.h2h_balls}b/${a.h2h_wkts}w)`:''}</span>`).join('');
+            return `<tr><td><strong>${p.team_name}</strong></td><td><a href="#" onclick="jumpToPlayer('${p.player_id}','${String(info.start_date).slice(0,10)}','${info.match_format}');return false;" style="color:#0369a1;font-weight:600;text-decoration:none">${p.canonical_name}</a></td><td>${p.enriched_role}</td><td>${p.pre_r_bat} / ${p.pre_r_bowl}</td><td><strong>${p.pred_runs}</strong> (±${p.runs_std})</td><td>[${p.pi90_low}, ${p.pi90_high}]</td><td><strong>${p.actual_runs}</strong></td><td>${p.pred_wkts}</td><td><strong>${p.actual_wkts}</strong></td><td><strong>${p.composite_rating}</strong></td><td style="white-space:normal;min-width:290px">${attStr}</td></tr>`;
+          }).join('')}</tbody>
+        </table></div>
+      </div>`;
+  } else {
+    document.getElementById('msec-exp6pred').innerHTML = `<div class="card">No Exp 6 feature rows recorded for this match (e.g. non-standard or abandoned match).</div>`;
+  }
+
+  // Exp 6 v6 Features & Prior H2H Edges
+  let fHtml = '';
+  if (d.features_v6 && d.features_v6.length > 0) {
+    const fCols = Object.keys(d.features_v6[0]);
+    fHtml += `
+      <div class="card">
+        <div style="margin-bottom:8px;color:#475569">Exact rows from <code>v6/player_match_v6.parquet</code> (${d.features_v6.length} players • 42 seq + pre-match ratings + park factor):</div>
+        <div class="tbl-wrap" style="max-height:420px"><table>
           <thead><tr>${fCols.map(c => `<th>${c}</th>`).join('')}</tr></thead>
-          <tbody>${d.features.map(r => `<tr>${fCols.map(c => `<td>${r[c] ?? ''}</td>`).join('')}</tr>`).join('')}</tbody>
+          <tbody>${d.features_v6.map(r => `<tr>${fCols.map(c => `<td>${r[c] ?? ''}</td>`).join('')}</tr>`).join('')}</tbody>
         </table></div>
       </div>`;
   }
+  if (d.h2h_edges && d.h2h_edges.length > 0) {
+    fHtml += `
+      <div class="card">
+        <h3 style="margin:0 0 8px 0;color:var(--accent)">Prior Batter-vs-Bowler H2H Edges (<code>matchup_h2h_v6.parquet</code>, Strictly &lt; Match Date)</h3>
+        <div class="tbl-wrap" style="max-height:360px"><table>
+          <thead><tr><th>Batter</th><th>Bowler</th><th>Prior Balls</th><th>Runs</th><th>Dismissals</th><th>Shrunk SR (m=30)</th><th>Shrunk Wkt/30b</th><th>Reliability</th></tr></thead>
+          <tbody>${d.h2h_edges.map(h => `<tr><td><strong>${h.batter}</strong></td><td><strong>${h.bowler}</strong></td><td>${h.h2h_balls}</td><td>${h.h2h_runs}</td><td><strong>${h.h2h_wkts}</strong></td><td>${h.shrunk_sr}</td><td>${h.shrunk_wkt_rate}</td><td>${h.reliability}</td></tr>`).join('')}</tbody>
+        </table></div>
+      </div>`;
+  }
+  document.getElementById('msec-features').innerHTML = fHtml || '<div class="card">No v6 features/H2H edges available for this match.</div>';
   showMatchSection('scorecard', document.querySelector('#match-subtabs button'));
 }
 
@@ -406,7 +508,7 @@ function closeMatchDetail() {
 }
 
 function showMatchSection(sec, btn) {
-  ['scorecard', 'balls', 'features'].forEach(s => document.getElementById('msec-' + s).style.display = s === sec ? 'block' : 'none');
+  ['scorecard', 'balls', 'exp6pred', 'features'].forEach(s => document.getElementById('msec-' + s).style.display = s === sec ? 'block' : 'none');
   document.querySelectorAll('#match-subtabs button').forEach(b => b.classList.remove('active'));
   if (btn) btn.classList.add('active');
 }
@@ -453,17 +555,40 @@ async function searchPlayers(overrideQ) {
   if (res.players.length > 0 && overrideQ) loadPlayer(res.players[0].player_id);
 }
 
-function jumpToPlayer(pid, dateStr) {
+function jumpToPlayer(pid, dateStr, fmtStr) {
   document.getElementById('p-before-date').value = dateStr;
+  if (fmtStr && ['Test', 'ODI', 'T20'].includes(fmtStr)) document.getElementById('p-fmt').value = fmtStr;
   switchTab('players', document.querySelectorAll('nav button')[2]);
   loadPlayer(pid);
 }
 
+function filteredSeqCols() {
+  const cols = meta.seq_cols || [];
+  const grp = document.getElementById('p-fgroup').value;
+  if (grp === 'bat') return cols.slice(0, 18);
+  if (grp === 'bowl') return cols.slice(18, 35);
+  if (grp === 'field') return cols.slice(35, 42);
+  return cols;
+}
+
+function reRenderPlayerSeq() {
+  if (!currentPlayerData) return;
+  renderPlayerDetail(currentPlayerData);
+}
+
 async function loadPlayer(pid) {
   const bdate = document.getElementById('p-before-date').value || '2099-12-31';
-  const d = await api(`/api/player/${encodeURIComponent(pid)}?before_date=${encodeURIComponent(bdate)}`);
+  const fmt = document.getElementById('p-fmt').value || 'ODI';
+  const d = await api(`/api/player/${encodeURIComponent(pid)}?before_date=${encodeURIComponent(bdate)}&format=${encodeURIComponent(fmt)}`);
+  currentPlayerData = d;
+  renderPlayerDetail(d);
+}
+
+function renderPlayerDetail(d) {
   const b = d.bio;
-  const fcols = meta.feature_cols || [];
+  const bdate = document.getElementById('p-before-date').value || '2099-12-31';
+  const fcols = filteredSeqCols();
+  const hm = d.hybrid_meta || {total_rows: 0, same_format_rows: 0, seq_len: 15};
   document.getElementById('p-detail').innerHTML = `
     <div class="card">
       <h2 style="margin:0 0 4px 0;color:var(--blue)">${b.canonical_name} <span style="font-size:13px;color:#64748b">(${b.full_name || ''} • ID: ${b.player_id})</span></h2>
@@ -474,54 +599,158 @@ async function loadPlayer(pid) {
           <tbody>${d.career.map(c => `<tr><td><span class="fmt-pill ${c.match_format}">${c.match_format}</span></td><td>${c.matches}</td><td><strong>${c.runs}</strong></td><td>${c.balls}</td><td>${c.avg_sr}</td><td>${c.high_score}</td><td><strong>${c.wickets}</strong></td><td>${c.avg_econ ?? '-'}</td></tr>`).join('')}</tbody>
         </table>
       </div>
-      ${d.ratings.length ? `<div style="margin-bottom:6px;font-weight:700;color:var(--nav)">Baseline Rating Store (rating_store_v4.player_rating_current):</div>
+      ${d.ratings.length ? `<div style="margin-bottom:6px;font-weight:700;color:var(--teal)">CA-HBSS Rating Store Snapshot:</div>
       <div class="tbl-wrap"><table><thead><tr><th>Format</th><th>Bat Rating</th><th>Bowl Rating</th><th>All-Round</th><th>VORP Rating</th><th>Inferred Role</th><th>Last Match</th></tr></thead>
       <tbody>${d.ratings.map(r => `<tr><td>${r.match_format}</td><td>${r.r_bat} ± ${r.rd_bat}</td><td>${r.r_bowl} ± ${r.rd_bowl}</td><td>${r.r_allround}</td><td>${r.vorp_rating}</td><td>${r.inferred_role}</td><td>${r.last_match_date}</td></tr>`).join('')}</tbody></table></div>` : ''}
     </div>
 
+    ${d.context_41 && d.context_41.length ? `
     <div class="card">
-      <h3 style="margin:0 0 6px 0;color:var(--blue)">Exact 5 × 16 Input Sequence Before ${bdate} (Raw Values → GRU Input)</h3>
+      <details>
+        <summary style="cursor:pointer;font-weight:700;color:var(--blue)">Inspect 41-Dim Post-GRU Pre-Match Context &amp; Bayesian Priors (Raw | Robust-Scaled [-10,10])</summary>
+        <div class="ctx-grid" style="margin-top:10px">
+          ${d.context_41.map(c => `<div class="ctx-item"><span><strong>${c.feature}</strong></span><span>${c.raw} <span style="color:#64748b">(${c.scaled})</span></span></div>`).join('')}
+        </div>
+      </details>
+    </div>` : ''}
+
+    <div class="card">
+      <h3 style="margin:0 0 6px 0;color:var(--blue)">Exp 6 Hybrid Sequence Window Before ${bdate} (${hm.total_rows}/15 matches: ${hm.same_format_rows} ${d.target_format} + ${hm.total_rows - hm.same_format_rows} cross-format • showing ${fcols.length}/42 cols)</h3>
       <div class="tbl-wrap" style="margin-bottom:12px"><table>
         <thead><tr><th>Date</th><th>Fmt</th><th>Opposition</th>${fcols.map(c => `<th>${c}</th>`).join('')}</tr></thead>
-        <tbody>${d.recent5_raw.map(r => `<tr><td>${String(r.start_date).slice(0,10)}</td><td>${r.match_format}</td><td>${r.opposition_team}</td>${fcols.map(c => `<td>${r[c] ?? 0}</td>`).join('')}</tr>`).join('')}</tbody>
+        <tbody>${d.recent15_raw.map(r => `<tr><td>${String(r.start_date).slice(0,10)}</td><td>${r.match_format}</td><td>${r.opposition_team}</td>${fcols.map(c => `<td>${r[c] ?? 0}</td>`).join('')}</tr>`).join('')}</tbody>
       </table></div>
 
-      <h3 style="margin:0 0 6px 0;color:var(--nav)">Exact 5 × 16 Z-Scored Matrix (z = (x - μ) / σ Fed Directly Into Neural Network)</h3>
+      <h3 style="margin:0 0 6px 0;color:var(--teal)">RobustScaler Matrix ((x - Med) / IQR, Clipped [-10, +10] Fed Into 160d GRU)</h3>
       <div class="tbl-wrap"><table>
-        <thead><tr><th>Date</th><th>Fmt</th><th>Opposition</th>${fcols.map(c => `<th>${c}</th>`).join('')}</tr></thead>
-        <tbody>${d.recent5_z.map(r => `<tr><td>${r.start_date}</td><td>${r.match_format}</td><td>${r.opposition_team}</td>${fcols.map(c => `<td style="color:${r[c]>0.5?'#166534':(r[c]<-0.5?'#991b1b':'#334155')}">${r[c]}</td>`).join('')}</tr>`).join('')}</tbody>
+        <thead><tr><th>Date</th><th>Fmt</th><th>Slot</th><th>Opposition</th>${fcols.map(c => `<th>${c}</th>`).join('')}</tr></thead>
+        <tbody>${d.recent15_scaled.map(r => `<tr><td>${r.start_date}</td><td>${r.match_format}</td><td><span class="pill-tag ${r.slot_tag==='Same-Fmt'?'same':''}">${r.slot_tag}</span></td><td>${r.opposition_team}</td>${fcols.map(c => `<td style="color:${r[c]>0.5?'#166534':(r[c]<-0.5?'#991b1b':'#334155')}">${r[c]}</td>`).join('')}</tr>`).join('')}</tbody>
       </table></div>
     </div>
   `;
 }
 
-async function loadExp4() {
-  exp4Loaded = true;
-  const fmt = document.getElementById('e4-fmt').value;
-  const out = document.getElementById('e4-out').value;
-  const d = await api(`/api/exp4_matches?format=${encodeURIComponent(fmt)}&outcome=${encodeURIComponent(out)}`);
-  const s = d.summary;
-  document.getElementById('e4-stats').innerHTML = `
-    <div class="stat-box"><div class="lbl">India Matches (2024–26)</div><div class="val">${s.total_matches_evaluated}</div></div>
-    <div class="stat-box"><div class="lbl">Setting A (Active Pool)</div><div class="val">${s.unconstrained_mean_agreement?.toFixed(1)}% ± ${s.unconstrained_std_agreement?.toFixed(1)}%</div></div>
-    <div class="stat-box"><div class="lbl">Setting C (Injury Filtered)</div><div class="val">${s.injury_filtered_mean_agreement?.toFixed(1)}% ± ${s.injury_filtered_std_agreement?.toFixed(1)}%</div></div>
-    <div class="stat-box"><div class="lbl">Setting B (Squad — Finalized)</div><div class="val" style="color:var(--nav)">${s.squad_constrained_mean_agreement?.toFixed(1)}% ± ${s.squad_constrained_std_agreement?.toFixed(1)}%</div></div>
+async function loadExp6Overview() {
+  exp6OverviewLoaded = true;
+  const d = await api('/api/exp6_overview');
+  const ev = d.eval || {};
+  const bO = (ev.baseline_e6_0_test || {}).Overall || {};
+  const eO = (ev.final_exp6_3seed_ensemble_test || {}).Overall || {};
+  const unc = ev.uncertainty_diagnostics || {};
+  const st2 = (ev.stage2_selection_benchmark || {}).overall || {};
+
+  document.getElementById('e6-stats').innerHTML = `
+    <div class="stat-box"><div class="lbl">Test Runs MAE (50,647 rows)</div><div class="val">${eO.runs_mae?.toFixed(2)}</div><div class="sub">vs Baseline ${bO.runs_mae?.toFixed(2)} | ±10r: ${eO.runs_acc_pm10?.toFixed(1)}%</div></div>
+    <div class="stat-box"><div class="lbl">Test Wickets MAE &amp; r</div><div class="val">${eO.wkts_mae?.toFixed(3)}</div><div class="sub">r = ${eO.wkts_pearson_r?.toFixed(3)} | Test Fmt r = ${((ev.final_exp6_3seed_ensemble_test||{}).Test||{}).wkts_pearson_r?.toFixed(3)}</div></div>
+    <div class="stat-box"><div class="lbl">Match Ranking NDCG@11</div><div class="val" style="color:var(--teal)">${eO.match_ndcg_at_11?.toFixed(3)}</div><div class="sub">vs Baseline ${bO.match_ndcg_at_11?.toFixed(3)} (+${(eO.match_ndcg_at_11-bO.match_ndcg_at_11).toFixed(3)})</div></div>
+    <div class="stat-box"><div class="lbl">90% Conformal Interval</div><div class="val">±${unc.conformal_90pct_halfwidth_runs?.toFixed(2)} r</div><div class="sub">${unc.empirical_test_90pct_coverage_pct?.toFixed(2)}% empirical coverage</div></div>
+    <div class="stat-box"><div class="lbl">India Role-MILP XI (130)</div><div class="val" style="color:var(--accent)">${st2.set_b_nosyn_mean?.toFixed(2)}%</div><div class="sub">ODI: ${((ev.stage2_selection_benchmark||{}).by_format||{}).ODI?.set_b_nosyn?.toFixed(1)}% | Test: ${((ev.stage2_selection_benchmark||{}).by_format||{}).Test?.set_b_nosyn?.toFixed(1)}%</div></div>
   `;
-  document.getElementById('e4-table').innerHTML = `
-    <thead><tr><th>Date</th><th>Fmt</th><th>Opposition</th><th>Outcome</th><th>Squad</th><th>Set A</th><th>Set C</th><th>Set B (Squad)</th><th>Actual XI vs Setting B Selected XI</th></tr></thead>
+
+  // Subview 1: Test Metrics by Format
+  const fmts = ['Test', 'ODI', 'T20', 'Overall'];
+  const baseM = ev.baseline_e6_0_test || {}, singleM = ev.final_exp6_single_seed_test || {}, ensM = ev.final_exp6_3seed_ensemble_test || {};
+  document.getElementById('e6sec-test').innerHTML = `
+    <div class="card">
+      <h3 style="margin:0 0 8px 0;color:var(--blue)">2024–2026 Untouched Test Set Comparison (Baseline E6_0 vs Single Seed 42 vs Exp 6 3-Seed Ensemble)</h3>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Split (N Rows)</th><th>Runs MAE (Base → Ens)</th><th>±10r Acc (Base → Ens)</th><th>Runs r / ρ</th><th>Wickets MAE (Base → Ens)</th><th>Wkts r</th><th>Top-11 %</th><th>NDCG@11 (Base → Ens)</th></tr></thead>
+        <tbody>${fmts.map(f => {
+          const bm = baseM[f] || {}, em = ensM[f] || {};
+          return `<tr><td><strong>${f}</strong> (${(em.n_rows||0).toLocaleString()})</td><td>${bm.runs_mae?.toFixed(2)} → <span class="good-txt">${em.runs_mae?.toFixed(2)}</span></td><td>${bm.runs_acc_pm10?.toFixed(1)}% → <span class="good-txt">${em.runs_acc_pm10?.toFixed(1)}%</span></td><td>${em.runs_pearson_r?.toFixed(3)} / ${em.runs_spearman_rho?.toFixed(3)}</td><td>${bm.wkts_mae?.toFixed(3)} → <span class="good-txt">${em.wkts_mae?.toFixed(3)}</span></td><td>${em.wkts_pearson_r?.toFixed(3)}</td><td>${em.match_top11_overlap_pct?.toFixed(1)}%</td><td>${bm.match_ndcg_at_11?.toFixed(3)} → <span class="good-txt">${em.match_ndcg_at_11?.toFixed(3)}</span></td></tr>`;
+        }).join('')}</tbody>
+      </table></div>
+    </div>`;
+
+  // Subview 2: Ablations & Tuning
+  const ablSteps = [
+    ['E6_0_baseline_15', d.ablation_features?.E6_0_baseline_15, 'Baseline (5×15, Complete/No H2H, SmoothL1, Standard)'],
+    ['E6_1_plus_ratings_ctx', d.ablation_features?.E6_1_plus_ratings_ctx, '+ Pre-Match 41D Context + CA-HBSS Ratings + Role Emb'],
+    ['E6_2_plus_seq42_phases', d.ablation_features?.E6_2_plus_seq42_phases, '+ 42 Sequence Cols & Audited ODI Phases'],
+    ['E6_3_seq10_hybrid', d.ablation_features?.E6_3_seq10_hybrid, '+ 10-Match Hybrid History Window'],
+    ['E6_3b_seq15_hybrid', d.ablation_features?.E6_3b_seq15_hybrid, '+ 15-Match Hybrid History Window'],
+    ['E6_4_h2h_clean', d.ablation_h2h_losses?.E6_4_h2h_clean, '+ Clean Opponent-Only Bipartite H2H Graph (m=30)'],
+    ['E6_5a_huber_uncertainty', d.ablation_h2h_losses?.E6_5a_huber_uncertainty, '+ Huber (δ=0.75) + Kendall Uncertainty Weights'],
+    ['E6_5b_huber_fixed', d.ablation_h2h_losses?.E6_5b_huber_fixed, '+ Huber (δ=0.75) + Fixed Weights (1 : 8 : 0.5)'],
+    ['E6_5c_robust_scaler', d.ablation_h2h_losses?.E6_5c_robust_scaler, '+ RobustScaler (Med/IQR, Clip [-10, +10])'],
+  ];
+  const tuneRes = Object.entries(d.tuning?.results || {});
+  document.getElementById('e6sec-ablation').innerHTML = `
+    <div class="card">
+      <h3 style="margin:0 0 8px 0;color:var(--blue)">Controlled Single-Variable Ablation Ladder (2023 Validation Set, N=15,022)</h3>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Ablation Step</th><th>Description</th><th>Val Runs MAE</th><th>±10r Acc</th><th>Val Wkts MAE</th><th>Match NDCG@11</th><th>Rank Spearman</th><th>Params</th></tr></thead>
+        <tbody>${ablSteps.filter(x => x[1]).map(([id, obj, desc]) => {
+          const v = obj.val_overall || {};
+          return `<tr><td><strong>${id}</strong></td><td>${desc}</td><td>${v.runs_mae?.toFixed(2)}</td><td>${v.runs_acc_pm10?.toFixed(1)}%</td><td>${v.wkts_mae?.toFixed(3)}</td><td><strong>${v.match_ndcg_at_11?.toFixed(3)}</strong></td><td>${v.match_rank_spearman?.toFixed(3)}</td><td>${(obj.params||0).toLocaleString()}</td></tr>`;
+        }).join('')}</tbody>
+      </table></div>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 8px 0;color:var(--accent)">Staged Hyperparameter Tuning (Winner: ${d.tuning?.best_eid || 'T6_cap160_8heads'})</h3>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Config ID</th><th>LR / Drop / Cap / Scaler</th><th>Composite Score (Lower=Better)</th><th>Val Runs MAE</th><th>Val Wkts MAE</th><th>NDCG@11</th><th>Params</th></tr></thead>
+        <tbody>${tuneRes.map(([id, obj]) => {
+          const v = obj.val_overall || {}, c = obj.cfg || {};
+          const win = id === d.tuning?.best_eid;
+          return `<tr style="${win?'background:#ecfdf5':''}"><td><strong>${id}</strong> ${win?'<span class="pill-win">WINNER</span>':''}</td><td>lr=${c.lr}, drop=${c.dropout}, gru=${c.gru_hidden_dim}/${c.gat_heads}h, ${c.scaler_type}</td><td><strong>${obj.composite_score?.toFixed(4)}</strong></td><td>${v.runs_mae?.toFixed(2)}</td><td>${v.wkts_mae?.toFixed(3)}</td><td>${v.match_ndcg_at_11?.toFixed(3)}</td><td>${(obj.params||0).toLocaleString()}</td></tr>`;
+        }).join('')}</tbody>
+      </table></div>
+    </div>`;
+
+  // Subview 3: Subgroups, Rolling Val, Conformal Uncertainty
+  const sg = ev.player_group_generalization || {};
+  const roll = d.rolling || {};
+  document.getElementById('e6sec-subgroups').innerHTML = `
+    <div class="card">
+      <h3 style="margin:0 0 8px 0;color:var(--blue)">Player Experience &amp; Layoff Generalization on 2024–26 Test Set</h3>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Player Cohort</th><th>Test Rows</th><th>Runs MAE</th><th>Wickets MAE</th><th>Mean 3-Seed σ (Runs)</th></tr></thead>
+        <tbody>${[
+          ['Veterans (20+ prior matches)', sg.exp_high_20plus],
+          ['Mid-Experience (5–19 matches)', sg.exp_mid_5_to_19],
+          ['Emerging (1–4 matches)', sg.exp_low_1_to_4],
+          ['Debutants (0 prior matches)', sg.debutant_0_hist],
+          ['90+ Day Injury / Sabbatical Returnees', sg.layoff_90plus_days],
+        ].filter(x => x[1]).map(([lbl, o]) => `<tr><td><strong>${lbl}</strong></td><td>${o.n_rows.toLocaleString()}</td><td>${o.runs_mae.toFixed(2)}</td><td>${o.wkts_mae.toFixed(3)}</td><td>${o.mean_ensemble_std_runs.toFixed(3)}</td></tr>`).join('')}</tbody>
+      </table></div>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 8px 0;color:var(--teal)">Walk-Forward Rolling Year Validation (2019–2022) &amp; Uncertainty Diagnostics</h3>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Val Year</th><th>Rows</th><th>Runs MAE</th><th>±10r Acc</th><th>Wickets MAE</th><th>Wkts r</th><th>NDCG@11</th></tr></thead>
+        <tbody>${Object.entries(roll).map(([yr, v]) => `<tr><td><strong>${yr}</strong></td><td>${v.n_rows.toLocaleString()}</td><td>${v.runs_mae.toFixed(2)}</td><td>${v.runs_acc_pm10.toFixed(1)}%</td><td>${v.wkts_mae.toFixed(3)}</td><td>${v.wkts_pearson_r.toFixed(3)}</td><td><strong>${v.match_ndcg_at_11.toFixed(3)}</strong></td></tr>`).join('')}</tbody>
+      </table></div>
+      <div style="margin-top:10px;color:#334155"><strong>Uncertainty Calibration:</strong> 3-seed ensemble spread Spearman correlation with |error| = <strong>${unc.ensemble_std_vs_abs_err_spearman?.toFixed(3)}</strong> | Split-conformal 90% half-width = <strong>±${unc.conformal_90pct_halfwidth_runs?.toFixed(2)} runs</strong> | Empirical 2024–26 Test Coverage = <strong>${unc.empirical_test_90pct_coverage_pct?.toFixed(2)}%</strong>.</div>
+    </div>`;
+}
+
+async function loadExp6Matches() {
+  exp6MatchesLoaded = true;
+  const fmt = document.getElementById('e6-fmt').value;
+  const out = document.getElementById('e6-out').value;
+  const d = await api(`/api/exp6_matches?format=${encodeURIComponent(fmt)}&outcome=${encodeURIComponent(out)}`);
+  if (d.error) {
+    document.getElementById('e6-table').innerHTML = `<tr><td>${d.error}</td></tr>`;
+    return;
+  }
+  document.getElementById('e6-table').innerHTML = `
+    <thead><tr><th>Date</th><th>Fmt</th><th>Opposition</th><th>Outcome</th><th>Squad</th><th>Set A (Active)</th><th>Set C (Inj-Filt)</th><th>Top-11</th><th>Role-MILP (λ=0)</th><th>Syn-MILP (.35)</th><th>Actual XI vs Exp 6 Role-MILP XI</th></tr></thead>
     <tbody>${d.fixtures.map(m => {
       const act = new Set(m.actual_xi_names || []);
-      const predChips = (m.squad_selected_xi_names || []).map(n => `<span class="chip ${act.has(n)?'matched':''}" style="padding:1px 6px;font-size:11px">${n}</span>`).join(' ');
+      const predChips = (m.role_milp_xi_names || []).map(n => `<span class="chip ${act.has(n)?'matched':''}" style="padding:1px 6px;font-size:11px">${n}</span>`).join(' ');
       const pill = m.outcome === 'WIN' ? '<span class="pill-win">WIN</span>' : (m.outcome === 'LOSS' ? '<span class="pill-loss">LOSS</span>' : '<span class="tl-cnt">OTHER</span>');
       return `<tr>
-        <td>${m.start_date}</td>
+        <td><a href="#" onclick="openMatch('${m.match_id}');switchTab('matches',document.querySelectorAll('nav button')[0]);return false;" style="color:#0369a1;font-weight:600;text-decoration:none">${m.start_date}</a></td>
         <td><span class="fmt-pill ${m.format}">${m.format}</span></td>
         <td>${m.opposition}</td>
         <td>${pill}</td>
         <td>${m.squad_size}</td>
-        <td>${m.unconstrained_overlap}/11</td>
-        <td>${m.injury_filtered_overlap}/11</td>
-        <td><strong>${m.squad_constrained_overlap}/11 (${m.squad_constrained_agreement_pct.toFixed(0)}%)</strong></td>
+        <td>${m.set_a_pct.toFixed(0)}%</td>
+        <td>${m.set_c_pct.toFixed(0)}%</td>
+        <td>${m.set_b_topk_overlap}/11 (${m.set_b_topk_pct.toFixed(0)}%)</td>
+        <td><strong>${m.set_b_nosyn_overlap}/11 (${m.set_b_nosyn_pct.toFixed(0)}%)</strong></td>
+        <td>${m.set_b_syn_overlap}/11 (${m.set_b_syn_pct.toFixed(0)}%)</td>
         <td style="white-space:normal;min-width:340px">${predChips}</td>
       </tr>`;
     }).join('')}</tbody>
