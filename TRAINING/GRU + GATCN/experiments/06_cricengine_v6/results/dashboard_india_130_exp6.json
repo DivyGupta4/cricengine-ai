@@ -8,10 +8,10 @@
       "opposition": "South Africa",
       "outcome": "WIN",
       "squad_size": 17,
-      "set_a_overlap": 5,
-      "set_a_pct": 33.33,
-      "set_c_overlap": 8,
-      "set_c_pct": 53.33,
+      "set_a_overlap": 7,
+      "set_a_pct": 46.67,
+      "set_c_overlap": 9,
+      "set_c_pct": 60.0,
       "set_b_topk_overlap": 8,
       "set_b_topk_pct": 72.73,
       "set_b_nosyn_overlap": 8,
@@ -40,9 +40,9 @@
         "Mukesh Kumar",
         "M Prasidh Krishna",
         "V Kohli",
-        "Mohammed Siraj",
         "KL Rahul",
-        "RG Sharma"
+        "RG Sharma",
+        "SS Iyer"
       ],
       "syn_milp_xi_names": [
         "RA Jadeja",
@@ -53,9 +53,9 @@
         "Mukesh Kumar",
         "M Prasidh Krishna",
         "V Kohli",
-        "Mohammed Siraj",
         "KL Rahul",
-        "SN Thakur"
+        "RG Sharma",
+        "RM Patidar"
       ],
       "topk_xi_names": [
         "RA Jadeja",
@@ -80,12 +80,12 @@
       "squad_size": 20,
       "set_a_overlap": 7,
       "set_a_pct": 46.67,
-      "set_c_overlap": 8,
-      "set_c_pct": 53.33,
+      "set_c_overlap": 6,
+      "set_c_pct": 40.0,
       "set_b_topk_overlap": 6,
       "set_b_topk_pct": 54.55,
-      "set_b_nosyn_overlap": 7,
-      "set_b_nosyn_pct": 63.64,
+      "set_b_nosyn_overlap": 6,
+      "set_b_nosyn_pct": 54.55,
       "set_b_syn_overlap": 6,
       "set_b_syn_pct": 54.55,
       "actual_xi_names": [
@@ -109,10 +109,10 @@
         "AR Patel",
         "Mukesh Kumar",
         "Akash Deep",
-        "Mohammed Siraj",
         "V Kohli",
         "KL Rahul",
-        "RG Sharma"
+        "RG Sharma",
+        "SN Khan"
       ],
       "syn_milp_xi_names": [
         "JJ Bumrah",
@@ -122,10 +122,10 @@
         "AR Patel",
         "Mukesh Kumar",
         "Akash Deep",
-        "Mohammed Siraj",
         "V Kohli",
         "KL Rahul",
-        "SN Thakur"
+        "RG Sharma",
+        "SN Khan"
       ],
       "topk_xi_names": [
         "JJ Bumrah",
@@ -150,14 +150,14 @@
       "squad_size": 20,
       "set_a_overlap": 7,
       "set_a_pct": 46.67,
-      "set_c_overlap": 7,
-      "set_c_pct": 46.67,
+      "set_c_overlap": 6,
+      "set_c_pct": 40.0,
       "set_b_topk_overlap": 5,
       "set_b_topk_pct": 45.45,
       "set_b_nosyn_overlap": 6,
       "set_b_nosyn_pct": 54.55,
-      "set_b_syn_overlap": 6,
-      "set_b_syn_pct": 54.55,
+      "set_b_syn_overlap": 7,
+      "set_b_syn_pct": 63.64,
       "actual_xi_names": [
         "AR Patel",
         "JJ Bumrah",
@@ -179,10 +179,10 @@
         "AR Patel",
         "Mukesh Kumar",
         "Akash Deep",
-        "Mohammed Siraj",
         "V Kohli",
         "KL Rahul",
-        "RG Sharma"
+        "RG Sharma",
+        "D Padikkal"
       ],
       "syn_milp_xi_names": [
         "R Ashwin",
@@ -192,10 +192,10 @@
         "AR Patel",
         "Mukesh Kumar",
         "Akash Deep",
-        "Mohammed Siraj",
         "V Kohli",
         "KL Rahul",
-        "RG Sharma"
+        "RG Sharma",
+        "YBK Jaiswal"
       ],
       "topk_xi_names": [
         "R Ashwin",
@@ -220,14 +220,14 @@
       "squad_size": 18,
       "set_a_overlap": 6,
       "set_a_pct": 40.0,
-      "set_c_overlap": 7,
-      "set_c_pct": 46.67,
+      "set_c_overlap": 6,
+      "set_c_pct": 40.0,
       "set_b_topk_overlap": 6,
       "set_b_topk_pct": 54.55,
-      "set_b_nosyn_overlap": 6,
-      "set_b_nosyn_pct": 54.55,
-      "set_b_syn_overlap": 6,
-      "set_b_syn_pct": 54.55,
+      "set_b_nosyn_overlap": 5,
+      "set_b_nosyn_pct": 45.45,
+      "set_b_syn_overlap": 5,
+      "set_b_syn_pct": 45.45,
       "actual_xi_names": [
         "Dhruv Jurel",
         "JJ Bumrah",
@@ -249,10 +249,10 @@
         "AR Patel",
         "Akash Deep",
         "Mukesh Kumar",
-        "Mohammed Siraj",
         "RG Sharma",
         "KL Rahul",
-        "D Padikkal"
+        "D Padikkal",
+        "SS Iyer"
       ],
       "syn_milp_xi_names": [
         "JJ Bumrah",
@@ -262,10 +262,10 @@
         "AR Patel",
         "Akash Deep",
         "Mukesh Kumar",
-        "Mohammed Siraj",
-        "RG Sharma",
         "KL Rahul",
-        "SS Iyer"
+        "D Padikkal",
+        "SS Iyer",
+        "SN Khan"
       ],
       "topk_xi_names": [
         "JJ Bumrah",
@@ -288,10 +288,10 @@
       "opposition": "England",
       "outcome": "WIN",
       "squad_size": 18,
-      "set_a_overlap": 6,
-      "set_a_pct": 40.0,
-      "set_c_overlap": 8,
-      "set_c_pct": 53.33,
+      "set_a_overlap": 5,
+      "set_a_pct": 33.33,
+      "set_c_overlap": 6,
+      "set_c_pct": 40.0,
       "set_b_topk_overlap": 6,
       "set_b_topk_pct": 54.55,
       "set_b_nosyn_overlap": 6,
@@ -319,10 +319,10 @@
         "Akash Deep",
         "R Ashwin",
         "Mukesh Kumar",
-        "Mohammed Siraj",
         "RG Sharma",
         "KL Rahul",
-        "D Padikkal"
+        "D Padikkal",
+        "Shubman Gill"
       ],
       "syn_milp_xi_names": [
         "RA Jadeja",
@@ -332,10 +332,10 @@
         "Akash Deep",
         "R Ashwin",
         "Mukesh Kumar",
-        "Mohammed Siraj",
         "RG Sharma",
         "KL Rahul",
-        "SS Iyer"
+        "D Padikkal",
+        "RM Patidar"
       ],
       "topk_xi_names": [
         "RA Jadeja",
@@ -358,16 +358,16 @@
       "opposition": "England",
       "outcome": "WIN",
       "squad_size": 17,
-      "set_a_overlap": 5,
-      "set_a_pct": 33.33,
-      "set_c_overlap": 6,
-      "set_c_pct": 40.0,
+      "set_a_overlap": 4,
+      "set_a_pct": 26.67,
+      "set_c_overlap": 5,
+      "set_c_pct": 33.33,
       "set_b_topk_overlap": 8,
       "set_b_topk_pct": 72.73,
       "set_b_nosyn_overlap": 7,
       "set_b_nosyn_pct": 63.64,
-      "set_b_syn_overlap": 7,
-      "set_b_syn_pct": 63.64,
+      "set_b_syn_overlap": 6,
+      "set_b_syn_pct": 54.55,
       "actual_xi_names": [
         "D Padikkal",
         "Dhruv Jurel",
@@ -389,9 +389,9 @@
         "AR Patel",
         "Mukesh Kumar",
         "Akash Deep",
-        "Mohammed Siraj",
         "RG Sharma",
         "YBK Jaiswal",
+        "D Padikkal",
         "KS Bharat"
       ],
       "syn_milp_xi_names": [
@@ -402,10 +402,10 @@
         "AR Patel",
         "Mukesh Kumar",
         "Akash Deep",
-        "Mohammed Siraj",
         "RG Sharma",
         "SS Iyer",
-        "Dhruv Jurel"
+        "SN Khan",
+        "KS Bharat"
       ],
       "topk_xi_names": [
         "RA Jadeja",
@@ -428,16 +428,16 @@
       "opposition": "Ireland",
       "outcome": "WIN",
       "squad_size": 26,
-      "set_a_overlap": 12,
-      "set_a_pct": 80.0,
+      "set_a_overlap": 11,
+      "set_a_pct": 73.33,
       "set_c_overlap": 12,
       "set_c_pct": 80.0,
       "set_b_topk_overlap": 8,
       "set_b_topk_pct": 72.73,
-      "set_b_nosyn_overlap": 7,
-      "set_b_nosyn_pct": 63.64,
-      "set_b_syn_overlap": 7,
-      "set_b_syn_pct": 63.64,
+      "set_b_nosyn_overlap": 6,
+      "set_b_nosyn_pct": 54.55,
+      "set_b_syn_overlap": 6,
+      "set_b_syn_pct": 54.55,
       "actual_xi_names": [
         "AR Patel",
         "Arshdeep Singh",
@@ -460,9 +460,9 @@
         "JJ Bumrah",
         "RR Pant",
         "RA Jadeja",
-        "Mohammed Siraj",
-        "Avesh Khan",
-        "YBK Jaiswal"
+        "YBK Jaiswal",
+        "Shubman Gill",
+        "Abhishek Sharma"
       ],
       "syn_milp_xi_names": [
         "V Kohli",
@@ -473,9 +473,9 @@
         "JJ Bumrah",
         "RR Pant",
         "RA Jadeja",
-        "Mohammed Siraj",
-        "Avesh Khan",
-        "YBK Jaiswal"
+        "YBK Jaiswal",
+        "Shubman Gill",
+        "Abhishek Sharma"
       ],
       "topk_xi_names": [
         "V Kohli",
@@ -498,14 +498,14 @@
       "opposition": "Pakistan",
       "outcome": "WIN",
       "squad_size": 27,
-      "set_a_overlap": 12,
-      "set_a_pct": 80.0,
-      "set_c_overlap": 12,
-      "set_c_pct": 80.0,
+      "set_a_overlap": 11,
+      "set_a_pct": 73.33,
+      "set_c_overlap": 10,
+      "set_c_pct": 66.67,
       "set_b_topk_overlap": 7,
       "set_b_topk_pct": 63.64,
-      "set_b_nosyn_overlap": 8,
-      "set_b_nosyn_pct": 72.73,
+      "set_b_nosyn_overlap": 7,
+      "set_b_nosyn_pct": 63.64,
       "set_b_syn_overlap": 7,
       "set_b_syn_pct": 63.64,
       "actual_xi_names": [
@@ -530,22 +530,22 @@
         "JJ Bumrah",
         "RR Pant",
         "Kuldeep Yadav",
-        "Mohammed Siraj",
         "YBK Jaiswal",
-        "RG Sharma"
+        "RG Sharma",
+        "Shubman Gill"
       ],
       "syn_milp_xi_names": [
         "HH Pandya",
+        "V Kohli",
         "Mukesh Kumar",
         "Arshdeep Singh",
         "AR Patel",
         "JJ Bumrah",
         "RR Pant",
         "Kuldeep Yadav",
-        "Mohammed Siraj",
+        "YBK Jaiswal",
         "RG Sharma",
-        "Shubman Gill",
-        "Washington Sundar"
+        "Shubman Gill"
       ],
       "topk_xi_names": [
         "HH Pandya",
@@ -568,16 +568,16 @@
       "opposition": "United States of America",
       "outcome": "WIN",
       "squad_size": 27,
-      "set_a_overlap": 11,
-      "set_a_pct": 73.33,
-      "set_c_overlap": 11,
-      "set_c_pct": 73.33,
+      "set_a_overlap": 10,
+      "set_a_pct": 66.67,
+      "set_c_overlap": 10,
+      "set_c_pct": 66.67,
       "set_b_topk_overlap": 7,
       "set_b_topk_pct": 63.64,
-      "set_b_nosyn_overlap": 7,
-      "set_b_nosyn_pct": 63.64,
-      "set_b_syn_overlap": 7,
-      "set_b_syn_pct": 63.64,
+      "set_b_nosyn_overlap": 6,
+      "set_b_nosyn_pct": 54.55,
+      "set_b_syn_overlap": 6,
+      "set_b_syn_pct": 54.55,
       "actual_xi_names": [
         "AR Patel",
         "Arshdeep Singh",
@@ -600,9 +600,9 @@
         "JJ Bumrah",
         "Kuldeep Yadav",
         "V Kohli",
-        "Mohammed Siraj",
         "YBK Jaiswal",
-        "Shubman Gill"
+        "Shubman Gill",
+        "Abhishek Sharma"
       ],
       "syn_milp_xi_names": [
         "HH Pandya",
@@ -613,9 +613,9 @@
         "JJ Bumrah",
         "Kuldeep Yadav",
         "V Kohli",
-        "Mohammed Siraj",
+        "YBK Jaiswal",
         "Shubman Gill",
-        "Washington Sundar"
+        "Abhishek Sharma"
       ],
       "topk_xi_names": [
         "HH Pandya",
@@ -638,16 +638,16 @@
       "opposition": "Bangladesh",
       "outcome": "WIN",
       "squad_size": 27,
-      "set_a_overlap": 10,
-      "set_a_pct": 66.67,
-      "set_c_overlap": 10,
-      "set_c_pct": 66.67,
+      "set_a_overlap": 9,
+      "set_a_pct": 60.0,
+      "set_c_overlap": 9,
+      "set_c_pct": 60.0,
       "set_b_topk_overlap": 6,
       "set_b_topk_pct": 54.55,
       "set_b_nosyn_overlap": 6,
       "set_b_nosyn_pct": 54.55,
-      "set_b_syn_overlap": 7,
-      "set_b_syn_pct": 63.64,
+      "set_b_syn_overlap": 6,
+      "set_b_syn_pct": 54.55,
       "actual_xi_names": [
         "AR Patel",
         "Arshdeep Singh",
@@ -668,11 +668,11 @@
         "Mukesh Kumar",
         "Mohammed Siraj",
         "Kuldeep Yadav",
-        "JJ Bumrah",
         "AR Patel",
         "YBK Jaiswal",
         "Shubman Gill",
-        "Abhishek Sharma"
+        "Abhishek Sharma",
+        "V Kohli"
       ],
       "syn_milp_xi_names": [
         "HH Pandya",
@@ -681,10 +681,10 @@
         "Mukesh Kumar",
         "Mohammed Siraj",
         "Kuldeep Yadav",
-        "JJ Bumrah",
         "AR Patel",
         "YBK Jaiswal",
         "Shubman Gill",
+        "Abhishek Sharma",
         "V Kohli"
       ],
       "topk_xi_names": [
@@ -708,10 +708,10 @@
       "opposition": "Australia",
       "outcome": "WIN",
       "squad_size": 27,
-      "set_a_overlap": 11,
-      "set_a_pct": 73.33,
-      "set_c_overlap": 11,
-      "set_c_pct": 73.33,
+      "set_a_overlap": 10,
+      "set_a_pct": 66.67,
+      "set_c_overlap": 10,
+      "set_c_pct": 66.67,
       "set_b_topk_overlap": 7,
       "set_b_topk_pct": 63.64,
       "set_b_nosyn_overlap": 8,
@@ -739,9 +739,9 @@
         "V Kohli",
         "Mukesh Kumar",
         "Kuldeep Yadav",
-        "Mohammed Siraj",
         "RG Sharma",
         "YBK Jaiswal",
+        "Shubman Gill",
         "AR Patel"
       ],
       "syn_milp_xi_names": [
@@ -752,9 +752,9 @@
         "V Kohli",
         "Mukesh Kumar",
         "Kuldeep Yadav",
-        "Mohammed Siraj",
         "RG Sharma",
         "YBK Jaiswal",
+        "Shubman Gill",
         "AR Patel"
       ],
       "topk_xi_names": [
@@ -778,16 +778,16 @@
       "opposition": "England",
       "outcome": "WIN",
       "squad_size": 27,
-      "set_a_overlap": 11,
-      "set_a_pct": 73.33,
-      "set_c_overlap": 11,
-      "set_c_pct": 73.33,
+      "set_a_overlap": 10,
+      "set_a_pct": 66.67,
+      "set_c_overlap": 10,
+      "set_c_pct": 66.67,
       "set_b_topk_overlap": 6,
       "set_b_topk_pct": 54.55,
-      "set_b_nosyn_overlap": 7,
-      "set_b_nosyn_pct": 63.64,
-      "set_b_syn_overlap": 7,
-      "set_b_syn_pct": 63.64,
+      "set_b_nosyn_overlap": 6,
+      "set_b_nosyn_pct": 54.55,
+      "set_b_syn_overlap": 6,
+      "set_b_syn_pct": 54.55,
       "actual_xi_names": [
         "AR Patel",
         "Arshdeep Singh",
@@ -811,7 +811,7 @@
         "Mohammed Siraj",
         "YBK Jaiswal",
         "Shubman Gill",
-        "Kuldeep Yadav",
+        "Abhishek Sharma",
         "AR Patel"
       ],
       "syn_milp_xi_names": [
@@ -824,7 +824,7 @@
         "Mohammed Siraj",
         "YBK Jaiswal",
         "Shubman Gill",
-        "Kuldeep Yadav",
+        "Abhishek Sharma",
         "AR Patel"
       ],
       "topk_xi_names": [
@@ -848,16 +848,16 @@
       "opposition": "South Africa",
       "outcome": "WIN",
       "squad_size": 27,
-      "set_a_overlap": 11,
-      "set_a_pct": 73.33,
-      "set_c_overlap": 12,
-      "set_c_pct": 80.0,
+      "set_a_overlap": 10,
+      "set_a_pct": 66.67,
+      "set_c_overlap": 10,
+      "set_c_pct": 66.67,
       "set_b_topk_overlap": 6,
       "set_b_topk_pct": 54.55,
-      "set_b_nosyn_overlap": 7,
-      "set_b_nosyn_pct": 63.64,
-      "set_b_syn_overlap": 7,
-      "set_b_syn_pct": 63.64,
+      "set_b_nosyn_overlap": 6,
+      "set_b_nosyn_pct": 54.55,
+      "set_b_syn_overlap": 6,
+      "set_b_syn_pct": 54.55,
       "actual_xi_names": [
         "AR Patel",
         "Arshdeep Singh",
@@ -879,10 +879,10 @@
         "JJ Bumrah",
         "Kuldeep Yadav",
         "YBK Jaiswal",
-        "Arshdeep Singh",
         "Shubman Gill",
         "HH Pandya",
-        "AR Patel"
+        "AR Patel",
+        "Abhishek Sharma"
       ],
       "syn_milp_xi_names": [
         "RR Pant",
@@ -895,7 +895,7 @@
         "Shubman Gill",
         "HH Pandya",
         "AR Patel",
-        "V Kohli"
+        "Abhishek Sharma"
       ],
       "topk_xi_names": [
         "RR Pant",
@@ -918,16 +918,16 @@
       "opposition": "Zimbabwe",
       "outcome": "LOSS",
       "squad_size": 27,
-      "set_a_overlap": 11,
-      "set_a_pct": 73.33,
-      "set_c_overlap": 10,
-      "set_c_pct": 66.67,
+      "set_a_overlap": 10,
+      "set_a_pct": 66.67,
+      "set_c_overlap": 9,
+      "set_c_pct": 60.0,
       "set_b_topk_overlap": 2,
       "set_b_topk_pct": 18.18,
       "set_b_nosyn_overlap": 2,
       "set_b_nosyn_pct": 18.18,
-      "set_b_syn_overlap": 2,
-      "set_b_syn_pct": 18.18,
+      "set_b_syn_overlap": 3,
+      "set_b_syn_pct": 27.27,
       "actual_xi_names": [
         "Abhishek Sharma",
         "Avesh Khan",
@@ -950,9 +950,9 @@
         "JJ Bumrah",
         "Arshdeep Singh",
         "RG Sharma",
-        "Kuldeep Yadav",
         "YBK Jaiswal",
-        "Shubman Gill"
+        "Shubman Gill",
+        "V Kohli"
       ],
       "syn_milp_xi_names": [
         "AR Patel",
@@ -960,12 +960,12 @@
         "Mukesh Kumar",
         "Mohammed Siraj",
         "RR Pant",
-        "JJ Bumrah",
-        "Arshdeep Singh",
         "RG Sharma",
         "Kuldeep Yadav",
         "YBK Jaiswal",
-        "Shubman Gill"
+        "Shubman Gill",
+        "V Kohli",
+        "Abhishek Sharma"
       ],
       "topk_xi_names": [
         "AR Patel",
@@ -996,8 +996,8 @@
       "set_b_topk_pct": 36.36,
       "set_b_nosyn_overlap": 3,
       "set_b_nosyn_pct": 27.27,
-      "set_b_syn_overlap": 3,
-      "set_b_syn_pct": 27.27,
+      "set_b_syn_overlap": 5,
+      "set_b_syn_pct": 45.45,
       "actual_xi_names": [
         "Abhishek Sharma",
         "Avesh Khan",
@@ -1018,24 +1018,24 @@
         "HH Pandya",
         "Mohammed Siraj",
         "JJ Bumrah",
-        "Arshdeep Singh",
-        "Ravi Bishnoi",
         "RR Pant",
         "RG Sharma",
-        "YBK Jaiswal"
+        "YBK Jaiswal",
+        "V Kohli",
+        "Shubman Gill"
       ],
       "syn_milp_xi_names": [
         "Washington Sundar",
         "AR Patel",
         "Mukesh Kumar",
         "HH Pandya",
-        "Mohammed Siraj",
-        "Arshdeep Singh",
-        "Kuldeep Yadav",
+        "Ravi Bishnoi",
         "Avesh Khan",
         "RR Pant",
         "RG Sharma",
-        "V Kohli"
+        "YBK Jaiswal",
+        "V Kohli",
+        "B Sai Sudharsan"
       ],
       "topk_xi_names": [
         "Washington Sundar",
@@ -1058,16 +1058,16 @@
       "opposition": "Zimbabwe",
       "outcome": "WIN",
       "squad_size": 27,
-      "set_a_overlap": 12,
-      "set_a_pct": 80.0,
-      "set_c_overlap": 11,
-      "set_c_pct": 73.33,
+      "set_a_overlap": 11,
+      "set_a_pct": 73.33,
+      "set_c_overlap": 10,
+      "set_c_pct": 66.67,
       "set_b_topk_overlap": 4,
       "set_b_topk_pct": 36.36,
       "set_b_nosyn_overlap": 4,
       "set_b_nosyn_pct": 36.36,
-      "set_b_syn_overlap": 3,
-      "set_b_syn_pct": 27.27,
+      "set_b_syn_overlap": 4,
+      "set_b_syn_pct": 36.36,
       "actual_xi_names": [
         "Abhishek Sharma",
         "Avesh Khan",
@@ -1089,10 +1089,10 @@
         "HH Pandya",
         "Mohammed Siraj",
         "Ravi Bishnoi",
-        "JJ Bumrah",
-        "Avesh Khan",
         "RR Pant",
-        "RG Sharma"
+        "RG Sharma",
+        "YBK Jaiswal",
+        "V Kohli"
       ],
       "syn_milp_xi_names": [
         "Abhishek Sharma",
@@ -1101,11 +1101,11 @@
         "Mukesh Kumar",
         "HH Pandya",
         "Mohammed Siraj",
-        "Avesh Khan",
-        "Arshdeep Singh",
+        "Ravi Bishnoi",
         "RR Pant",
-        "Kuldeep Yadav",
-        "RG Sharma"
+        "RG Sharma",
+        "YBK Jaiswal",
+        "V Kohli"
       ],
       "topk_xi_names": [
         "Abhishek Sharma",
@@ -1130,14 +1130,14 @@
       "squad_size": 27,
       "set_a_overlap": 12,
       "set_a_pct": 80.0,
-      "set_c_overlap": 11,
-      "set_c_pct": 73.33,
+      "set_c_overlap": 10,
+      "set_c_pct": 66.67,
       "set_b_topk_overlap": 3,
       "set_b_topk_pct": 27.27,
       "set_b_nosyn_overlap": 3,
       "set_b_nosyn_pct": 27.27,
-      "set_b_syn_overlap": 2,
-      "set_b_syn_pct": 18.18,
+      "set_b_syn_overlap": 4,
+      "set_b_syn_pct": 36.36,
       "actual_xi_names": [
         "Abhishek Sharma",
         "KK Ahmed",
@@ -1159,10 +1159,10 @@
         "HH Pandya",
         "Avesh Khan",
         "Mohammed Siraj",
-        "Ravi Bishnoi",
-        "JJ Bumrah",
         "RR Pant",
-        "RG Sharma"
+        "RG Sharma",
+        "V Kohli",
+        "YBK Jaiswal"
       ],
       "syn_milp_xi_names": [
         "Washington Sundar",
@@ -1171,11 +1171,11 @@
         "Abhishek Sharma",
         "HH Pandya",
         "Avesh Khan",
-        "Mohammed Siraj",
         "Arshdeep Singh",
         "RR Pant",
-        "Kuldeep Yadav",
-        "RG Sharma"
+        "RG Sharma",
+        "YBK Jaiswal",
+        "Shubman Gill"
       ],
       "topk_xi_names": [
         "Washington Sundar",
@@ -1200,14 +1200,14 @@
       "squad_size": 27,
       "set_a_overlap": 12,
       "set_a_pct": 80.0,
-      "set_c_overlap": 11,
-      "set_c_pct": 73.33,
+      "set_c_overlap": 10,
+      "set_c_pct": 66.67,
       "set_b_topk_overlap": 4,
       "set_b_topk_pct": 36.36,
-      "set_b_nosyn_overlap": 4,
-      "set_b_nosyn_pct": 36.36,
-      "set_b_syn_overlap": 4,
-      "set_b_syn_pct": 36.36,
+      "set_b_nosyn_overlap": 5,
+      "set_b_nosyn_pct": 45.45,
+      "set_b_syn_overlap": 6,
+      "set_b_syn_pct": 54.55,
       "actual_xi_names": [
         "Abhishek Sharma",
         "Mukesh Kumar",
@@ -1229,10 +1229,10 @@
         "HH Pandya",
         "Avesh Khan",
         "Abhishek Sharma",
-        "Mohammed Siraj",
-        "JJ Bumrah",
         "RR Pant",
-        "RG Sharma"
+        "RG Sharma",
+        "YBK Jaiswal",
+        "V Kohli"
       ],
       "syn_milp_xi_names": [
         "Washington Sundar",
@@ -1242,10 +1242,10 @@
         "HH Pandya",
         "Avesh Khan",
         "Abhishek Sharma",
-        "Mohammed Siraj",
         "RR Pant",
         "RG Sharma",
-        "V Kohli"
+        "YBK Jaiswal",
+        "Shubman Gill"
       ],
       "topk_xi_names": [
         "Washington Sundar",
@@ -1276,8 +1276,8 @@
       "set_b_topk_pct": 54.55,
       "set_b_nosyn_overlap": 5,
       "set_b_nosyn_pct": 45.45,
-      "set_b_syn_overlap": 4,
-      "set_b_syn_pct": 36.36,
+      "set_b_syn_overlap": 5,
+      "set_b_syn_pct": 45.45,
       "actual_xi_names": [
         "AR Patel",
         "Arshdeep Singh",
@@ -1299,10 +1299,10 @@
         "HH Pandya",
         "Avesh Khan",
         "Ravi Bishnoi",
-        "Mohammed Siraj",
         "RR Pant",
-        "JJ Bumrah",
-        "RG Sharma"
+        "RG Sharma",
+        "YBK Jaiswal",
+        "V Kohli"
       ],
       "syn_milp_xi_names": [
         "Abhishek Sharma",
@@ -1311,10 +1311,10 @@
         "Mukesh Kumar",
         "HH Pandya",
         "Avesh Khan",
-        "Mohammed Siraj",
+        "Ravi Bishnoi",
         "RR Pant",
         "RG Sharma",
-        "Kuldeep Yadav",
+        "YBK Jaiswal",
         "V Kohli"
       ],
       "topk_xi_names": [
@@ -1369,10 +1369,10 @@
         "Ravi Bishnoi",
         "Avesh Khan",
         "Mohammed Siraj",
-        "JJ Bumrah",
-        "HH Pandya",
         "RR Pant",
-        "RG Sharma"
+        "RG Sharma",
+        "YBK Jaiswal",
+        "V Kohli"
       ],
       "syn_milp_xi_names": [
         "Abhishek Sharma",
@@ -1382,9 +1382,9 @@
         "Ravi Bishnoi",
         "Avesh Khan",
         "Mohammed Siraj",
-        "HH Pandya",
         "RR Pant",
         "RG Sharma",
+        "YBK Jaiswal",
         "V Kohli"
       ],
       "topk_xi_names": [
@@ -1410,14 +1410,14 @@
       "squad_size": 27,
       "set_a_overlap": 12,
       "set_a_pct": 80.0,
-      "set_c_overlap": 12,
-      "set_c_pct": 80.0,
+      "set_c_overlap": 11,
+      "set_c_pct": 73.33,
       "set_b_topk_overlap": 2,
       "set_b_topk_pct": 18.18,
-      "set_b_nosyn_overlap": 2,
-      "set_b_nosyn_pct": 18.18,
-      "set_b_syn_overlap": 2,
-      "set_b_syn_pct": 18.18,
+      "set_b_nosyn_overlap": 3,
+      "set_b_nosyn_pct": 27.27,
+      "set_b_syn_overlap": 3,
+      "set_b_syn_pct": 27.27,
       "actual_xi_names": [
         "KK Ahmed",
         "Mohammed Siraj",
@@ -1440,9 +1440,9 @@
         "RR Pant",
         "Ravi Bishnoi",
         "Avesh Khan",
-        "JJ Bumrah",
         "RG Sharma",
-        "Kuldeep Yadav"
+        "V Kohli",
+        "YBK Jaiswal"
       ],
       "syn_milp_xi_names": [
         "Abhishek Sharma",
@@ -1453,9 +1453,9 @@
         "RR Pant",
         "Ravi Bishnoi",
         "Avesh Khan",
-        "JJ Bumrah",
         "RG Sharma",
-        "V Kohli"
+        "V Kohli",
+        "YBK Jaiswal"
       ],
       "topk_xi_names": [
         "Abhishek Sharma",
@@ -1478,16 +1478,16 @@
       "opposition": "Sri Lanka",
       "outcome": "OTHER",
       "squad_size": 13,
-      "set_a_overlap": 7,
-      "set_a_pct": 53.85,
-      "set_c_overlap": 8,
-      "set_c_pct": 61.54,
+      "set_a_overlap": 9,
+      "set_a_pct": 69.23,
+      "set_c_overlap": 10,
+      "set_c_pct": 76.92,
       "set_b_topk_overlap": 9,
       "set_b_topk_pct": 81.82,
-      "set_b_nosyn_overlap": 9,
-      "set_b_nosyn_pct": 81.82,
-      "set_b_syn_overlap": 9,
-      "set_b_syn_pct": 81.82,
+      "set_b_nosyn_overlap": 10,
+      "set_b_nosyn_pct": 90.91,
+      "set_b_syn_overlap": 10,
+      "set_b_syn_pct": 90.91,
       "actual_xi_names": [
         "AR Patel",
         "Arshdeep Singh",
@@ -1511,8 +1511,8 @@
         "RR Pant",
         "RG Sharma",
         "Mohammed Siraj",
-        "R Parag",
-        "Shubman Gill"
+        "Shubman Gill",
+        "SS Iyer"
       ],
       "syn_milp_xi_names": [
         "Arshdeep Singh",
@@ -1524,7 +1524,7 @@
         "RR Pant",
         "RG Sharma",
         "Mohammed Siraj",
-        "R Parag",
+        "Shubman Gill",
         "SS Iyer"
       ],
       "topk_xi_names": [
@@ -1554,10 +1554,10 @@
       "set_c_pct": 61.54,
       "set_b_topk_overlap": 9,
       "set_b_topk_pct": 81.82,
-      "set_b_nosyn_overlap": 9,
-      "set_b_nosyn_pct": 81.82,
-      "set_b_syn_overlap": 9,
-      "set_b_syn_pct": 81.82,
+      "set_b_nosyn_overlap": 10,
+      "set_b_nosyn_pct": 90.91,
+      "set_b_syn_overlap": 10,
+      "set_b_syn_pct": 90.91,
       "actual_xi_names": [
         "AR Patel",
         "Arshdeep Singh",
@@ -1581,8 +1581,8 @@
         "KL Rahul",
         "Washington Sundar",
         "Mohammed Siraj",
-        "R Parag",
-        "Shubman Gill"
+        "Shubman Gill",
+        "SS Iyer"
       ],
       "syn_milp_xi_names": [
         "Arshdeep Singh",
@@ -1594,8 +1594,8 @@
         "KL Rahul",
         "Washington Sundar",
         "Mohammed Siraj",
-        "R Parag",
-        "Shubman Gill"
+        "Shubman Gill",
+        "SS Iyer"
       ],
       "topk_xi_names": [
         "Arshdeep Singh",
@@ -1618,10 +1618,10 @@
       "opposition": "Sri Lanka",
       "outcome": "LOSS",
       "squad_size": 13,
-      "set_a_overlap": 7,
-      "set_a_pct": 53.85,
-      "set_c_overlap": 8,
-      "set_c_pct": 61.54,
+      "set_a_overlap": 9,
+      "set_a_pct": 69.23,
+      "set_c_overlap": 9,
+      "set_c_pct": 69.23,
       "set_b_topk_overlap": 9,
       "set_b_topk_pct": 81.82,
       "set_b_nosyn_overlap": 9,
@@ -1651,8 +1651,8 @@
         "KL Rahul",
         "RR Pant",
         "Mohammed Siraj",
-        "R Parag",
-        "Shubman Gill"
+        "Shubman Gill",
+        "SS Iyer"
       ],
       "syn_milp_xi_names": [
         "AR Patel",
@@ -1664,8 +1664,8 @@
         "KL Rahul",
         "RR Pant",
         "Mohammed Siraj",
-        "R Parag",
-        "Shubman Gill"
+        "Shubman Gill",
+        "SS Iyer"
       ],
       "topk_xi_names": [
         "AR Patel",
@@ -1688,10 +1688,10 @@
       "opposition": "Bangladesh",
       "outcome": "WIN",
       "squad_size": 14,
-      "set_a_overlap": 7,
-      "set_a_pct": 50.0,
-      "set_c_overlap": 7,
-      "set_c_pct": 50.0,
+      "set_a_overlap": 9,
+      "set_a_pct": 64.29,
+      "set_c_overlap": 10,
+      "set_c_pct": 71.43,
       "set_b_topk_overlap": 9,
       "set_b_topk_pct": 81.82,
       "set_b_nosyn_overlap": 9,
@@ -1720,9 +1720,9 @@
         "Akash Deep",
         "Mohammed Siraj",
         "KL Rahul",
-        "RR Pant",
         "V Kohli",
-        "RG Sharma"
+        "RG Sharma",
+        "Shubman Gill"
       ],
       "syn_milp_xi_names": [
         "JJ Bumrah",
@@ -1732,10 +1732,10 @@
         "Washington Sundar",
         "Akash Deep",
         "Mohammed Siraj",
-        "KL Rahul",
         "RR Pant",
         "V Kohli",
-        "RG Sharma"
+        "RG Sharma",
+        "Shubman Gill"
       ],
       "topk_xi_names": [
         "JJ Bumrah",
@@ -1758,10 +1758,10 @@
       "opposition": "Bangladesh",
       "outcome": "WIN",
       "squad_size": 14,
-      "set_a_overlap": 7,
-      "set_a_pct": 50.0,
-      "set_c_overlap": 7,
-      "set_c_pct": 50.0,
+      "set_a_overlap": 8,
+      "set_a_pct": 57.14,
+      "set_c_overlap": 9,
+      "set_c_pct": 64.29,
       "set_b_topk_overlap": 9,
       "set_b_topk_pct": 81.82,
       "set_b_nosyn_overlap": 9,
@@ -1790,9 +1790,9 @@
         "Mohammed Siraj",
         "RR Pant",
         "V Kohli",
-        "KL Rahul",
         "RG Sharma",
-        "Akash Deep"
+        "Akash Deep",
+        "Shubman Gill"
       ],
       "syn_milp_xi_names": [
         "R Ashwin",
@@ -1803,9 +1803,9 @@
         "Mohammed Siraj",
         "RR Pant",
         "V Kohli",
-        "KL Rahul",
         "RG Sharma",
-        "Akash Deep"
+        "Akash Deep",
+        "Shubman Gill"
       ],
       "topk_xi_names": [
         "R Ashwin",
@@ -1828,8 +1828,8 @@
       "opposition": "Bangladesh",
       "outcome": "WIN",
       "squad_size": 15,
-      "set_a_overlap": 6,
-      "set_a_pct": 40.0,
+      "set_a_overlap": 5,
+      "set_a_pct": 33.33,
       "set_c_overlap": 7,
       "set_c_pct": 46.67,
       "set_b_topk_overlap": 7,
@@ -1861,8 +1861,8 @@
         "Ravi Bishnoi",
         "Tilak Varma",
         "Arshdeep Singh",
-        "R Parag",
-        "SV Samson"
+        "SV Samson",
+        "RK Singh"
       ],
       "syn_milp_xi_names": [
         "Abhishek Sharma",
@@ -1874,8 +1874,8 @@
         "Ravi Bishnoi",
         "Tilak Varma",
         "Arshdeep Singh",
-        "CV Varun",
-        "SV Samson"
+        "SV Samson",
+        "RK Singh"
       ],
       "topk_xi_names": [
         "Abhishek Sharma",
@@ -1900,8 +1900,8 @@
       "squad_size": 16,
       "set_a_overlap": 6,
       "set_a_pct": 40.0,
-      "set_c_overlap": 7,
-      "set_c_pct": 46.67,
+      "set_c_overlap": 8,
+      "set_c_pct": 53.33,
       "set_b_topk_overlap": 7,
       "set_b_topk_pct": 63.64,
       "set_b_nosyn_overlap": 7,
@@ -1930,9 +1930,9 @@
         "Ravi Bishnoi",
         "Arshdeep Singh",
         "SA Yadav",
-        "CV Varun",
         "Tilak Varma",
-        "SV Samson"
+        "SV Samson",
+        "RK Singh"
       ],
       "syn_milp_xi_names": [
         "HH Pandya",
@@ -1943,9 +1943,9 @@
         "Ravi Bishnoi",
         "Arshdeep Singh",
         "SA Yadav",
-        "CV Varun",
         "Tilak Varma",
-        "SV Samson"
+        "SV Samson",
+        "RK Singh"
       ],
       "topk_xi_names": [
         "HH Pandya",
@@ -1970,8 +1970,8 @@
       "squad_size": 16,
       "set_a_overlap": 6,
       "set_a_pct": 40.0,
-      "set_c_overlap": 9,
-      "set_c_pct": 60.0,
+      "set_c_overlap": 8,
+      "set_c_pct": 53.33,
       "set_b_topk_overlap": 8,
       "set_b_topk_pct": 72.73,
       "set_b_nosyn_overlap": 8,
@@ -1998,11 +1998,11 @@
         "HH Pandya",
         "Avesh Khan",
         "Ravi Bishnoi",
-        "Washington Sundar",
         "SA Yadav",
         "CV Varun",
-        "Arshdeep Singh",
-        "SV Samson"
+        "Tilak Varma",
+        "SV Samson",
+        "RK Singh"
       ],
       "syn_milp_xi_names": [
         "Nithish Kumar Reddy",
@@ -2011,11 +2011,11 @@
         "HH Pandya",
         "Avesh Khan",
         "Ravi Bishnoi",
-        "Washington Sundar",
         "SA Yadav",
         "CV Varun",
-        "Arshdeep Singh",
-        "SV Samson"
+        "Tilak Varma",
+        "SV Samson",
+        "RK Singh"
       ],
       "topk_xi_names": [
         "Nithish Kumar Reddy",
@@ -2038,16 +2038,16 @@
       "opposition": "New Zealand",
       "outcome": "LOSS",
       "squad_size": 14,
-      "set_a_overlap": 7,
-      "set_a_pct": 50.0,
-      "set_c_overlap": 7,
-      "set_c_pct": 50.0,
+      "set_a_overlap": 8,
+      "set_a_pct": 57.14,
+      "set_c_overlap": 10,
+      "set_c_pct": 71.43,
       "set_b_topk_overlap": 9,
       "set_b_topk_pct": 81.82,
-      "set_b_nosyn_overlap": 9,
-      "set_b_nosyn_pct": 81.82,
-      "set_b_syn_overlap": 9,
-      "set_b_syn_pct": 81.82,
+      "set_b_nosyn_overlap": 8,
+      "set_b_nosyn_pct": 72.73,
+      "set_b_syn_overlap": 8,
+      "set_b_syn_pct": 72.73,
       "actual_xi_names": [
         "JJ Bumrah",
         "KL Rahul",
@@ -2069,10 +2069,10 @@
         "Mohammed Siraj",
         "Washington Sundar",
         "RR Pant",
-        "KL Rahul",
         "RG Sharma",
         "V Kohli",
-        "Akash Deep"
+        "Akash Deep",
+        "Shubman Gill"
       ],
       "syn_milp_xi_names": [
         "R Ashwin",
@@ -2082,10 +2082,10 @@
         "Mohammed Siraj",
         "Washington Sundar",
         "RR Pant",
-        "KL Rahul",
         "RG Sharma",
         "V Kohli",
-        "Akash Deep"
+        "Akash Deep",
+        "Shubman Gill"
       ],
       "topk_xi_names": [
         "R Ashwin",
@@ -2110,14 +2110,14 @@
       "squad_size": 18,
       "set_a_overlap": 7,
       "set_a_pct": 46.67,
-      "set_c_overlap": 7,
-      "set_c_pct": 46.67,
+      "set_c_overlap": 9,
+      "set_c_pct": 60.0,
       "set_b_topk_overlap": 6,
       "set_b_topk_pct": 54.55,
       "set_b_nosyn_overlap": 7,
       "set_b_nosyn_pct": 63.64,
-      "set_b_syn_overlap": 7,
-      "set_b_syn_pct": 63.64,
+      "set_b_syn_overlap": 6,
+      "set_b_syn_pct": 54.55,
       "actual_xi_names": [
         "Akash Deep",
         "JJ Bumrah",
@@ -2139,10 +2139,10 @@
         "Harshit Rana",
         "Nithish Kumar Reddy",
         "Mohammed Siraj",
-        "Washington Sundar",
         "RR Pant",
         "V Kohli",
-        "Akash Deep"
+        "RG Sharma",
+        "Shubman Gill"
       ],
       "syn_milp_xi_names": [
         "JJ Bumrah",
@@ -2152,10 +2152,10 @@
         "Harshit Rana",
         "Nithish Kumar Reddy",
         "Mohammed Siraj",
-        "Washington Sundar",
         "RR Pant",
         "V Kohli",
-        "Akash Deep"
+        "RG Sharma",
+        "D Padikkal"
       ],
       "topk_xi_names": [
         "JJ Bumrah",
@@ -2178,10 +2178,10 @@
       "opposition": "New Zealand",
       "outcome": "LOSS",
       "squad_size": 18,
-      "set_a_overlap": 7,
-      "set_a_pct": 46.67,
-      "set_c_overlap": 7,
-      "set_c_pct": 46.67,
+      "set_a_overlap": 8,
+      "set_a_pct": 53.33,
+      "set_c_overlap": 9,
+      "set_c_pct": 60.0,
       "set_b_topk_overlap": 6,
       "set_b_topk_pct": 54.55,
       "set_b_nosyn_overlap": 7,
@@ -2208,11 +2208,11 @@
         "Kuldeep Yadav",
         "JJ Bumrah",
         "Harshit Rana",
-        "Nithish Kumar Reddy",
         "Mohammed Siraj",
         "RR Pant",
         "V Kohli",
-        "Akash Deep"
+        "RG Sharma",
+        "D Padikkal"
       ],
       "syn_milp_xi_names": [
         "Washington Sundar",
@@ -2221,11 +2221,11 @@
         "Kuldeep Yadav",
         "JJ Bumrah",
         "Harshit Rana",
-        "Nithish Kumar Reddy",
         "Mohammed Siraj",
         "RR Pant",
         "V Kohli",
-        "Akash Deep"
+        "RG Sharma",
+        "D Padikkal"
       ],
       "topk_xi_names": [
         "Washington Sundar",
@@ -2248,16 +2248,16 @@
       "opposition": "South Africa",
       "outcome": "WIN",
       "squad_size": 16,
-      "set_a_overlap": 6,
-      "set_a_pct": 40.0,
-      "set_c_overlap": 8,
-      "set_c_pct": 53.33,
+      "set_a_overlap": 4,
+      "set_a_pct": 26.67,
+      "set_c_overlap": 7,
+      "set_c_pct": 46.67,
       "set_b_topk_overlap": 10,
       "set_b_topk_pct": 90.91,
       "set_b_nosyn_overlap": 10,
       "set_b_nosyn_pct": 90.91,
-      "set_b_syn_overlap": 9,
-      "set_b_syn_pct": 81.82,
+      "set_b_syn_overlap": 10,
+      "set_b_syn_pct": 90.91,
       "actual_xi_names": [
         "AR Patel",
         "Abhishek Sharma",
@@ -2281,8 +2281,8 @@
         "SA Yadav",
         "SV Samson",
         "CV Varun",
-        "Arshdeep Singh",
-        "Tilak Varma"
+        "Tilak Varma",
+        "RK Singh"
       ],
       "syn_milp_xi_names": [
         "HH Pandya",
@@ -2294,8 +2294,8 @@
         "SA Yadav",
         "SV Samson",
         "CV Varun",
-        "Arshdeep Singh",
-        "R Parag"
+        "Tilak Varma",
+        "RK Singh"
       ],
       "topk_xi_names": [
         "HH Pandya",
@@ -2320,14 +2320,14 @@
       "squad_size": 16,
       "set_a_overlap": 5,
       "set_a_pct": 33.33,
-      "set_c_overlap": 7,
-      "set_c_pct": 46.67,
+      "set_c_overlap": 6,
+      "set_c_pct": 40.0,
       "set_b_topk_overlap": 9,
       "set_b_topk_pct": 81.82,
-      "set_b_nosyn_overlap": 9,
-      "set_b_nosyn_pct": 81.82,
-      "set_b_syn_overlap": 9,
-      "set_b_syn_pct": 81.82,
+      "set_b_nosyn_overlap": 10,
+      "set_b_nosyn_pct": 90.91,
+      "set_b_syn_overlap": 10,
+      "set_b_syn_pct": 90.91,
       "actual_xi_names": [
         "AR Patel",
         "Abhishek Sharma",
@@ -2351,8 +2351,8 @@
         "Abhishek Sharma",
         "SA Yadav",
         "CV Varun",
-        "R Parag",
-        "Arshdeep Singh"
+        "Tilak Varma",
+        "RK Singh"
       ],
       "syn_milp_xi_names": [
         "HH Pandya",
@@ -2364,8 +2364,8 @@
         "Abhishek Sharma",
         "SA Yadav",
         "CV Varun",
-        "R Parag",
-        "Arshdeep Singh"
+        "Tilak Varma",
+        "RK Singh"
       ],
       "topk_xi_names": [
         "HH Pandya",
@@ -2388,16 +2388,16 @@
       "opposition": "South Africa",
       "outcome": "WIN",
       "squad_size": 16,
-      "set_a_overlap": 5,
-      "set_a_pct": 33.33,
-      "set_c_overlap": 8,
-      "set_c_pct": 53.33,
+      "set_a_overlap": 6,
+      "set_a_pct": 40.0,
+      "set_c_overlap": 7,
+      "set_c_pct": 46.67,
       "set_b_topk_overlap": 8,
       "set_b_topk_pct": 72.73,
       "set_b_nosyn_overlap": 9,
       "set_b_nosyn_pct": 81.82,
-      "set_b_syn_overlap": 8,
-      "set_b_syn_pct": 72.73,
+      "set_b_syn_overlap": 9,
+      "set_b_syn_pct": 81.82,
       "actual_xi_names": [
         "AR Patel",
         "Abhishek Sharma",
@@ -2419,10 +2419,10 @@
         "Ravi Bishnoi",
         "Tilak Varma",
         "CV Varun",
-        "Arshdeep Singh",
         "Abhishek Sharma",
         "SA Yadav",
-        "SV Samson"
+        "SV Samson",
+        "RK Singh"
       ],
       "syn_milp_xi_names": [
         "HH Pandya",
@@ -2432,10 +2432,10 @@
         "Ravi Bishnoi",
         "Tilak Varma",
         "CV Varun",
-        "Arshdeep Singh",
         "Abhishek Sharma",
-        "R Parag",
-        "SV Samson"
+        "SA Yadav",
+        "SV Samson",
+        "RK Singh"
       ],
       "topk_xi_names": [
         "HH Pandya",
@@ -2458,16 +2458,16 @@
       "opposition": "South Africa",
       "outcome": "WIN",
       "squad_size": 16,
-      "set_a_overlap": 7,
-      "set_a_pct": 46.67,
+      "set_a_overlap": 6,
+      "set_a_pct": 40.0,
       "set_c_overlap": 6,
       "set_c_pct": 40.0,
       "set_b_topk_overlap": 7,
       "set_b_topk_pct": 63.64,
-      "set_b_nosyn_overlap": 8,
-      "set_b_nosyn_pct": 72.73,
-      "set_b_syn_overlap": 8,
-      "set_b_syn_pct": 72.73,
+      "set_b_nosyn_overlap": 9,
+      "set_b_nosyn_pct": 81.82,
+      "set_b_syn_overlap": 9,
+      "set_b_syn_pct": 81.82,
       "actual_xi_names": [
         "AR Patel",
         "Abhishek Sharma",
@@ -2490,9 +2490,9 @@
         "Abhishek Sharma",
         "Tilak Varma",
         "Arshdeep Singh",
-        "CV Varun",
-        "R Parag",
-        "SV Samson"
+        "SV Samson",
+        "SA Yadav",
+        "RK Singh"
       ],
       "syn_milp_xi_names": [
         "HH Pandya",
@@ -2503,9 +2503,9 @@
         "Abhishek Sharma",
         "Tilak Varma",
         "Arshdeep Singh",
-        "CV Varun",
-        "R Parag",
-        "SV Samson"
+        "SV Samson",
+        "SA Yadav",
+        "RK Singh"
       ],
       "topk_xi_names": [
         "HH Pandya",
@@ -2528,16 +2528,16 @@
       "opposition": "Australia",
       "outcome": "WIN",
       "squad_size": 17,
-      "set_a_overlap": 6,
-      "set_a_pct": 40.0,
-      "set_c_overlap": 6,
-      "set_c_pct": 40.0,
+      "set_a_overlap": 8,
+      "set_a_pct": 53.33,
+      "set_c_overlap": 9,
+      "set_c_pct": 60.0,
       "set_b_topk_overlap": 8,
       "set_b_topk_pct": 72.73,
-      "set_b_nosyn_overlap": 7,
-      "set_b_nosyn_pct": 63.64,
-      "set_b_syn_overlap": 7,
-      "set_b_syn_pct": 63.64,
+      "set_b_nosyn_overlap": 8,
+      "set_b_nosyn_pct": 72.73,
+      "set_b_syn_overlap": 8,
+      "set_b_syn_pct": 72.73,
       "actual_xi_names": [
         "D Padikkal",
         "Dhruv Jurel",
@@ -2557,12 +2557,12 @@
         "R Ashwin",
         "JJ Bumrah",
         "Harshit Rana",
-        "Nithish Kumar Reddy",
         "Mohammed Siraj",
         "RR Pant",
         "V Kohli",
         "RG Sharma",
-        "Akash Deep"
+        "KL Rahul",
+        "D Padikkal"
       ],
       "syn_milp_xi_names": [
         "Washington Sundar",
@@ -2570,12 +2570,12 @@
         "R Ashwin",
         "JJ Bumrah",
         "Harshit Rana",
-        "Nithish Kumar Reddy",
         "Mohammed Siraj",
         "RR Pant",
         "V Kohli",
         "RG Sharma",
-        "Akash Deep"
+        "KL Rahul",
+        "D Padikkal"
       ],
       "topk_xi_names": [
         "Washington Sundar",
@@ -2598,10 +2598,10 @@
       "opposition": "Australia",
       "outcome": "LOSS",
       "squad_size": 18,
-      "set_a_overlap": 6,
-      "set_a_pct": 40.0,
-      "set_c_overlap": 6,
-      "set_c_pct": 40.0,
+      "set_a_overlap": 8,
+      "set_a_pct": 53.33,
+      "set_c_overlap": 9,
+      "set_c_pct": 60.0,
       "set_b_topk_overlap": 8,
       "set_b_topk_pct": 72.73,
       "set_b_nosyn_overlap": 8,
@@ -2628,11 +2628,11 @@
         "JJ Bumrah",
         "Harshit Rana",
         "Mohammed Siraj",
-        "Nithish Kumar Reddy",
         "RR Pant",
         "M Prasidh Krishna",
         "RG Sharma",
-        "V Kohli"
+        "V Kohli",
+        "Shubman Gill"
       ],
       "syn_milp_xi_names": [
         "RA Jadeja",
@@ -2641,11 +2641,11 @@
         "JJ Bumrah",
         "Harshit Rana",
         "Mohammed Siraj",
-        "Nithish Kumar Reddy",
         "RR Pant",
         "M Prasidh Krishna",
         "RG Sharma",
-        "V Kohli"
+        "V Kohli",
+        "Shubman Gill"
       ],
       "topk_xi_names": [
         "RA Jadeja",
@@ -2668,10 +2668,10 @@
       "opposition": "Australia",
       "outcome": "OTHER",
       "squad_size": 17,
-      "set_a_overlap": 5,
-      "set_a_pct": 33.33,
-      "set_c_overlap": 6,
-      "set_c_pct": 40.0,
+      "set_a_overlap": 7,
+      "set_a_pct": 46.67,
+      "set_c_overlap": 8,
+      "set_c_pct": 53.33,
       "set_b_topk_overlap": 7,
       "set_b_topk_pct": 63.64,
       "set_b_nosyn_overlap": 7,
@@ -2699,10 +2699,10 @@
         "Harshit Rana",
         "Mohammed Siraj",
         "RR Pant",
-        "Nithish Kumar Reddy",
         "M Prasidh Krishna",
         "V Kohli",
-        "RG Sharma"
+        "RG Sharma",
+        "YBK Jaiswal"
       ],
       "syn_milp_xi_names": [
         "RA Jadeja",
@@ -2712,10 +2712,10 @@
         "Harshit Rana",
         "Mohammed Siraj",
         "RR Pant",
-        "Nithish Kumar Reddy",
         "M Prasidh Krishna",
         "V Kohli",
-        "RG Sharma"
+        "RG Sharma",
+        "YBK Jaiswal"
       ],
       "topk_xi_names": [
         "RA Jadeja",
@@ -2738,16 +2738,16 @@
       "opposition": "Australia",
       "outcome": "LOSS",
       "squad_size": 17,
-      "set_a_overlap": 6,
-      "set_a_pct": 40.0,
+      "set_a_overlap": 7,
+      "set_a_pct": 46.67,
       "set_c_overlap": 7,
       "set_c_pct": 46.67,
       "set_b_topk_overlap": 9,
       "set_b_topk_pct": 81.82,
       "set_b_nosyn_overlap": 9,
       "set_b_nosyn_pct": 81.82,
-      "set_b_syn_overlap": 8,
-      "set_b_syn_pct": 72.73,
+      "set_b_syn_overlap": 9,
+      "set_b_syn_pct": 81.82,
       "actual_xi_names": [
         "Akash Deep",
         "JJ Bumrah",
@@ -2770,9 +2770,9 @@
         "RR Pant",
         "Mohammed Siraj",
         "V Kohli",
-        "Nithish Kumar Reddy",
         "RG Sharma",
-        "Akash Deep"
+        "Akash Deep",
+        "YBK Jaiswal"
       ],
       "syn_milp_xi_names": [
         "RA Jadeja",
@@ -2783,9 +2783,9 @@
         "RR Pant",
         "Mohammed Siraj",
         "V Kohli",
-        "Nithish Kumar Reddy",
+        "RG Sharma",
         "Akash Deep",
-        "M Prasidh Krishna"
+        "YBK Jaiswal"
       ],
       "topk_xi_names": [
         "RA Jadeja",
@@ -2841,8 +2841,8 @@
         "Mohammed Siraj",
         "V Kohli",
         "Akash Deep",
-        "Nithish Kumar Reddy",
-        "RG Sharma"
+        "RG Sharma",
+        "YBK Jaiswal"
       ],
       "syn_milp_xi_names": [
         "RA Jadeja",
@@ -2854,8 +2854,8 @@
         "Mohammed Siraj",
         "V Kohli",
         "Akash Deep",
-        "Nithish Kumar Reddy",
-        "RG Sharma"
+        "RG Sharma",
+        "YBK Jaiswal"
       ],
       "topk_xi_names": [
         "RA Jadeja",
@@ -2878,10 +2878,10 @@
       "opposition": "England",
       "outcome": "WIN",
       "squad_size": 16,
-      "set_a_overlap": 5,
-      "set_a_pct": 33.33,
-      "set_c_overlap": 5,
-      "set_c_pct": 33.33,
+      "set_a_overlap": 6,
+      "set_a_pct": 40.0,
+      "set_c_overlap": 6,
+      "set_c_pct": 40.0,
       "set_b_topk_overlap": 8,
       "set_b_topk_pct": 72.73,
       "set_b_nosyn_overlap": 8,
@@ -2905,27 +2905,27 @@
         "HH Pandya",
         "S Dube",
         "AR Patel",
-        "Nithish Kumar Reddy",
         "Tilak Varma",
         "Mohammed Shami",
         "Ravi Bishnoi",
         "Abhishek Sharma",
         "SV Samson",
         "Harshit Rana",
-        "Arshdeep Singh"
+        "SA Yadav",
+        "RK Singh"
       ],
       "syn_milp_xi_names": [
         "HH Pandya",
         "S Dube",
         "AR Patel",
-        "Nithish Kumar Reddy",
         "Tilak Varma",
         "Mohammed Shami",
         "Ravi Bishnoi",
         "Abhishek Sharma",
         "SV Samson",
         "Harshit Rana",
-        "Arshdeep Singh"
+        "SA Yadav",
+        "RK Singh"
       ],
       "topk_xi_names": [
         "HH Pandya",
@@ -2948,10 +2948,10 @@
       "opposition": "England",
       "outcome": "WIN",
       "squad_size": 16,
-      "set_a_overlap": 4,
-      "set_a_pct": 26.67,
-      "set_c_overlap": 5,
-      "set_c_pct": 33.33,
+      "set_a_overlap": 5,
+      "set_a_pct": 33.33,
+      "set_c_overlap": 6,
+      "set_c_pct": 40.0,
       "set_b_topk_overlap": 7,
       "set_b_topk_pct": 63.64,
       "set_b_nosyn_overlap": 7,
@@ -2980,9 +2980,9 @@
         "Abhishek Sharma",
         "AR Patel",
         "Harshit Rana",
-        "Nithish Kumar Reddy",
         "Ravi Bishnoi",
-        "CV Varun"
+        "SA Yadav",
+        "RK Singh"
       ],
       "syn_milp_xi_names": [
         "HH Pandya",
@@ -2993,9 +2993,9 @@
         "Abhishek Sharma",
         "AR Patel",
         "Harshit Rana",
-        "Nithish Kumar Reddy",
         "Ravi Bishnoi",
-        "CV Varun"
+        "SA Yadav",
+        "RK Singh"
       ],
       "topk_xi_names": [
         "HH Pandya",
@@ -3018,10 +3018,10 @@
       "opposition": "England",
       "outcome": "LOSS",
       "squad_size": 16,
-      "set_a_overlap": 4,
-      "set_a_pct": 26.67,
-      "set_c_overlap": 5,
-      "set_c_pct": 33.33,
+      "set_a_overlap": 6,
+      "set_a_pct": 40.0,
+      "set_c_overlap": 6,
+      "set_c_pct": 40.0,
       "set_b_topk_overlap": 8,
       "set_b_topk_pct": 72.73,
       "set_b_nosyn_overlap": 8,
@@ -3050,9 +3050,9 @@
         "AR Patel",
         "SV Samson",
         "Harshit Rana",
-        "Nithish Kumar Reddy",
         "Ravi Bishnoi",
-        "CV Varun"
+        "SA Yadav",
+        "RK Singh"
       ],
       "syn_milp_xi_names": [
         "HH Pandya",
@@ -3063,9 +3063,9 @@
         "AR Patel",
         "SV Samson",
         "Harshit Rana",
-        "Nithish Kumar Reddy",
         "Ravi Bishnoi",
-        "Washington Sundar"
+        "SA Yadav",
+        "RK Singh"
       ],
       "topk_xi_names": [
         "HH Pandya",
@@ -3088,16 +3088,16 @@
       "opposition": "England",
       "outcome": "WIN",
       "squad_size": 16,
-      "set_a_overlap": 5,
-      "set_a_pct": 33.33,
-      "set_c_overlap": 5,
-      "set_c_pct": 33.33,
+      "set_a_overlap": 6,
+      "set_a_pct": 40.0,
+      "set_c_overlap": 7,
+      "set_c_pct": 46.67,
       "set_b_topk_overlap": 8,
       "set_b_topk_pct": 72.73,
-      "set_b_nosyn_overlap": 8,
-      "set_b_nosyn_pct": 72.73,
-      "set_b_syn_overlap": 7,
-      "set_b_syn_pct": 63.64,
+      "set_b_nosyn_overlap": 9,
+      "set_b_nosyn_pct": 81.82,
+      "set_b_syn_overlap": 9,
+      "set_b_syn_pct": 81.82,
       "actual_xi_names": [
         "AR Patel",
         "Abhishek Sharma",
@@ -3120,9 +3120,9 @@
         "AR Patel",
         "Harshit Rana",
         "CV Varun",
-        "Nithish Kumar Reddy",
         "SV Samson",
-        "Ravi Bishnoi"
+        "SA Yadav",
+        "RK Singh"
       ],
       "syn_milp_xi_names": [
         "HH Pandya",
@@ -3133,9 +3133,9 @@
         "AR Patel",
         "Harshit Rana",
         "CV Varun",
-        "Nithish Kumar Reddy",
         "SV Samson",
-        "Washington Sundar"
+        "SA Yadav",
+        "RK Singh"
       ],
       "topk_xi_names": [
         "HH Pandya",
@@ -3158,16 +3158,16 @@
       "opposition": "England",
       "outcome": "WIN",
       "squad_size": 16,
-      "set_a_overlap": 5,
-      "set_a_pct": 33.33,
-      "set_c_overlap": 7,
-      "set_c_pct": 46.67,
+      "set_a_overlap": 6,
+      "set_a_pct": 40.0,
+      "set_c_overlap": 6,
+      "set_c_pct": 40.0,
       "set_b_topk_overlap": 8,
       "set_b_topk_pct": 72.73,
-      "set_b_nosyn_overlap": 8,
-      "set_b_nosyn_pct": 72.73,
-      "set_b_syn_overlap": 8,
-      "set_b_syn_pct": 72.73,
+      "set_b_nosyn_overlap": 10,
+      "set_b_nosyn_pct": 90.91,
+      "set_b_syn_overlap": 10,
+      "set_b_syn_pct": 90.91,
       "actual_xi_names": [
         "AR Patel",
         "Abhishek Sharma",
@@ -3190,9 +3190,9 @@
         "Harshit Rana",
         "Tilak Varma",
         "Ravi Bishnoi",
-        "Nithish Kumar Reddy",
-        "Arshdeep Singh",
-        "SV Samson"
+        "SV Samson",
+        "SA Yadav",
+        "RK Singh"
       ],
       "syn_milp_xi_names": [
         "HH Pandya",
@@ -3200,12 +3200,12 @@
         "Mohammed Shami",
         "AR Patel",
         "CV Varun",
-        "Harshit Rana",
         "Tilak Varma",
         "Ravi Bishnoi",
         "Nithish Kumar Reddy",
-        "Arshdeep Singh",
-        "SV Samson"
+        "SV Samson",
+        "SA Yadav",
+        "RK Singh"
       ],
       "topk_xi_names": [
         "HH Pandya",
@@ -3228,8 +3228,8 @@
       "opposition": "England",
       "outcome": "WIN",
       "squad_size": 15,
-      "set_a_overlap": 10,
-      "set_a_pct": 66.67,
+      "set_a_overlap": 12,
+      "set_a_pct": 80.0,
       "set_c_overlap": 11,
       "set_c_pct": 73.33,
       "set_b_topk_overlap": 7,
@@ -3259,10 +3259,10 @@
         "V Kohli",
         "Arshdeep Singh",
         "Harshit Rana",
-        "Kuldeep Yadav",
-        "HH Pandya",
         "RG Sharma",
-        "KL Rahul"
+        "KL Rahul",
+        "SS Iyer",
+        "YBK Jaiswal"
       ],
       "syn_milp_xi_names": [
         "RA Jadeja",
@@ -3272,10 +3272,10 @@
         "V Kohli",
         "Arshdeep Singh",
         "Harshit Rana",
-        "Kuldeep Yadav",
-        "HH Pandya",
         "RG Sharma",
-        "KL Rahul"
+        "KL Rahul",
+        "SS Iyer",
+        "YBK Jaiswal"
       ],
       "topk_xi_names": [
         "RA Jadeja",
@@ -3298,14 +3298,14 @@
       "opposition": "England",
       "outcome": "WIN",
       "squad_size": 15,
-      "set_a_overlap": 9,
-      "set_a_pct": 60.0,
+      "set_a_overlap": 11,
+      "set_a_pct": 73.33,
       "set_c_overlap": 11,
       "set_c_pct": 73.33,
       "set_b_topk_overlap": 8,
       "set_b_topk_pct": 72.73,
-      "set_b_nosyn_overlap": 8,
-      "set_b_nosyn_pct": 72.73,
+      "set_b_nosyn_overlap": 9,
+      "set_b_nosyn_pct": 81.82,
       "set_b_syn_overlap": 9,
       "set_b_syn_pct": 81.82,
       "actual_xi_names": [
@@ -3331,11 +3331,12 @@
         "Arshdeep Singh",
         "RG Sharma",
         "Harshit Rana",
-        "Kuldeep Yadav",
-        "CV Varun"
+        "SS Iyer",
+        "Shubman Gill"
       ],
       "syn_milp_xi_names": [
         "RA Jadeja",
+        "Washington Sundar",
         "V Kohli",
         "Mohammed Shami",
         "AR Patel",
@@ -3343,9 +3344,8 @@
         "Arshdeep Singh",
         "RG Sharma",
         "Harshit Rana",
-        "Kuldeep Yadav",
-        "CV Varun",
-        "HH Pandya"
+        "SS Iyer",
+        "Shubman Gill"
       ],
       "topk_xi_names": [
         "RA Jadeja",
@@ -3368,16 +3368,16 @@
       "opposition": "England",
       "outcome": "WIN",
       "squad_size": 15,
-      "set_a_overlap": 9,
-      "set_a_pct": 60.0,
-      "set_c_overlap": 11,
-      "set_c_pct": 73.33,
+      "set_a_overlap": 12,
+      "set_a_pct": 80.0,
+      "set_c_overlap": 12,
+      "set_c_pct": 80.0,
       "set_b_topk_overlap": 8,
       "set_b_topk_pct": 72.73,
       "set_b_nosyn_overlap": 8,
       "set_b_nosyn_pct": 72.73,
-      "set_b_syn_overlap": 8,
-      "set_b_syn_pct": 72.73,
+      "set_b_syn_overlap": 9,
+      "set_b_syn_pct": 81.82,
       "actual_xi_names": [
         "AR Patel",
         "Arshdeep Singh",
@@ -3401,8 +3401,8 @@
         "RG Sharma",
         "CV Varun",
         "AR Patel",
-        "HH Pandya",
-        "Kuldeep Yadav"
+        "Shubman Gill",
+        "SS Iyer"
       ],
       "syn_milp_xi_names": [
         "RA Jadeja",
@@ -3412,10 +3412,10 @@
         "KL Rahul",
         "Arshdeep Singh",
         "RG Sharma",
-        "CV Varun",
         "AR Patel",
-        "HH Pandya",
-        "Kuldeep Yadav"
+        "Kuldeep Yadav",
+        "Shubman Gill",
+        "SS Iyer"
       ],
       "topk_xi_names": [
         "RA Jadeja",
@@ -3438,14 +3438,14 @@
       "opposition": "Bangladesh",
       "outcome": "WIN",
       "squad_size": 15,
-      "set_a_overlap": 9,
-      "set_a_pct": 60.0,
-      "set_c_overlap": 9,
-      "set_c_pct": 60.0,
+      "set_a_overlap": 10,
+      "set_a_pct": 66.67,
+      "set_c_overlap": 11,
+      "set_c_pct": 73.33,
       "set_b_topk_overlap": 10,
       "set_b_topk_pct": 90.91,
-      "set_b_nosyn_overlap": 9,
-      "set_b_nosyn_pct": 81.82,
+      "set_b_nosyn_overlap": 10,
+      "set_b_nosyn_pct": 90.91,
       "set_b_syn_overlap": 9,
       "set_b_syn_pct": 81.82,
       "actual_xi_names": [
@@ -3472,7 +3472,7 @@
         "Shubman Gill",
         "HH Pandya",
         "SS Iyer",
-        "Arshdeep Singh"
+        "Kuldeep Yadav"
       ],
       "syn_milp_xi_names": [
         "RA Jadeja",
@@ -3482,10 +3482,10 @@
         "RG Sharma",
         "AR Patel",
         "CV Varun",
+        "Shubman Gill",
         "HH Pandya",
-        "Kuldeep Yadav",
-        "Arshdeep Singh",
-        "Harshit Rana"
+        "SS Iyer",
+        "Arshdeep Singh"
       ],
       "topk_xi_names": [
         "RA Jadeja",
@@ -3508,16 +3508,16 @@
       "opposition": "Pakistan",
       "outcome": "WIN",
       "squad_size": 15,
-      "set_a_overlap": 9,
-      "set_a_pct": 60.0,
-      "set_c_overlap": 10,
-      "set_c_pct": 66.67,
+      "set_a_overlap": 10,
+      "set_a_pct": 66.67,
+      "set_c_overlap": 11,
+      "set_c_pct": 73.33,
       "set_b_topk_overlap": 10,
       "set_b_topk_pct": 90.91,
       "set_b_nosyn_overlap": 10,
       "set_b_nosyn_pct": 90.91,
-      "set_b_syn_overlap": 9,
-      "set_b_syn_pct": 81.82,
+      "set_b_syn_overlap": 10,
+      "set_b_syn_pct": 90.91,
       "actual_xi_names": [
         "AR Patel",
         "HH Pandya",
@@ -3552,10 +3552,10 @@
         "AR Patel",
         "RG Sharma",
         "CV Varun",
+        "Shubman Gill",
         "Harshit Rana",
-        "HH Pandya",
-        "Arshdeep Singh",
-        "Kuldeep Yadav"
+        "SS Iyer",
+        "HH Pandya"
       ],
       "topk_xi_names": [
         "RA Jadeja",
@@ -3578,16 +3578,16 @@
       "opposition": "New Zealand",
       "outcome": "WIN",
       "squad_size": 15,
-      "set_a_overlap": 9,
-      "set_a_pct": 60.0,
-      "set_c_overlap": 9,
-      "set_c_pct": 60.0,
+      "set_a_overlap": 11,
+      "set_a_pct": 73.33,
+      "set_c_overlap": 10,
+      "set_c_pct": 66.67,
       "set_b_topk_overlap": 11,
       "set_b_topk_pct": 100.0,
-      "set_b_nosyn_overlap": 10,
-      "set_b_nosyn_pct": 90.91,
-      "set_b_syn_overlap": 10,
-      "set_b_syn_pct": 90.91,
+      "set_b_nosyn_overlap": 11,
+      "set_b_nosyn_pct": 100.0,
+      "set_b_syn_overlap": 11,
+      "set_b_syn_pct": 100.0,
       "actual_xi_names": [
         "AR Patel",
         "CV Varun",
@@ -3612,7 +3612,7 @@
         "AR Patel",
         "Kuldeep Yadav",
         "SS Iyer",
-        "Arshdeep Singh"
+        "Shubman Gill"
       ],
       "syn_milp_xi_names": [
         "RA Jadeja",
@@ -3625,7 +3625,7 @@
         "AR Patel",
         "Kuldeep Yadav",
         "SS Iyer",
-        "Arshdeep Singh"
+        "Shubman Gill"
       ],
       "topk_xi_names": [
         "RA Jadeja",
@@ -3648,16 +3648,16 @@
       "opposition": "Australia",
       "outcome": "WIN",
       "squad_size": 15,
-      "set_a_overlap": 7,
-      "set_a_pct": 46.67,
-      "set_c_overlap": 9,
-      "set_c_pct": 60.0,
+      "set_a_overlap": 9,
+      "set_a_pct": 60.0,
+      "set_c_overlap": 10,
+      "set_c_pct": 66.67,
       "set_b_topk_overlap": 9,
       "set_b_topk_pct": 81.82,
-      "set_b_nosyn_overlap": 9,
-      "set_b_nosyn_pct": 81.82,
-      "set_b_syn_overlap": 9,
-      "set_b_syn_pct": 81.82,
+      "set_b_nosyn_overlap": 10,
+      "set_b_nosyn_pct": 90.91,
+      "set_b_syn_overlap": 10,
+      "set_b_syn_pct": 90.91,
       "actual_xi_names": [
         "AR Patel",
         "CV Varun",
@@ -3682,7 +3682,7 @@
         "SS Iyer",
         "Arshdeep Singh",
         "Kuldeep Yadav",
-        "Harshit Rana"
+        "Shubman Gill"
       ],
       "syn_milp_xi_names": [
         "V Kohli",
@@ -3695,7 +3695,7 @@
         "SS Iyer",
         "Arshdeep Singh",
         "Kuldeep Yadav",
-        "Harshit Rana"
+        "Shubman Gill"
       ],
       "topk_xi_names": [
         "V Kohli",
@@ -3718,10 +3718,10 @@
       "opposition": "New Zealand",
       "outcome": "WIN",
       "squad_size": 15,
-      "set_a_overlap": 9,
-      "set_a_pct": 60.0,
-      "set_c_overlap": 8,
-      "set_c_pct": 53.33,
+      "set_a_overlap": 11,
+      "set_a_pct": 73.33,
+      "set_c_overlap": 10,
+      "set_c_pct": 66.67,
       "set_b_topk_overlap": 10,
       "set_b_topk_pct": 90.91,
       "set_b_nosyn_overlap": 10,
@@ -3752,7 +3752,7 @@
         "HH Pandya",
         "KL Rahul",
         "Arshdeep Singh",
-        "Kuldeep Yadav"
+        "Shubman Gill"
       ],
       "syn_milp_xi_names": [
         "V Kohli",
@@ -3765,7 +3765,7 @@
         "HH Pandya",
         "KL Rahul",
         "Arshdeep Singh",
-        "Kuldeep Yadav"
+        "Shubman Gill"
       ],
       "topk_xi_names": [
         "V Kohli",
@@ -3788,16 +3788,16 @@
       "opposition": "England",
       "outcome": "LOSS",
       "squad_size": 15,
-      "set_a_overlap": 5,
-      "set_a_pct": 33.33,
-      "set_c_overlap": 7,
-      "set_c_pct": 46.67,
+      "set_a_overlap": 4,
+      "set_a_pct": 26.67,
+      "set_c_overlap": 5,
+      "set_c_pct": 33.33,
       "set_b_topk_overlap": 7,
       "set_b_topk_pct": 63.64,
-      "set_b_nosyn_overlap": 7,
-      "set_b_nosyn_pct": 63.64,
-      "set_b_syn_overlap": 7,
-      "set_b_syn_pct": 63.64,
+      "set_b_nosyn_overlap": 9,
+      "set_b_nosyn_pct": 81.82,
+      "set_b_syn_overlap": 9,
+      "set_b_syn_pct": 81.82,
       "actual_xi_names": [
         "B Sai Sudharsan",
         "JJ Bumrah",
@@ -3820,9 +3820,9 @@
         "Akash Deep",
         "KL Rahul",
         "A Kamboj",
-        "Nithish Kumar Reddy",
-        "SN Thakur",
-        "Washington Sundar"
+        "YBK Jaiswal",
+        "B Sai Sudharsan",
+        "Shubman Gill"
       ],
       "syn_milp_xi_names": [
         "RA Jadeja",
@@ -3830,12 +3830,12 @@
         "M Prasidh Krishna",
         "RR Pant",
         "Mohammed Siraj",
-        "Akash Deep",
         "KL Rahul",
-        "A Kamboj",
         "Nithish Kumar Reddy",
-        "SN Thakur",
-        "Washington Sundar"
+        "Washington Sundar",
+        "YBK Jaiswal",
+        "B Sai Sudharsan",
+        "Shubman Gill"
       ],
       "topk_xi_names": [
         "RA Jadeja",
@@ -3860,14 +3860,14 @@
       "squad_size": 16,
       "set_a_overlap": 4,
       "set_a_pct": 26.67,
-      "set_c_overlap": 6,
-      "set_c_pct": 40.0,
+      "set_c_overlap": 5,
+      "set_c_pct": 33.33,
       "set_b_topk_overlap": 8,
       "set_b_topk_pct": 72.73,
-      "set_b_nosyn_overlap": 8,
-      "set_b_nosyn_pct": 72.73,
-      "set_b_syn_overlap": 8,
-      "set_b_syn_pct": 72.73,
+      "set_b_nosyn_overlap": 9,
+      "set_b_nosyn_pct": 81.82,
+      "set_b_syn_overlap": 9,
+      "set_b_syn_pct": 81.82,
       "actual_xi_names": [
         "Akash Deep",
         "KK Nair",
@@ -3890,9 +3890,9 @@
         "Akash Deep",
         "A Kamboj",
         "Nithish Kumar Reddy",
-        "KL Rahul",
-        "Washington Sundar",
-        "SN Thakur"
+        "YBK Jaiswal",
+        "Shubman Gill",
+        "KK Nair"
       ],
       "syn_milp_xi_names": [
         "RA Jadeja",
@@ -3903,9 +3903,9 @@
         "Akash Deep",
         "A Kamboj",
         "Nithish Kumar Reddy",
-        "KL Rahul",
-        "Washington Sundar",
-        "SN Thakur"
+        "YBK Jaiswal",
+        "Shubman Gill",
+        "KK Nair"
       ],
       "topk_xi_names": [
         "RA Jadeja",
@@ -3934,8 +3934,8 @@
       "set_c_pct": 33.33,
       "set_b_topk_overlap": 8,
       "set_b_topk_pct": 72.73,
-      "set_b_nosyn_overlap": 8,
-      "set_b_nosyn_pct": 72.73,
+      "set_b_nosyn_overlap": 9,
+      "set_b_nosyn_pct": 81.82,
       "set_b_syn_overlap": 8,
       "set_b_syn_pct": 72.73,
       "actual_xi_names": [
@@ -3960,9 +3960,9 @@
         "M Prasidh Krishna",
         "A Kamboj",
         "KL Rahul",
-        "Washington Sundar",
-        "SN Thakur",
-        "Shubman Gill"
+        "Shubman Gill",
+        "YBK Jaiswal",
+        "KK Nair"
       ],
       "syn_milp_xi_names": [
         "RA Jadeja",
@@ -3970,12 +3970,12 @@
         "Akash Deep",
         "Mohammed Siraj",
         "RR Pant",
-        "M Prasidh Krishna",
         "A Kamboj",
         "KL Rahul",
-        "Washington Sundar",
         "SN Thakur",
-        "Shubman Gill"
+        "Shubman Gill",
+        "YBK Jaiswal",
+        "B Sai Sudharsan"
       ],
       "topk_xi_names": [
         "RA Jadeja",
@@ -3998,16 +3998,16 @@
       "opposition": "England",
       "outcome": "OTHER",
       "squad_size": 16,
-      "set_a_overlap": 5,
-      "set_a_pct": 33.33,
+      "set_a_overlap": 4,
+      "set_a_pct": 26.67,
       "set_c_overlap": 6,
       "set_c_pct": 40.0,
       "set_b_topk_overlap": 9,
       "set_b_topk_pct": 81.82,
-      "set_b_nosyn_overlap": 9,
-      "set_b_nosyn_pct": 81.82,
-      "set_b_syn_overlap": 9,
-      "set_b_syn_pct": 81.82,
+      "set_b_nosyn_overlap": 8,
+      "set_b_nosyn_pct": 72.73,
+      "set_b_syn_overlap": 8,
+      "set_b_syn_pct": 72.73,
       "actual_xi_names": [
         "A Kamboj",
         "B Sai Sudharsan",
@@ -4030,9 +4030,9 @@
         "M Prasidh Krishna",
         "A Kamboj",
         "Washington Sundar",
-        "KL Rahul",
-        "SN Thakur",
-        "Shubman Gill"
+        "Shubman Gill",
+        "YBK Jaiswal",
+        "KK Nair"
       ],
       "syn_milp_xi_names": [
         "RA Jadeja",
@@ -4041,11 +4041,11 @@
         "Akash Deep",
         "RR Pant",
         "M Prasidh Krishna",
+        "A Kamboj",
         "Washington Sundar",
-        "KL Rahul",
-        "SN Thakur",
         "Shubman Gill",
-        "YBK Jaiswal"
+        "YBK Jaiswal",
+        "KK Nair"
       ],
       "topk_xi_names": [
         "RA Jadeja",
@@ -4068,16 +4068,16 @@
       "opposition": "England",
       "outcome": "WIN",
       "squad_size": 16,
-      "set_a_overlap": 5,
-      "set_a_pct": 33.33,
-      "set_c_overlap": 5,
-      "set_c_pct": 33.33,
+      "set_a_overlap": 4,
+      "set_a_pct": 26.67,
+      "set_c_overlap": 6,
+      "set_c_pct": 40.0,
       "set_b_topk_overlap": 7,
       "set_b_topk_pct": 63.64,
-      "set_b_nosyn_overlap": 7,
-      "set_b_nosyn_pct": 63.64,
-      "set_b_syn_overlap": 6,
-      "set_b_syn_pct": 54.55,
+      "set_b_nosyn_overlap": 8,
+      "set_b_nosyn_pct": 72.73,
+      "set_b_syn_overlap": 8,
+      "set_b_syn_pct": 72.73,
       "actual_xi_names": [
         "Akash Deep",
         "B Sai Sudharsan",
@@ -4100,9 +4100,9 @@
         "M Prasidh Krishna",
         "Washington Sundar",
         "A Kamboj",
-        "KL Rahul",
-        "Nithish Kumar Reddy",
-        "Shubman Gill"
+        "Shubman Gill",
+        "YBK Jaiswal",
+        "KK Nair"
       ],
       "syn_milp_xi_names": [
         "RA Jadeja",
@@ -4113,9 +4113,9 @@
         "M Prasidh Krishna",
         "Washington Sundar",
         "A Kamboj",
-        "KL Rahul",
-        "Nithish Kumar Reddy",
-        "SN Thakur"
+        "Shubman Gill",
+        "YBK Jaiswal",
+        "KK Nair"
       ],
       "topk_xi_names": [
         "RA Jadeja",
@@ -4138,10 +4138,10 @@
       "opposition": "United Arab Emirates",
       "outcome": "WIN",
       "squad_size": 14,
-      "set_a_overlap": 2,
-      "set_a_pct": 14.29,
-      "set_c_overlap": 5,
-      "set_c_pct": 35.71,
+      "set_a_overlap": 3,
+      "set_a_pct": 21.43,
+      "set_c_overlap": 7,
+      "set_c_pct": 50.0,
       "set_b_topk_overlap": 9,
       "set_b_topk_pct": 81.82,
       "set_b_nosyn_overlap": 9,
@@ -4169,10 +4169,10 @@
         "Harshit Rana",
         "Arshdeep Singh",
         "Kuldeep Yadav",
-        "CV Varun",
         "HH Pandya",
         "Shubman Gill",
-        "SA Yadav"
+        "SA Yadav",
+        "Tilak Varma"
       ],
       "syn_milp_xi_names": [
         "Abhishek Sharma",
@@ -4182,10 +4182,10 @@
         "Harshit Rana",
         "Arshdeep Singh",
         "Kuldeep Yadav",
-        "CV Varun",
         "HH Pandya",
         "Shubman Gill",
-        "SA Yadav"
+        "SA Yadav",
+        "Tilak Varma"
       ],
       "topk_xi_names": [
         "Abhishek Sharma",
@@ -4208,10 +4208,10 @@
       "opposition": "Pakistan",
       "outcome": "WIN",
       "squad_size": 14,
-      "set_a_overlap": 2,
-      "set_a_pct": 14.29,
-      "set_c_overlap": 4,
-      "set_c_pct": 28.57,
+      "set_a_overlap": 4,
+      "set_a_pct": 28.57,
+      "set_c_overlap": 6,
+      "set_c_pct": 42.86,
       "set_b_topk_overlap": 9,
       "set_b_topk_pct": 81.82,
       "set_b_nosyn_overlap": 9,
@@ -4240,9 +4240,9 @@
         "Arshdeep Singh",
         "SA Yadav",
         "CV Varun",
-        "Kuldeep Yadav",
         "SV Samson",
-        "HH Pandya"
+        "HH Pandya",
+        "Tilak Varma"
       ],
       "syn_milp_xi_names": [
         "Shubman Gill",
@@ -4253,9 +4253,9 @@
         "Arshdeep Singh",
         "SA Yadav",
         "CV Varun",
-        "Kuldeep Yadav",
         "SV Samson",
-        "HH Pandya"
+        "HH Pandya",
+        "Tilak Varma"
       ],
       "topk_xi_names": [
         "Shubman Gill",
@@ -4278,16 +4278,16 @@
       "opposition": "Oman",
       "outcome": "WIN",
       "squad_size": 14,
-      "set_a_overlap": 3,
-      "set_a_pct": 21.43,
-      "set_c_overlap": 5,
-      "set_c_pct": 35.71,
+      "set_a_overlap": 4,
+      "set_a_pct": 28.57,
+      "set_c_overlap": 6,
+      "set_c_pct": 42.86,
       "set_b_topk_overlap": 9,
       "set_b_topk_pct": 81.82,
       "set_b_nosyn_overlap": 9,
       "set_b_nosyn_pct": 81.82,
-      "set_b_syn_overlap": 9,
-      "set_b_syn_pct": 81.82,
+      "set_b_syn_overlap": 10,
+      "set_b_syn_pct": 90.91,
       "actual_xi_names": [
         "AR Patel",
         "Abhishek Sharma",
@@ -4309,9 +4309,9 @@
         "Kuldeep Yadav",
         "CV Varun",
         "Harshit Rana",
-        "Arshdeep Singh",
         "HH Pandya",
         "Tilak Varma",
+        "SA Yadav",
         "SV Samson"
       ],
       "syn_milp_xi_names": [
@@ -4320,11 +4320,11 @@
         "Abhishek Sharma",
         "Shubman Gill",
         "Kuldeep Yadav",
-        "CV Varun",
         "Harshit Rana",
         "Arshdeep Singh",
         "HH Pandya",
         "Tilak Varma",
+        "SA Yadav",
         "SV Samson"
       ],
       "topk_xi_names": [
@@ -4348,10 +4348,10 @@
       "opposition": "Pakistan",
       "outcome": "WIN",
       "squad_size": 14,
-      "set_a_overlap": 5,
-      "set_a_pct": 35.71,
-      "set_c_overlap": 6,
-      "set_c_pct": 42.86,
+      "set_a_overlap": 4,
+      "set_a_pct": 28.57,
+      "set_c_overlap": 7,
+      "set_c_pct": 50.0,
       "set_b_topk_overlap": 9,
       "set_b_topk_pct": 81.82,
       "set_b_nosyn_overlap": 9,
@@ -4380,8 +4380,8 @@
         "Arshdeep Singh",
         "Shubman Gill",
         "HH Pandya",
-        "CV Varun",
         "Tilak Varma",
+        "SA Yadav",
         "SV Samson"
       ],
       "syn_milp_xi_names": [
@@ -4393,8 +4393,8 @@
         "Arshdeep Singh",
         "Shubman Gill",
         "HH Pandya",
-        "CV Varun",
         "Tilak Varma",
+        "SA Yadav",
         "SV Samson"
       ],
       "topk_xi_names": [
@@ -4420,8 +4420,8 @@
       "squad_size": 14,
       "set_a_overlap": 4,
       "set_a_pct": 28.57,
-      "set_c_overlap": 5,
-      "set_c_pct": 35.71,
+      "set_c_overlap": 6,
+      "set_c_pct": 42.86,
       "set_b_topk_overlap": 9,
       "set_b_topk_pct": 81.82,
       "set_b_nosyn_overlap": 9,
@@ -4449,9 +4449,9 @@
         "Harshit Rana",
         "HH Pandya",
         "Arshdeep Singh",
-        "CV Varun",
         "AR Patel",
-        "S Dube",
+        "Tilak Varma",
+        "SA Yadav",
         "SV Samson"
       ],
       "syn_milp_xi_names": [
@@ -4462,9 +4462,9 @@
         "Harshit Rana",
         "HH Pandya",
         "Arshdeep Singh",
-        "CV Varun",
         "AR Patel",
-        "S Dube",
+        "Tilak Varma",
+        "SA Yadav",
         "SV Samson"
       ],
       "topk_xi_names": [
@@ -4488,10 +4488,10 @@
       "opposition": "Sri Lanka",
       "outcome": "OTHER",
       "squad_size": 14,
-      "set_a_overlap": 4,
-      "set_a_pct": 28.57,
-      "set_c_overlap": 6,
-      "set_c_pct": 42.86,
+      "set_a_overlap": 5,
+      "set_a_pct": 35.71,
+      "set_c_overlap": 7,
+      "set_c_pct": 50.0,
       "set_b_topk_overlap": 9,
       "set_b_topk_pct": 81.82,
       "set_b_nosyn_overlap": 10,
@@ -4520,8 +4520,8 @@
         "HH Pandya",
         "AR Patel",
         "Arshdeep Singh",
-        "CV Varun",
         "Tilak Varma",
+        "SA Yadav",
         "SV Samson"
       ],
       "syn_milp_xi_names": [
@@ -4533,8 +4533,8 @@
         "HH Pandya",
         "AR Patel",
         "Arshdeep Singh",
-        "CV Varun",
         "Tilak Varma",
+        "SA Yadav",
         "SV Samson"
       ],
       "topk_xi_names": [
@@ -4558,16 +4558,16 @@
       "opposition": "Pakistan",
       "outcome": "WIN",
       "squad_size": 16,
-      "set_a_overlap": 4,
-      "set_a_pct": 26.67,
-      "set_c_overlap": 6,
-      "set_c_pct": 40.0,
+      "set_a_overlap": 6,
+      "set_a_pct": 40.0,
+      "set_c_overlap": 7,
+      "set_c_pct": 46.67,
       "set_b_topk_overlap": 7,
       "set_b_topk_pct": 63.64,
-      "set_b_nosyn_overlap": 7,
-      "set_b_nosyn_pct": 63.64,
-      "set_b_syn_overlap": 7,
-      "set_b_syn_pct": 63.64,
+      "set_b_nosyn_overlap": 8,
+      "set_b_nosyn_pct": 72.73,
+      "set_b_syn_overlap": 8,
+      "set_b_syn_pct": 72.73,
       "actual_xi_names": [
         "AR Patel",
         "Abhishek Sharma",
@@ -4590,8 +4590,8 @@
         "Harshit Rana",
         "AR Patel",
         "HH Pandya",
-        "CV Varun",
-        "Washington Sundar",
+        "Tilak Varma",
+        "SA Yadav",
         "SV Samson"
       ],
       "syn_milp_xi_names": [
@@ -4603,8 +4603,8 @@
         "Harshit Rana",
         "AR Patel",
         "HH Pandya",
-        "CV Varun",
-        "Washington Sundar",
+        "Tilak Varma",
+        "SA Yadav",
         "SV Samson"
       ],
       "topk_xi_names": [
@@ -4628,10 +4628,10 @@
       "opposition": "West Indies",
       "outcome": "WIN",
       "squad_size": 11,
-      "set_a_overlap": 4,
-      "set_a_pct": 36.36,
-      "set_c_overlap": 6,
-      "set_c_pct": 54.55,
+      "set_a_overlap": 5,
+      "set_a_pct": 45.45,
+      "set_c_overlap": 5,
+      "set_c_pct": 45.45,
       "set_b_topk_overlap": 11,
       "set_b_topk_pct": 100.0,
       "set_b_nosyn_overlap": 11,
@@ -4698,10 +4698,10 @@
       "opposition": "West Indies",
       "outcome": "WIN",
       "squad_size": 13,
-      "set_a_overlap": 7,
-      "set_a_pct": 53.85,
-      "set_c_overlap": 8,
-      "set_c_pct": 61.54,
+      "set_a_overlap": 6,
+      "set_a_pct": 46.15,
+      "set_c_overlap": 7,
+      "set_c_pct": 53.85,
       "set_b_topk_overlap": 9,
       "set_b_topk_pct": 81.82,
       "set_b_nosyn_overlap": 9,
@@ -4729,10 +4729,10 @@
         "Mohammed Siraj",
         "RR Pant",
         "KL Rahul",
-        "Washington Sundar",
         "Nithish Kumar Reddy",
         "Shubman Gill",
-        "YBK Jaiswal"
+        "YBK Jaiswal",
+        "B Sai Sudharsan"
       ],
       "syn_milp_xi_names": [
         "JJ Bumrah",
@@ -4742,10 +4742,10 @@
         "Mohammed Siraj",
         "RR Pant",
         "KL Rahul",
-        "Washington Sundar",
         "Nithish Kumar Reddy",
         "Shubman Gill",
-        "YBK Jaiswal"
+        "YBK Jaiswal",
+        "B Sai Sudharsan"
       ],
       "topk_xi_names": [
         "JJ Bumrah",
@@ -4768,10 +4768,10 @@
       "opposition": "Australia",
       "outcome": "LOSS",
       "squad_size": 13,
-      "set_a_overlap": 6,
-      "set_a_pct": 46.15,
-      "set_c_overlap": 6,
-      "set_c_pct": 46.15,
+      "set_a_overlap": 8,
+      "set_a_pct": 61.54,
+      "set_c_overlap": 8,
+      "set_c_pct": 61.54,
       "set_b_topk_overlap": 10,
       "set_b_topk_pct": 90.91,
       "set_b_nosyn_overlap": 10,
@@ -4840,8 +4840,8 @@
       "squad_size": 13,
       "set_a_overlap": 6,
       "set_a_pct": 46.15,
-      "set_c_overlap": 6,
-      "set_c_pct": 46.15,
+      "set_c_overlap": 7,
+      "set_c_pct": 53.85,
       "set_b_topk_overlap": 9,
       "set_b_topk_pct": 81.82,
       "set_b_nosyn_overlap": 9,
@@ -4908,10 +4908,10 @@
       "opposition": "Australia",
       "outcome": "WIN",
       "squad_size": 13,
-      "set_a_overlap": 6,
-      "set_a_pct": 46.15,
-      "set_c_overlap": 6,
-      "set_c_pct": 46.15,
+      "set_a_overlap": 7,
+      "set_a_pct": 53.85,
+      "set_c_overlap": 7,
+      "set_c_pct": 53.85,
       "set_b_topk_overlap": 10,
       "set_b_topk_pct": 90.91,
       "set_b_nosyn_overlap": 10,
@@ -4952,9 +4952,9 @@
         "Kuldeep Yadav",
         "KL Rahul",
         "Shubman Gill",
+        "Mohammed Siraj",
         "Washington Sundar",
         "SS Iyer",
-        "M Prasidh Krishna",
         "Harshit Rana"
       ],
       "topk_xi_names": [
@@ -4978,10 +4978,10 @@
       "opposition": "Australia",
       "outcome": "OTHER",
       "squad_size": 16,
-      "set_a_overlap": 5,
-      "set_a_pct": 33.33,
-      "set_c_overlap": 7,
-      "set_c_pct": 46.67,
+      "set_a_overlap": 7,
+      "set_a_pct": 46.67,
+      "set_c_overlap": 8,
+      "set_c_pct": 53.33,
       "set_b_topk_overlap": 9,
       "set_b_topk_pct": 81.82,
       "set_b_nosyn_overlap": 9,
@@ -5010,9 +5010,9 @@
         "Abhishek Sharma",
         "Arshdeep Singh",
         "Tilak Varma",
-        "S Dube",
         "Shubman Gill",
-        "SV Samson"
+        "SV Samson",
+        "SA Yadav"
       ],
       "syn_milp_xi_names": [
         "JJ Bumrah",
@@ -5023,9 +5023,9 @@
         "Abhishek Sharma",
         "Arshdeep Singh",
         "Tilak Varma",
-        "S Dube",
         "Shubman Gill",
-        "SV Samson"
+        "SV Samson",
+        "SA Yadav"
       ],
       "topk_xi_names": [
         "JJ Bumrah",
@@ -5048,10 +5048,10 @@
       "opposition": "Australia",
       "outcome": "LOSS",
       "squad_size": 16,
-      "set_a_overlap": 3,
-      "set_a_pct": 20.0,
-      "set_c_overlap": 5,
-      "set_c_pct": 33.33,
+      "set_a_overlap": 5,
+      "set_a_pct": 33.33,
+      "set_c_overlap": 8,
+      "set_c_pct": 53.33,
       "set_b_topk_overlap": 8,
       "set_b_topk_pct": 72.73,
       "set_b_nosyn_overlap": 8,
@@ -5080,8 +5080,8 @@
         "Harshit Rana",
         "Washington Sundar",
         "AR Patel",
-        "JJ Bumrah",
         "SA Yadav",
+        "Tilak Varma",
         "SV Samson"
       ],
       "syn_milp_xi_names": [
@@ -5093,7 +5093,7 @@
         "Harshit Rana",
         "Washington Sundar",
         "AR Patel",
-        "JJ Bumrah",
+        "SA Yadav",
         "Tilak Varma",
         "SV Samson"
       ],
@@ -5118,10 +5118,10 @@
       "opposition": "Australia",
       "outcome": "WIN",
       "squad_size": 15,
-      "set_a_overlap": 2,
-      "set_a_pct": 13.33,
-      "set_c_overlap": 4,
-      "set_c_pct": 26.67,
+      "set_a_overlap": 4,
+      "set_a_pct": 26.67,
+      "set_c_overlap": 6,
+      "set_c_pct": 40.0,
       "set_b_topk_overlap": 9,
       "set_b_topk_pct": 81.82,
       "set_b_nosyn_overlap": 8,
@@ -5149,9 +5149,9 @@
         "JJ Bumrah",
         "Shubman Gill",
         "Washington Sundar",
-        "CV Varun",
         "AR Patel",
         "Tilak Varma",
+        "SA Yadav",
         "SV Samson"
       ],
       "syn_milp_xi_names": [
@@ -5162,9 +5162,9 @@
         "JJ Bumrah",
         "Shubman Gill",
         "Washington Sundar",
-        "CV Varun",
         "AR Patel",
         "Tilak Varma",
+        "SA Yadav",
         "SV Samson"
       ],
       "topk_xi_names": [
@@ -5188,10 +5188,10 @@
       "opposition": "Australia",
       "outcome": "WIN",
       "squad_size": 16,
-      "set_a_overlap": 5,
-      "set_a_pct": 33.33,
-      "set_c_overlap": 6,
-      "set_c_pct": 40.0,
+      "set_a_overlap": 6,
+      "set_a_pct": 40.0,
+      "set_c_overlap": 8,
+      "set_c_pct": 53.33,
       "set_b_topk_overlap": 8,
       "set_b_topk_pct": 72.73,
       "set_b_nosyn_overlap": 7,
@@ -5220,8 +5220,8 @@
         "HH Pandya",
         "Harshit Rana",
         "Shubman Gill",
-        "CV Varun",
         "SA Yadav",
+        "Tilak Varma",
         "SV Samson"
       ],
       "syn_milp_xi_names": [
@@ -5233,8 +5233,8 @@
         "HH Pandya",
         "Harshit Rana",
         "Shubman Gill",
-        "CV Varun",
         "SA Yadav",
+        "Tilak Varma",
         "SV Samson"
       ],
       "topk_xi_names": [
@@ -5258,16 +5258,16 @@
       "opposition": "Australia",
       "outcome": "OTHER",
       "squad_size": 16,
-      "set_a_overlap": 5,
-      "set_a_pct": 33.33,
-      "set_c_overlap": 6,
-      "set_c_pct": 40.0,
+      "set_a_overlap": 6,
+      "set_a_pct": 40.0,
+      "set_c_overlap": 9,
+      "set_c_pct": 60.0,
       "set_b_topk_overlap": 8,
       "set_b_topk_pct": 72.73,
-      "set_b_nosyn_overlap": 7,
-      "set_b_nosyn_pct": 63.64,
-      "set_b_syn_overlap": 7,
-      "set_b_syn_pct": 63.64,
+      "set_b_nosyn_overlap": 6,
+      "set_b_nosyn_pct": 54.55,
+      "set_b_syn_overlap": 6,
+      "set_b_syn_pct": 54.55,
       "actual_xi_names": [
         "AR Patel",
         "Abhishek Sharma",
@@ -5290,8 +5290,8 @@
         "Kuldeep Yadav",
         "Harshit Rana",
         "HH Pandya",
-        "S Dube",
-        "Washington Sundar",
+        "SA Yadav",
+        "Tilak Varma",
         "SV Samson"
       ],
       "syn_milp_xi_names": [
@@ -5303,8 +5303,8 @@
         "Kuldeep Yadav",
         "Harshit Rana",
         "HH Pandya",
-        "S Dube",
-        "Washington Sundar",
+        "SA Yadav",
+        "Tilak Varma",
         "SV Samson"
       ],
       "topk_xi_names": [
@@ -5330,14 +5330,14 @@
       "squad_size": 13,
       "set_a_overlap": 7,
       "set_a_pct": 53.85,
-      "set_c_overlap": 8,
-      "set_c_pct": 61.54,
+      "set_c_overlap": 9,
+      "set_c_pct": 69.23,
       "set_b_topk_overlap": 10,
       "set_b_topk_pct": 90.91,
-      "set_b_nosyn_overlap": 10,
-      "set_b_nosyn_pct": 90.91,
-      "set_b_syn_overlap": 10,
-      "set_b_syn_pct": 90.91,
+      "set_b_nosyn_overlap": 9,
+      "set_b_nosyn_pct": 81.82,
+      "set_b_syn_overlap": 9,
+      "set_b_syn_pct": 81.82,
       "actual_xi_names": [
         "AR Patel",
         "Dhruv Jurel",
@@ -5358,11 +5358,11 @@
         "AR Patel",
         "Mohammed Siraj",
         "RR Pant",
-        "Washington Sundar",
         "KL Rahul",
         "Shubman Gill",
         "YBK Jaiswal",
-        "B Sai Sudharsan"
+        "B Sai Sudharsan",
+        "Nithish Kumar Reddy"
       ],
       "syn_milp_xi_names": [
         "RA Jadeja",
@@ -5371,11 +5371,11 @@
         "AR Patel",
         "Mohammed Siraj",
         "RR Pant",
-        "Washington Sundar",
         "KL Rahul",
         "Shubman Gill",
         "YBK Jaiswal",
-        "B Sai Sudharsan"
+        "B Sai Sudharsan",
+        "Nithish Kumar Reddy"
       ],
       "topk_xi_names": [
         "RA Jadeja",
@@ -5398,10 +5398,10 @@
       "opposition": "South Africa",
       "outcome": "LOSS",
       "squad_size": 13,
-      "set_a_overlap": 6,
-      "set_a_pct": 46.15,
-      "set_c_overlap": 7,
-      "set_c_pct": 53.85,
+      "set_a_overlap": 5,
+      "set_a_pct": 38.46,
+      "set_c_overlap": 8,
+      "set_c_pct": 61.54,
       "set_b_topk_overlap": 9,
       "set_b_topk_pct": 81.82,
       "set_b_nosyn_overlap": 9,
@@ -5431,8 +5431,8 @@
         "KL Rahul",
         "Shubman Gill",
         "YBK Jaiswal",
-        "Washington Sundar",
-        "B Sai Sudharsan"
+        "B Sai Sudharsan",
+        "Nithish Kumar Reddy"
       ],
       "syn_milp_xi_names": [
         "RA Jadeja",
@@ -5444,8 +5444,8 @@
         "KL Rahul",
         "Shubman Gill",
         "YBK Jaiswal",
-        "Washington Sundar",
-        "B Sai Sudharsan"
+        "B Sai Sudharsan",
+        "Nithish Kumar Reddy"
       ],
       "topk_xi_names": [
         "RA Jadeja",
@@ -5468,10 +5468,10 @@
       "opposition": "South Africa",
       "outcome": "WIN",
       "squad_size": 12,
-      "set_a_overlap": 4,
-      "set_a_pct": 33.33,
-      "set_c_overlap": 4,
-      "set_c_pct": 33.33,
+      "set_a_overlap": 5,
+      "set_a_pct": 41.67,
+      "set_c_overlap": 5,
+      "set_c_pct": 41.67,
       "set_b_topk_overlap": 10,
       "set_b_topk_pct": 90.91,
       "set_b_nosyn_overlap": 11,
@@ -5540,8 +5540,8 @@
       "squad_size": 12,
       "set_a_overlap": 5,
       "set_a_pct": 41.67,
-      "set_c_overlap": 5,
-      "set_c_pct": 41.67,
+      "set_c_overlap": 6,
+      "set_c_pct": 50.0,
       "set_b_topk_overlap": 10,
       "set_b_topk_pct": 90.91,
       "set_b_nosyn_overlap": 10,
@@ -5608,10 +5608,10 @@
       "opposition": "South Africa",
       "outcome": "WIN",
       "squad_size": 12,
-      "set_a_overlap": 4,
-      "set_a_pct": 33.33,
-      "set_c_overlap": 4,
-      "set_c_pct": 33.33,
+      "set_a_overlap": 5,
+      "set_a_pct": 41.67,
+      "set_c_overlap": 6,
+      "set_c_pct": 50.0,
       "set_b_topk_overlap": 10,
       "set_b_topk_pct": 90.91,
       "set_b_nosyn_overlap": 10,
@@ -5680,14 +5680,14 @@
       "squad_size": 16,
       "set_a_overlap": 2,
       "set_a_pct": 13.33,
-      "set_c_overlap": 3,
-      "set_c_pct": 20.0,
+      "set_c_overlap": 6,
+      "set_c_pct": 40.0,
       "set_b_topk_overlap": 9,
       "set_b_topk_pct": 81.82,
-      "set_b_nosyn_overlap": 8,
-      "set_b_nosyn_pct": 72.73,
-      "set_b_syn_overlap": 8,
-      "set_b_syn_pct": 72.73,
+      "set_b_nosyn_overlap": 7,
+      "set_b_nosyn_pct": 63.64,
+      "set_b_syn_overlap": 7,
+      "set_b_syn_pct": 63.64,
       "actual_xi_names": [
         "AR Patel",
         "Abhishek Sharma",
@@ -5710,9 +5710,9 @@
         "Shubman Gill",
         "JJ Bumrah",
         "AR Patel",
-        "CV Varun",
-        "S Dube",
-        "SV Samson"
+        "SA Yadav",
+        "SV Samson",
+        "RK Singh"
       ],
       "syn_milp_xi_names": [
         "Abhishek Sharma",
@@ -5723,9 +5723,9 @@
         "Shubman Gill",
         "JJ Bumrah",
         "AR Patel",
-        "CV Varun",
-        "S Dube",
-        "SV Samson"
+        "SA Yadav",
+        "SV Samson",
+        "RK Singh"
       ],
       "topk_xi_names": [
         "Abhishek Sharma",
@@ -5748,10 +5748,10 @@
       "opposition": "South Africa",
       "outcome": "LOSS",
       "squad_size": 16,
-      "set_a_overlap": 5,
-      "set_a_pct": 33.33,
-      "set_c_overlap": 4,
-      "set_c_pct": 26.67,
+      "set_a_overlap": 3,
+      "set_a_pct": 20.0,
+      "set_c_overlap": 7,
+      "set_c_pct": 46.67,
       "set_b_topk_overlap": 9,
       "set_b_topk_pct": 81.82,
       "set_b_nosyn_overlap": 8,
@@ -5781,7 +5781,7 @@
         "Arshdeep Singh",
         "JJ Bumrah",
         "Tilak Varma",
-        "CV Varun",
+        "SA Yadav",
         "SV Samson"
       ],
       "syn_milp_xi_names": [
@@ -5794,7 +5794,7 @@
         "Arshdeep Singh",
         "JJ Bumrah",
         "Tilak Varma",
-        "CV Varun",
+        "SA Yadav",
         "SV Samson"
       ],
       "topk_xi_names": [
@@ -5820,8 +5820,8 @@
       "squad_size": 15,
       "set_a_overlap": 3,
       "set_a_pct": 20.0,
-      "set_c_overlap": 4,
-      "set_c_pct": 26.67,
+      "set_c_overlap": 6,
+      "set_c_pct": 40.0,
       "set_b_topk_overlap": 9,
       "set_b_topk_pct": 81.82,
       "set_b_nosyn_overlap": 8,
@@ -5851,7 +5851,7 @@
         "Arshdeep Singh",
         "JJ Bumrah",
         "Shubman Gill",
-        "CV Varun",
+        "SA Yadav",
         "SV Samson"
       ],
       "syn_milp_xi_names": [
@@ -5861,10 +5861,10 @@
         "Harshit Rana",
         "Tilak Varma",
         "Kuldeep Yadav",
-        "Arshdeep Singh",
         "JJ Bumrah",
         "Shubman Gill",
         "CV Varun",
+        "SA Yadav",
         "SV Samson"
       ],
       "topk_xi_names": [
@@ -5888,10 +5888,10 @@
       "opposition": "South Africa",
       "outcome": "WIN",
       "squad_size": 17,
-      "set_a_overlap": 4,
-      "set_a_pct": 26.67,
-      "set_c_overlap": 6,
-      "set_c_pct": 40.0,
+      "set_a_overlap": 5,
+      "set_a_pct": 33.33,
+      "set_c_overlap": 7,
+      "set_c_pct": 46.67,
       "set_b_topk_overlap": 6,
       "set_b_topk_pct": 54.55,
       "set_b_nosyn_overlap": 6,
@@ -5920,9 +5920,9 @@
         "CV Varun",
         "JJ Bumrah",
         "Tilak Varma",
-        "Arshdeep Singh",
         "Shubman Gill",
-        "Ishan Kishan"
+        "Ishan Kishan",
+        "SA Yadav"
       ],
       "syn_milp_xi_names": [
         "AR Patel",
@@ -5931,11 +5931,11 @@
         "Kuldeep Yadav",
         "Abhishek Sharma",
         "CV Varun",
-        "JJ Bumrah",
         "Tilak Varma",
         "Arshdeep Singh",
         "Shubman Gill",
-        "Ishan Kishan"
+        "Ishan Kishan",
+        "SA Yadav"
       ],
       "topk_xi_names": [
         "AR Patel",
@@ -5958,10 +5958,10 @@
       "opposition": "New Zealand",
       "outcome": "WIN",
       "squad_size": 13,
-      "set_a_overlap": 4,
-      "set_a_pct": 30.77,
-      "set_c_overlap": 4,
-      "set_c_pct": 30.77,
+      "set_a_overlap": 5,
+      "set_a_pct": 38.46,
+      "set_c_overlap": 6,
+      "set_c_pct": 46.15,
       "set_b_topk_overlap": 10,
       "set_b_topk_pct": 90.91,
       "set_b_nosyn_overlap": 10,
@@ -5990,8 +5990,8 @@
         "Shubman Gill",
         "M Prasidh Krishna",
         "Harshit Rana",
-        "Mohammed Siraj",
         "SS Iyer",
+        "Washington Sundar",
         "KL Rahul"
       ],
       "syn_milp_xi_names": [
@@ -6028,16 +6028,16 @@
       "opposition": "New Zealand",
       "outcome": "LOSS",
       "squad_size": 13,
-      "set_a_overlap": 3,
-      "set_a_pct": 23.08,
-      "set_c_overlap": 4,
-      "set_c_pct": 30.77,
+      "set_a_overlap": 5,
+      "set_a_pct": 38.46,
+      "set_c_overlap": 6,
+      "set_c_pct": 46.15,
       "set_b_topk_overlap": 10,
       "set_b_topk_pct": 90.91,
-      "set_b_nosyn_overlap": 10,
-      "set_b_nosyn_pct": 90.91,
-      "set_b_syn_overlap": 10,
-      "set_b_syn_pct": 90.91,
+      "set_b_nosyn_overlap": 9,
+      "set_b_nosyn_pct": 81.82,
+      "set_b_syn_overlap": 9,
+      "set_b_syn_pct": 81.82,
       "actual_xi_names": [
         "Harshit Rana",
         "KL Rahul",
@@ -6059,10 +6059,10 @@
         "RA Jadeja",
         "Kuldeep Yadav",
         "Harshit Rana",
-        "Mohammed Siraj",
         "Shubman Gill",
         "SS Iyer",
-        "KL Rahul"
+        "KL Rahul",
+        "Washington Sundar"
       ],
       "syn_milp_xi_names": [
         "V Kohli",
@@ -6072,10 +6072,10 @@
         "RA Jadeja",
         "Kuldeep Yadav",
         "Harshit Rana",
-        "Mohammed Siraj",
         "Shubman Gill",
         "SS Iyer",
-        "KL Rahul"
+        "KL Rahul",
+        "Washington Sundar"
       ],
       "topk_xi_names": [
         "V Kohli",
@@ -6098,16 +6098,16 @@
       "opposition": "New Zealand",
       "outcome": "LOSS",
       "squad_size": 13,
-      "set_a_overlap": 3,
-      "set_a_pct": 23.08,
-      "set_c_overlap": 4,
-      "set_c_pct": 30.77,
+      "set_a_overlap": 5,
+      "set_a_pct": 38.46,
+      "set_c_overlap": 7,
+      "set_c_pct": 53.85,
       "set_b_topk_overlap": 10,
       "set_b_topk_pct": 90.91,
-      "set_b_nosyn_overlap": 10,
-      "set_b_nosyn_pct": 90.91,
-      "set_b_syn_overlap": 10,
-      "set_b_syn_pct": 90.91,
+      "set_b_nosyn_overlap": 9,
+      "set_b_nosyn_pct": 81.82,
+      "set_b_syn_overlap": 9,
+      "set_b_syn_pct": 81.82,
       "actual_xi_names": [
         "Arshdeep Singh",
         "Harshit Rana",
@@ -6131,8 +6131,8 @@
         "Kuldeep Yadav",
         "Shubman Gill",
         "SS Iyer",
-        "Mohammed Siraj",
-        "KL Rahul"
+        "KL Rahul",
+        "Washington Sundar"
       ],
       "syn_milp_xi_names": [
         "V Kohli",
@@ -6144,8 +6144,8 @@
         "Kuldeep Yadav",
         "Shubman Gill",
         "SS Iyer",
-        "Mohammed Siraj",
-        "KL Rahul"
+        "KL Rahul",
+        "Washington Sundar"
       ],
       "topk_xi_names": [
         "V Kohli",
@@ -6168,10 +6168,10 @@
       "opposition": "New Zealand",
       "outcome": "WIN",
       "squad_size": 18,
-      "set_a_overlap": 4,
-      "set_a_pct": 26.67,
-      "set_c_overlap": 6,
-      "set_c_pct": 40.0,
+      "set_a_overlap": 5,
+      "set_a_pct": 33.33,
+      "set_c_overlap": 7,
+      "set_c_pct": 46.67,
       "set_b_topk_overlap": 7,
       "set_b_topk_pct": 63.64,
       "set_b_nosyn_overlap": 7,
@@ -6201,8 +6201,8 @@
         "Mohammed Siraj",
         "JJ Bumrah",
         "SV Samson",
-        "Ishan Kishan",
-        "CV Varun"
+        "SA Yadav",
+        "RK Singh"
       ],
       "syn_milp_xi_names": [
         "AR Patel",
@@ -6213,9 +6213,9 @@
         "Kuldeep Yadav",
         "Mohammed Siraj",
         "JJ Bumrah",
-        "SV Samson",
         "Ishan Kishan",
-        "CV Varun"
+        "SA Yadav",
+        "RK Singh"
       ],
       "topk_xi_names": [
         "AR Patel",
@@ -6238,10 +6238,10 @@
       "opposition": "New Zealand",
       "outcome": "WIN",
       "squad_size": 18,
-      "set_a_overlap": 4,
-      "set_a_pct": 26.67,
-      "set_c_overlap": 6,
-      "set_c_pct": 40.0,
+      "set_a_overlap": 5,
+      "set_a_pct": 33.33,
+      "set_c_overlap": 8,
+      "set_c_pct": 53.33,
       "set_b_topk_overlap": 7,
       "set_b_topk_pct": 63.64,
       "set_b_nosyn_overlap": 7,
@@ -6270,9 +6270,9 @@
         "Kuldeep Yadav",
         "Mohammed Siraj",
         "JJ Bumrah",
-        "CV Varun",
         "SV Samson",
-        "S Dube"
+        "SA Yadav",
+        "RK Singh"
       ],
       "syn_milp_xi_names": [
         "Abhishek Sharma",
@@ -6283,9 +6283,9 @@
         "Kuldeep Yadav",
         "Mohammed Siraj",
         "JJ Bumrah",
-        "CV Varun",
-        "SV Samson",
-        "S Dube"
+        "Ishan Kishan",
+        "SA Yadav",
+        "RK Singh"
       ],
       "topk_xi_names": [
         "Abhishek Sharma",
@@ -6308,16 +6308,16 @@
       "opposition": "New Zealand",
       "outcome": "WIN",
       "squad_size": 17,
-      "set_a_overlap": 5,
-      "set_a_pct": 33.33,
-      "set_c_overlap": 6,
-      "set_c_pct": 40.0,
+      "set_a_overlap": 4,
+      "set_a_pct": 26.67,
+      "set_c_overlap": 9,
+      "set_c_pct": 60.0,
       "set_b_topk_overlap": 6,
       "set_b_topk_pct": 54.55,
-      "set_b_nosyn_overlap": 6,
-      "set_b_nosyn_pct": 54.55,
-      "set_b_syn_overlap": 6,
-      "set_b_syn_pct": 54.55,
+      "set_b_nosyn_overlap": 7,
+      "set_b_nosyn_pct": 63.64,
+      "set_b_syn_overlap": 7,
+      "set_b_syn_pct": 63.64,
       "actual_xi_names": [
         "Abhishek Sharma",
         "HH Pandya",
@@ -6341,8 +6341,8 @@
         "Kuldeep Yadav",
         "Mohammed Siraj",
         "Arshdeep Singh",
-        "SV Samson",
-        "CV Varun"
+        "SA Yadav",
+        "RK Singh"
       ],
       "syn_milp_xi_names": [
         "HH Pandya",
@@ -6354,8 +6354,8 @@
         "Kuldeep Yadav",
         "Mohammed Siraj",
         "Arshdeep Singh",
-        "SV Samson",
-        "CV Varun"
+        "SA Yadav",
+        "RK Singh"
       ],
       "topk_xi_names": [
         "HH Pandya",
@@ -6380,8 +6380,8 @@
       "squad_size": 17,
       "set_a_overlap": 4,
       "set_a_pct": 26.67,
-      "set_c_overlap": 6,
-      "set_c_pct": 40.0,
+      "set_c_overlap": 8,
+      "set_c_pct": 53.33,
       "set_b_topk_overlap": 7,
       "set_b_topk_pct": 63.64,
       "set_b_nosyn_overlap": 7,
@@ -6412,7 +6412,7 @@
         "SA Yadav",
         "Mohammed Siraj",
         "Kuldeep Yadav",
-        "Arshdeep Singh"
+        "RK Singh"
       ],
       "syn_milp_xi_names": [
         "AR Patel",
@@ -6425,7 +6425,7 @@
         "SA Yadav",
         "Mohammed Siraj",
         "Kuldeep Yadav",
-        "Arshdeep Singh"
+        "RK Singh"
       ],
       "topk_xi_names": [
         "AR Patel",
@@ -6448,16 +6448,16 @@
       "opposition": "New Zealand",
       "outcome": "WIN",
       "squad_size": 17,
-      "set_a_overlap": 6,
-      "set_a_pct": 40.0,
-      "set_c_overlap": 7,
-      "set_c_pct": 46.67,
+      "set_a_overlap": 8,
+      "set_a_pct": 53.33,
+      "set_c_overlap": 9,
+      "set_c_pct": 60.0,
       "set_b_topk_overlap": 7,
       "set_b_topk_pct": 63.64,
-      "set_b_nosyn_overlap": 7,
-      "set_b_nosyn_pct": 63.64,
-      "set_b_syn_overlap": 7,
-      "set_b_syn_pct": 63.64,
+      "set_b_nosyn_overlap": 8,
+      "set_b_nosyn_pct": 72.73,
+      "set_b_syn_overlap": 8,
+      "set_b_syn_pct": 72.73,
       "actual_xi_names": [
         "AR Patel",
         "Abhishek Sharma",
@@ -6481,8 +6481,8 @@
         "Arshdeep Singh",
         "JJ Bumrah",
         "Mohammed Siraj",
-        "Kuldeep Yadav",
-        "SA Yadav"
+        "SA Yadav",
+        "RK Singh"
       ],
       "syn_milp_xi_names": [
         "AR Patel",
@@ -6494,8 +6494,8 @@
         "Arshdeep Singh",
         "JJ Bumrah",
         "Mohammed Siraj",
-        "Kuldeep Yadav",
-        "SA Yadav"
+        "SA Yadav",
+        "RK Singh"
       ],
       "topk_xi_names": [
         "AR Patel",
@@ -6518,16 +6518,16 @@
       "opposition": "United States of America",
       "outcome": "WIN",
       "squad_size": 17,
-      "set_a_overlap": 6,
-      "set_a_pct": 40.0,
-      "set_c_overlap": 7,
-      "set_c_pct": 46.67,
+      "set_a_overlap": 5,
+      "set_a_pct": 33.33,
+      "set_c_overlap": 9,
+      "set_c_pct": 60.0,
       "set_b_topk_overlap": 8,
       "set_b_topk_pct": 72.73,
-      "set_b_nosyn_overlap": 8,
-      "set_b_nosyn_pct": 72.73,
-      "set_b_syn_overlap": 8,
-      "set_b_syn_pct": 72.73,
+      "set_b_nosyn_overlap": 9,
+      "set_b_nosyn_pct": 81.82,
+      "set_b_syn_overlap": 9,
+      "set_b_syn_pct": 81.82,
       "actual_xi_names": [
         "AR Patel",
         "Abhishek Sharma",
@@ -6552,7 +6552,7 @@
         "Ishan Kishan",
         "SA Yadav",
         "Mohammed Siraj",
-        "Kuldeep Yadav"
+        "RK Singh"
       ],
       "syn_milp_xi_names": [
         "AR Patel",
@@ -6565,7 +6565,7 @@
         "Ishan Kishan",
         "SA Yadav",
         "Mohammed Siraj",
-        "Kuldeep Yadav"
+        "RK Singh"
       ],
       "topk_xi_names": [
         "AR Patel",
@@ -6590,14 +6590,14 @@
       "squad_size": 17,
       "set_a_overlap": 6,
       "set_a_pct": 40.0,
-      "set_c_overlap": 7,
-      "set_c_pct": 46.67,
+      "set_c_overlap": 9,
+      "set_c_pct": 60.0,
       "set_b_topk_overlap": 7,
       "set_b_topk_pct": 63.64,
-      "set_b_nosyn_overlap": 7,
-      "set_b_nosyn_pct": 63.64,
-      "set_b_syn_overlap": 7,
-      "set_b_syn_pct": 63.64,
+      "set_b_nosyn_overlap": 8,
+      "set_b_nosyn_pct": 72.73,
+      "set_b_syn_overlap": 8,
+      "set_b_syn_pct": 72.73,
       "actual_xi_names": [
         "AR Patel",
         "Arshdeep Singh",
@@ -6621,8 +6621,8 @@
         "Ishan Kishan",
         "Mohammed Siraj",
         "Abhishek Sharma",
-        "Kuldeep Yadav",
-        "SA Yadav"
+        "SA Yadav",
+        "RK Singh"
       ],
       "syn_milp_xi_names": [
         "AR Patel",
@@ -6634,8 +6634,8 @@
         "Ishan Kishan",
         "Mohammed Siraj",
         "Abhishek Sharma",
-        "Kuldeep Yadav",
-        "SA Yadav"
+        "SA Yadav",
+        "RK Singh"
       ],
       "topk_xi_names": [
         "AR Patel",
@@ -6658,16 +6658,16 @@
       "opposition": "Pakistan",
       "outcome": "WIN",
       "squad_size": 17,
-      "set_a_overlap": 6,
-      "set_a_pct": 40.0,
-      "set_c_overlap": 7,
-      "set_c_pct": 46.67,
+      "set_a_overlap": 7,
+      "set_a_pct": 46.67,
+      "set_c_overlap": 9,
+      "set_c_pct": 60.0,
       "set_b_topk_overlap": 7,
       "set_b_topk_pct": 63.64,
-      "set_b_nosyn_overlap": 7,
-      "set_b_nosyn_pct": 63.64,
-      "set_b_syn_overlap": 7,
-      "set_b_syn_pct": 63.64,
+      "set_b_nosyn_overlap": 8,
+      "set_b_nosyn_pct": 72.73,
+      "set_b_syn_overlap": 8,
+      "set_b_syn_pct": 72.73,
       "actual_xi_names": [
         "AR Patel",
         "Abhishek Sharma",
@@ -6691,8 +6691,8 @@
         "Harshit Rana",
         "Mohammed Siraj",
         "Abhishek Sharma",
-        "SV Samson",
-        "Kuldeep Yadav"
+        "SA Yadav",
+        "RK Singh"
       ],
       "syn_milp_xi_names": [
         "HH Pandya",
@@ -6704,8 +6704,8 @@
         "Harshit Rana",
         "Mohammed Siraj",
         "Abhishek Sharma",
-        "SV Samson",
-        "Kuldeep Yadav"
+        "SA Yadav",
+        "RK Singh"
       ],
       "topk_xi_names": [
         "HH Pandya",
@@ -6728,16 +6728,16 @@
       "opposition": "Netherlands",
       "outcome": "WIN",
       "squad_size": 17,
-      "set_a_overlap": 4,
-      "set_a_pct": 26.67,
-      "set_c_overlap": 7,
-      "set_c_pct": 46.67,
+      "set_a_overlap": 6,
+      "set_a_pct": 40.0,
+      "set_c_overlap": 8,
+      "set_c_pct": 53.33,
       "set_b_topk_overlap": 6,
       "set_b_topk_pct": 54.55,
-      "set_b_nosyn_overlap": 7,
-      "set_b_nosyn_pct": 63.64,
-      "set_b_syn_overlap": 7,
-      "set_b_syn_pct": 63.64,
+      "set_b_nosyn_overlap": 8,
+      "set_b_nosyn_pct": 72.73,
+      "set_b_syn_overlap": 8,
+      "set_b_syn_pct": 72.73,
       "actual_xi_names": [
         "Abhishek Sharma",
         "Arshdeep Singh",
@@ -6760,9 +6760,9 @@
         "Ishan Kishan",
         "Mohammed Siraj",
         "JJ Bumrah",
-        "SV Samson",
-        "CV Varun",
-        "Abhishek Sharma"
+        "Abhishek Sharma",
+        "SA Yadav",
+        "RK Singh"
       ],
       "syn_milp_xi_names": [
         "Tilak Varma",
@@ -6773,9 +6773,9 @@
         "Ishan Kishan",
         "Mohammed Siraj",
         "JJ Bumrah",
-        "SV Samson",
-        "CV Varun",
-        "Abhishek Sharma"
+        "Abhishek Sharma",
+        "SA Yadav",
+        "RK Singh"
       ],
       "topk_xi_names": [
         "Tilak Varma",
@@ -6798,14 +6798,14 @@
       "opposition": "South Africa",
       "outcome": "LOSS",
       "squad_size": 17,
-      "set_a_overlap": 7,
-      "set_a_pct": 46.67,
-      "set_c_overlap": 7,
-      "set_c_pct": 46.67,
+      "set_a_overlap": 6,
+      "set_a_pct": 40.0,
+      "set_c_overlap": 9,
+      "set_c_pct": 60.0,
       "set_b_topk_overlap": 7,
       "set_b_topk_pct": 63.64,
-      "set_b_nosyn_overlap": 7,
-      "set_b_nosyn_pct": 63.64,
+      "set_b_nosyn_overlap": 8,
+      "set_b_nosyn_pct": 72.73,
       "set_b_syn_overlap": 7,
       "set_b_syn_pct": 63.64,
       "actual_xi_names": [
@@ -6830,9 +6830,9 @@
         "Harshit Rana",
         "Mohammed Siraj",
         "S Dube",
-        "JJ Bumrah",
-        "SV Samson",
-        "CV Varun"
+        "SA Yadav",
+        "Abhishek Sharma",
+        "RK Singh"
       ],
       "syn_milp_xi_names": [
         "Tilak Varma",
@@ -6841,11 +6841,11 @@
         "Ishan Kishan",
         "Arshdeep Singh",
         "Harshit Rana",
-        "Mohammed Siraj",
-        "S Dube",
-        "JJ Bumrah",
         "SV Samson",
-        "CV Varun"
+        "SA Yadav",
+        "Abhishek Sharma",
+        "Ravi Bishnoi",
+        "RK Singh"
       ],
       "topk_xi_names": [
         "Tilak Varma",
@@ -6868,16 +6868,16 @@
       "opposition": "Zimbabwe",
       "outcome": "WIN",
       "squad_size": 17,
-      "set_a_overlap": 4,
-      "set_a_pct": 26.67,
-      "set_c_overlap": 7,
-      "set_c_pct": 46.67,
+      "set_a_overlap": 6,
+      "set_a_pct": 40.0,
+      "set_c_overlap": 8,
+      "set_c_pct": 53.33,
       "set_b_topk_overlap": 9,
       "set_b_topk_pct": 81.82,
-      "set_b_nosyn_overlap": 9,
-      "set_b_nosyn_pct": 81.82,
-      "set_b_syn_overlap": 9,
-      "set_b_syn_pct": 81.82,
+      "set_b_nosyn_overlap": 8,
+      "set_b_nosyn_pct": 72.73,
+      "set_b_syn_overlap": 8,
+      "set_b_syn_pct": 72.73,
       "actual_xi_names": [
         "AR Patel",
         "Abhishek Sharma",
@@ -6900,9 +6900,9 @@
         "Mohammed Siraj",
         "JJ Bumrah",
         "Ishan Kishan",
-        "SV Samson",
-        "S Dube",
-        "CV Varun"
+        "SA Yadav",
+        "Abhishek Sharma",
+        "RK Singh"
       ],
       "syn_milp_xi_names": [
         "HH Pandya",
@@ -6911,11 +6911,11 @@
         "Arshdeep Singh",
         "Harshit Rana",
         "Mohammed Siraj",
-        "JJ Bumrah",
         "Ishan Kishan",
         "SV Samson",
-        "S Dube",
-        "CV Varun"
+        "SA Yadav",
+        "Abhishek Sharma",
+        "RK Singh"
       ],
       "topk_xi_names": [
         "HH Pandya",
@@ -6938,16 +6938,16 @@
       "opposition": "West Indies",
       "outcome": "WIN",
       "squad_size": 17,
-      "set_a_overlap": 6,
-      "set_a_pct": 40.0,
-      "set_c_overlap": 7,
-      "set_c_pct": 46.67,
+      "set_a_overlap": 7,
+      "set_a_pct": 46.67,
+      "set_c_overlap": 9,
+      "set_c_pct": 60.0,
       "set_b_topk_overlap": 9,
       "set_b_topk_pct": 81.82,
-      "set_b_nosyn_overlap": 9,
-      "set_b_nosyn_pct": 81.82,
-      "set_b_syn_overlap": 9,
-      "set_b_syn_pct": 81.82,
+      "set_b_nosyn_overlap": 8,
+      "set_b_nosyn_pct": 72.73,
+      "set_b_syn_overlap": 8,
+      "set_b_syn_pct": 72.73,
       "actual_xi_names": [
         "AR Patel",
         "Abhishek Sharma",
@@ -6971,8 +6971,8 @@
         "Harshit Rana",
         "Mohammed Siraj",
         "SV Samson",
-        "CV Varun",
-        "S Dube"
+        "SA Yadav",
+        "RK Singh"
       ],
       "syn_milp_xi_names": [
         "HH Pandya",
@@ -6982,10 +6982,10 @@
         "Ishan Kishan",
         "Abhishek Sharma",
         "Harshit Rana",
-        "Mohammed Siraj",
         "SV Samson",
-        "CV Varun",
-        "S Dube"
+        "SA Yadav",
+        "Ravi Bishnoi",
+        "RK Singh"
       ],
       "topk_xi_names": [
         "HH Pandya",
@@ -7008,16 +7008,16 @@
       "opposition": "England",
       "outcome": "WIN",
       "squad_size": 15,
-      "set_a_overlap": 4,
-      "set_a_pct": 26.67,
-      "set_c_overlap": 7,
-      "set_c_pct": 46.67,
+      "set_a_overlap": 7,
+      "set_a_pct": 46.67,
+      "set_c_overlap": 8,
+      "set_c_pct": 53.33,
       "set_b_topk_overlap": 10,
       "set_b_topk_pct": 90.91,
-      "set_b_nosyn_overlap": 10,
-      "set_b_nosyn_pct": 90.91,
-      "set_b_syn_overlap": 10,
-      "set_b_syn_pct": 90.91,
+      "set_b_nosyn_overlap": 9,
+      "set_b_nosyn_pct": 81.82,
+      "set_b_syn_overlap": 9,
+      "set_b_syn_pct": 81.82,
       "actual_xi_names": [
         "AR Patel",
         "Abhishek Sharma",
@@ -7041,8 +7041,8 @@
         "Tilak Varma",
         "Abhishek Sharma",
         "JJ Bumrah",
-        "CV Varun",
-        "SA Yadav"
+        "SA Yadav",
+        "RK Singh"
       ],
       "syn_milp_xi_names": [
         "HH Pandya",
@@ -7053,9 +7053,9 @@
         "Mohammed Siraj",
         "Tilak Varma",
         "Abhishek Sharma",
-        "JJ Bumrah",
         "CV Varun",
-        "SA Yadav"
+        "SA Yadav",
+        "RK Singh"
       ],
       "topk_xi_names": [
         "HH Pandya",
@@ -7078,16 +7078,16 @@
       "opposition": "New Zealand",
       "outcome": "WIN",
       "squad_size": 15,
-      "set_a_overlap": 4,
-      "set_a_pct": 26.67,
-      "set_c_overlap": 6,
-      "set_c_pct": 40.0,
+      "set_a_overlap": 5,
+      "set_a_pct": 33.33,
+      "set_c_overlap": 8,
+      "set_c_pct": 53.33,
       "set_b_topk_overlap": 9,
       "set_b_topk_pct": 81.82,
       "set_b_nosyn_overlap": 9,
       "set_b_nosyn_pct": 81.82,
-      "set_b_syn_overlap": 8,
-      "set_b_syn_pct": 72.73,
+      "set_b_syn_overlap": 9,
+      "set_b_syn_pct": 81.82,
       "actual_xi_names": [
         "AR Patel",
         "Abhishek Sharma",
@@ -7109,10 +7109,10 @@
         "AR Patel",
         "Mohammed Siraj",
         "CV Varun",
-        "JJ Bumrah",
         "Abhishek Sharma",
-        "S Dube",
-        "Washington Sundar"
+        "Tilak Varma",
+        "SA Yadav",
+        "RK Singh"
       ],
       "syn_milp_xi_names": [
         "HH Pandya",
@@ -7121,11 +7121,11 @@
         "Ishan Kishan",
         "AR Patel",
         "Mohammed Siraj",
-        "JJ Bumrah",
-        "S Dube",
-        "Washington Sundar",
-        "Kuldeep Yadav",
-        "SA Yadav"
+        "CV Varun",
+        "Abhishek Sharma",
+        "Tilak Varma",
+        "SA Yadav",
+        "RK Singh"
       ],
       "topk_xi_names": [
         "HH Pandya",
@@ -7148,16 +7148,16 @@
       "opposition": "Ireland",
       "outcome": "LOSS",
       "squad_size": 20,
-      "set_a_overlap": 2,
-      "set_a_pct": 13.33,
-      "set_c_overlap": 4,
-      "set_c_pct": 26.67,
+      "set_a_overlap": 4,
+      "set_a_pct": 26.67,
+      "set_c_overlap": 7,
+      "set_c_pct": 46.67,
       "set_b_topk_overlap": 8,
       "set_b_topk_pct": 72.73,
-      "set_b_nosyn_overlap": 8,
-      "set_b_nosyn_pct": 72.73,
-      "set_b_syn_overlap": 8,
-      "set_b_syn_pct": 72.73,
+      "set_b_nosyn_overlap": 9,
+      "set_b_nosyn_pct": 81.82,
+      "set_b_syn_overlap": 9,
+      "set_b_syn_pct": 81.82,
       "actual_xi_names": [
         "AR Patel",
         "Abhishek Sharma",
@@ -7182,7 +7182,7 @@
         "SV Samson",
         "V Suryavanshi",
         "Prince Yadav",
-        "CV Varun"
+        "Tilak Varma"
       ],
       "syn_milp_xi_names": [
         "AR Patel",
@@ -7194,8 +7194,8 @@
         "SS Iyer",
         "SV Samson",
         "V Suryavanshi",
-        "Prince Yadav",
-        "CV Varun"
+        "CV Varun",
+        "Tilak Varma"
       ],
       "topk_xi_names": [
         "AR Patel",
@@ -7218,16 +7218,16 @@
       "opposition": "Ireland",
       "outcome": "LOSS",
       "squad_size": 20,
-      "set_a_overlap": 2,
-      "set_a_pct": 13.33,
-      "set_c_overlap": 4,
-      "set_c_pct": 26.67,
+      "set_a_overlap": 3,
+      "set_a_pct": 20.0,
+      "set_c_overlap": 5,
+      "set_c_pct": 33.33,
       "set_b_topk_overlap": 8,
       "set_b_topk_pct": 72.73,
-      "set_b_nosyn_overlap": 8,
-      "set_b_nosyn_pct": 72.73,
-      "set_b_syn_overlap": 8,
-      "set_b_syn_pct": 72.73,
+      "set_b_nosyn_overlap": 9,
+      "set_b_nosyn_pct": 81.82,
+      "set_b_syn_overlap": 9,
+      "set_b_syn_pct": 81.82,
       "actual_xi_names": [
         "AR Patel",
         "Abhishek Sharma",
@@ -7249,10 +7249,10 @@
         "M Prasidh Krishna",
         "Ishan Kishan",
         "Prince Yadav",
-        "CV Varun",
         "Tilak Varma",
         "SV Samson",
-        "V Suryavanshi"
+        "V Suryavanshi",
+        "SS Iyer"
       ],
       "syn_milp_xi_names": [
         "AR Patel",
@@ -7262,10 +7262,10 @@
         "M Prasidh Krishna",
         "Ishan Kishan",
         "Prince Yadav",
-        "CV Varun",
+        "Tilak Varma",
         "SV Samson",
         "V Suryavanshi",
-        "S Dube"
+        "SS Iyer"
       ],
       "topk_xi_names": [
         "AR Patel",
@@ -7288,16 +7288,16 @@
       "opposition": "England",
       "outcome": "OTHER",
       "squad_size": 20,
-      "set_a_overlap": 5,
-      "set_a_pct": 33.33,
-      "set_c_overlap": 4,
-      "set_c_pct": 26.67,
+      "set_a_overlap": 4,
+      "set_a_pct": 26.67,
+      "set_c_overlap": 7,
+      "set_c_pct": 46.67,
       "set_b_topk_overlap": 8,
       "set_b_topk_pct": 72.73,
-      "set_b_nosyn_overlap": 9,
-      "set_b_nosyn_pct": 81.82,
-      "set_b_syn_overlap": 9,
-      "set_b_syn_pct": 81.82,
+      "set_b_nosyn_overlap": 8,
+      "set_b_nosyn_pct": 72.73,
+      "set_b_syn_overlap": 8,
+      "set_b_syn_pct": 72.73,
       "actual_xi_names": [
         "AR Patel",
         "Abhishek Sharma",
@@ -7322,7 +7322,7 @@
         "Abhishek Sharma",
         "M Prasidh Krishna",
         "SS Iyer",
-        "CV Varun"
+        "V Suryavanshi"
       ],
       "syn_milp_xi_names": [
         "AR Patel",
@@ -7335,7 +7335,7 @@
         "Abhishek Sharma",
         "M Prasidh Krishna",
         "SS Iyer",
-        "CV Varun"
+        "V Suryavanshi"
       ],
       "topk_xi_names": [
         "AR Patel",
@@ -7360,14 +7360,14 @@
       "squad_size": 20,
       "set_a_overlap": 2,
       "set_a_pct": 13.33,
-      "set_c_overlap": 2,
-      "set_c_pct": 13.33,
+      "set_c_overlap": 4,
+      "set_c_pct": 26.67,
       "set_b_topk_overlap": 7,
       "set_b_topk_pct": 63.64,
-      "set_b_nosyn_overlap": 7,
-      "set_b_nosyn_pct": 63.64,
-      "set_b_syn_overlap": 7,
-      "set_b_syn_pct": 63.64,
+      "set_b_nosyn_overlap": 8,
+      "set_b_nosyn_pct": 72.73,
+      "set_b_syn_overlap": 8,
+      "set_b_syn_pct": 72.73,
       "actual_xi_names": [
         "AR Patel",
         "Abhishek Sharma",
@@ -7392,7 +7392,7 @@
         "Ishan Kishan",
         "V Suryavanshi",
         "Arshdeep Singh",
-        "Washington Sundar"
+        "S Dube"
       ],
       "syn_milp_xi_names": [
         "AR Patel",
@@ -7405,7 +7405,7 @@
         "Ishan Kishan",
         "V Suryavanshi",
         "Arshdeep Singh",
-        "Washington Sundar"
+        "S Dube"
       ],
       "topk_xi_names": [
         "AR Patel",
@@ -7428,16 +7428,16 @@
       "opposition": "England",
       "outcome": "LOSS",
       "squad_size": 20,
-      "set_a_overlap": 2,
-      "set_a_pct": 13.33,
-      "set_c_overlap": 3,
-      "set_c_pct": 20.0,
+      "set_a_overlap": 3,
+      "set_a_pct": 20.0,
+      "set_c_overlap": 5,
+      "set_c_pct": 33.33,
       "set_b_topk_overlap": 9,
       "set_b_topk_pct": 81.82,
-      "set_b_nosyn_overlap": 10,
-      "set_b_nosyn_pct": 90.91,
-      "set_b_syn_overlap": 10,
-      "set_b_syn_pct": 90.91,
+      "set_b_nosyn_overlap": 9,
+      "set_b_nosyn_pct": 81.82,
+      "set_b_syn_overlap": 9,
+      "set_b_syn_pct": 81.82,
       "actual_xi_names": [
         "AR Patel",
         "Abhishek Sharma",
@@ -7461,8 +7461,8 @@
         "Harshit Rana",
         "SS Iyer",
         "V Suryavanshi",
-        "CV Varun",
-        "Tilak Varma"
+        "Tilak Varma",
+        "SV Samson"
       ],
       "syn_milp_xi_names": [
         "AR Patel",
@@ -7474,8 +7474,8 @@
         "Harshit Rana",
         "SS Iyer",
         "V Suryavanshi",
-        "CV Varun",
-        "Tilak Varma"
+        "Tilak Varma",
+        "SV Samson"
       ],
       "topk_xi_names": [
         "AR Patel",
@@ -7498,16 +7498,16 @@
       "opposition": "England",
       "outcome": "LOSS",
       "squad_size": 20,
-      "set_a_overlap": 2,
-      "set_a_pct": 13.33,
+      "set_a_overlap": 3,
+      "set_a_pct": 20.0,
       "set_c_overlap": 5,
       "set_c_pct": 33.33,
       "set_b_topk_overlap": 8,
       "set_b_topk_pct": 72.73,
-      "set_b_nosyn_overlap": 9,
-      "set_b_nosyn_pct": 81.82,
-      "set_b_syn_overlap": 9,
-      "set_b_syn_pct": 81.82,
+      "set_b_nosyn_overlap": 10,
+      "set_b_nosyn_pct": 90.91,
+      "set_b_syn_overlap": 10,
+      "set_b_syn_pct": 90.91,
       "actual_xi_names": [
         "AR Patel",
         "Abhishek Sharma",
@@ -7531,8 +7531,8 @@
         "Prince Yadav",
         "V Suryavanshi",
         "SS Iyer",
-        "CV Varun",
-        "Tilak Varma"
+        "Tilak Varma",
+        "S Dube"
       ],
       "syn_milp_xi_names": [
         "AR Patel",
@@ -7544,8 +7544,8 @@
         "Prince Yadav",
         "V Suryavanshi",
         "SS Iyer",
-        "CV Varun",
-        "Tilak Varma"
+        "Tilak Varma",
+        "S Dube"
       ],
       "topk_xi_names": [
         "AR Patel",
@@ -7574,10 +7574,10 @@
       "set_c_pct": 33.33,
       "set_b_topk_overlap": 7,
       "set_b_topk_pct": 63.64,
-      "set_b_nosyn_overlap": 8,
-      "set_b_nosyn_pct": 72.73,
-      "set_b_syn_overlap": 8,
-      "set_b_syn_pct": 72.73,
+      "set_b_nosyn_overlap": 9,
+      "set_b_nosyn_pct": 81.82,
+      "set_b_syn_overlap": 9,
+      "set_b_syn_pct": 81.82,
       "actual_xi_names": [
         "AR Patel",
         "Abhishek Sharma",
@@ -7601,8 +7601,8 @@
         "Prince Yadav",
         "V Suryavanshi",
         "M Prasidh Krishna",
-        "CV Varun",
-        "S Dube"
+        "S Dube",
+        "Tilak Varma"
       ],
       "syn_milp_xi_names": [
         "AR Patel",
@@ -7614,8 +7614,8 @@
         "Prince Yadav",
         "V Suryavanshi",
         "M Prasidh Krishna",
-        "CV Varun",
-        "S Dube"
+        "S Dube",
+        "Tilak Varma"
       ],
       "topk_xi_names": [
         "AR Patel",
@@ -7640,14 +7640,14 @@
       "squad_size": 14,
       "set_a_overlap": 7,
       "set_a_pct": 50.0,
-      "set_c_overlap": 7,
-      "set_c_pct": 50.0,
+      "set_c_overlap": 8,
+      "set_c_pct": 57.14,
       "set_b_topk_overlap": 8,
       "set_b_topk_pct": 72.73,
-      "set_b_nosyn_overlap": 9,
-      "set_b_nosyn_pct": 81.82,
-      "set_b_syn_overlap": 9,
-      "set_b_syn_pct": 81.82,
+      "set_b_nosyn_overlap": 8,
+      "set_b_nosyn_pct": 72.73,
+      "set_b_syn_overlap": 8,
+      "set_b_syn_pct": 72.73,
       "actual_xi_names": [
         "AR Patel",
         "Gurnoor Brar",
@@ -7672,7 +7672,7 @@
         "KL Rahul",
         "M Prasidh Krishna",
         "SS Iyer",
-        "Washington Sundar"
+        "Ishan Kishan"
       ],
       "syn_milp_xi_names": [
         "AR Patel",
@@ -7685,7 +7685,7 @@
         "KL Rahul",
         "M Prasidh Krishna",
         "SS Iyer",
-        "Washington Sundar"
+        "Ishan Kishan"
       ],
       "topk_xi_names": [
         "AR Patel",
@@ -7708,10 +7708,10 @@
       "opposition": "England",
       "outcome": "LOSS",
       "squad_size": 14,
-      "set_a_overlap": 6,
-      "set_a_pct": 42.86,
-      "set_c_overlap": 6,
-      "set_c_pct": 42.86,
+      "set_a_overlap": 7,
+      "set_a_pct": 50.0,
+      "set_c_overlap": 7,
+      "set_c_pct": 50.0,
       "set_b_topk_overlap": 8,
       "set_b_topk_pct": 72.73,
       "set_b_nosyn_overlap": 8,
@@ -7740,9 +7740,9 @@
         "Arshdeep Singh",
         "KL Rahul",
         "M Prasidh Krishna",
-        "Gurnoor Brar",
         "SS Iyer",
-        "Washington Sundar"
+        "Shubman Gill",
+        "Ishan Kishan"
       ],
       "syn_milp_xi_names": [
         "AR Patel",
@@ -7753,9 +7753,9 @@
         "Arshdeep Singh",
         "KL Rahul",
         "M Prasidh Krishna",
-        "Gurnoor Brar",
         "SS Iyer",
-        "Washington Sundar"
+        "Shubman Gill",
+        "Ishan Kishan"
       ],
       "topk_xi_names": [
         "AR Patel",
@@ -7778,16 +7778,16 @@
       "opposition": "England",
       "outcome": "LOSS",
       "squad_size": 14,
-      "set_a_overlap": 6,
-      "set_a_pct": 42.86,
-      "set_c_overlap": 6,
-      "set_c_pct": 42.86,
+      "set_a_overlap": 8,
+      "set_a_pct": 57.14,
+      "set_c_overlap": 8,
+      "set_c_pct": 57.14,
       "set_b_topk_overlap": 10,
       "set_b_topk_pct": 90.91,
-      "set_b_nosyn_overlap": 9,
-      "set_b_nosyn_pct": 81.82,
-      "set_b_syn_overlap": 9,
-      "set_b_syn_pct": 81.82,
+      "set_b_nosyn_overlap": 10,
+      "set_b_nosyn_pct": 90.91,
+      "set_b_syn_overlap": 10,
+      "set_b_syn_pct": 90.91,
       "actual_xi_names": [
         "AR Patel",
         "Arshdeep Singh",
@@ -7812,7 +7812,7 @@
         "SS Iyer",
         "M Prasidh Krishna",
         "Shubman Gill",
-        "Washington Sundar"
+        "Ishan Kishan"
       ],
       "syn_milp_xi_names": [
         "V Kohli",
@@ -7825,7 +7825,7 @@
         "SS Iyer",
         "M Prasidh Krishna",
         "Shubman Gill",
-        "Washington Sundar"
+        "Ishan Kishan"
       ],
       "topk_xi_names": [
         "V Kohli",
@@ -7848,16 +7848,16 @@
       "opposition": "Zimbabwe",
       "outcome": "WIN",
       "squad_size": 20,
-      "set_a_overlap": 2,
-      "set_a_pct": 13.33,
+      "set_a_overlap": 3,
+      "set_a_pct": 20.0,
       "set_c_overlap": 5,
       "set_c_pct": 33.33,
       "set_b_topk_overlap": 5,
       "set_b_topk_pct": 45.45,
-      "set_b_nosyn_overlap": 5,
-      "set_b_nosyn_pct": 45.45,
-      "set_b_syn_overlap": 5,
-      "set_b_syn_pct": 45.45,
+      "set_b_nosyn_overlap": 6,
+      "set_b_nosyn_pct": 54.55,
+      "set_b_syn_overlap": 6,
+      "set_b_syn_pct": 54.55,
       "actual_xi_names": [
         "Abhishek Sharma",
         "Ashok Sharma",
@@ -7882,7 +7882,7 @@
         "Prince Yadav",
         "Arshdeep Singh",
         "SV Samson",
-        "CV Varun"
+        "Tilak Varma"
       ],
       "syn_milp_xi_names": [
         "Harshit Rana",
@@ -7895,7 +7895,7 @@
         "Prince Yadav",
         "Arshdeep Singh",
         "SV Samson",
-        "CV Varun"
+        "Tilak Varma"
       ],
       "topk_xi_names": [
         "Harshit Rana",
@@ -7918,16 +7918,16 @@
       "opposition": "Zimbabwe",
       "outcome": "WIN",
       "squad_size": 20,
-      "set_a_overlap": 3,
-      "set_a_pct": 20.0,
+      "set_a_overlap": 4,
+      "set_a_pct": 26.67,
       "set_c_overlap": 5,
       "set_c_pct": 33.33,
       "set_b_topk_overlap": 6,
       "set_b_topk_pct": 54.55,
-      "set_b_nosyn_overlap": 6,
-      "set_b_nosyn_pct": 54.55,
-      "set_b_syn_overlap": 6,
-      "set_b_syn_pct": 54.55,
+      "set_b_nosyn_overlap": 8,
+      "set_b_nosyn_pct": 72.73,
+      "set_b_syn_overlap": 8,
+      "set_b_syn_pct": 72.73,
       "actual_xi_names": [
         "Abhishek Sharma",
         "Ishan Kishan",
@@ -7951,8 +7951,8 @@
         "MP Yadav",
         "M Prasidh Krishna",
         "S Dube",
-        "CV Varun",
-        "SV Samson"
+        "Abhishek Sharma",
+        "Tilak Varma"
       ],
       "syn_milp_xi_names": [
         "Ishan Kishan",
@@ -7964,8 +7964,8 @@
         "MP Yadav",
         "M Prasidh Krishna",
         "S Dube",
-        "CV Varun",
-        "SV Samson"
+        "Abhishek Sharma",
+        "Tilak Varma"
       ],
       "topk_xi_names": [
         "Ishan Kishan",
@@ -7988,14 +7988,14 @@
       "opposition": "Zimbabwe",
       "outcome": "WIN",
       "squad_size": 20,
-      "set_a_overlap": 3,
-      "set_a_pct": 20.0,
-      "set_c_overlap": 4,
-      "set_c_pct": 26.67,
+      "set_a_overlap": 4,
+      "set_a_pct": 26.67,
+      "set_c_overlap": 6,
+      "set_c_pct": 40.0,
       "set_b_topk_overlap": 5,
       "set_b_topk_pct": 45.45,
-      "set_b_nosyn_overlap": 5,
-      "set_b_nosyn_pct": 45.45,
+      "set_b_nosyn_overlap": 6,
+      "set_b_nosyn_pct": 54.55,
       "set_b_syn_overlap": 5,
       "set_b_syn_pct": 45.45,
       "actual_xi_names": [
@@ -8021,8 +8021,8 @@
         "Prince Yadav",
         "M Prasidh Krishna",
         "MP Yadav",
-        "CV Varun",
-        "SV Samson"
+        "SV Samson",
+        "Tilak Varma"
       ],
       "syn_milp_xi_names": [
         "Ishan Kishan",
@@ -8033,9 +8033,9 @@
         "SS Iyer",
         "Prince Yadav",
         "M Prasidh Krishna",
-        "MP Yadav",
-        "CV Varun",
-        "SV Samson"
+        "Arshdeep Singh",
+        "SV Samson",
+        "Tilak Varma"
       ],
       "topk_xi_names": [
         "Ishan Kishan",
@@ -8058,8 +8058,8 @@
       "opposition": "Sri Lanka",
       "outcome": "WIN",
       "squad_size": 12,
-      "set_a_overlap": 3,
-      "set_a_pct": 25.0,
+      "set_a_overlap": 4,
+      "set_a_pct": 33.33,
       "set_c_overlap": 5,
       "set_c_pct": 41.67,
       "set_b_topk_overlap": 10,
@@ -8104,7 +8104,7 @@
         "KL Rahul",
         "YBK Jaiswal",
         "Shubman Gill",
-        "Dhruv Jurel",
+        "D Padikkal",
         "MJ Suthar"
       ],
       "topk_xi_names": [
@@ -8130,8 +8130,8 @@
       "squad_size": 12,
       "set_a_overlap": 2,
       "set_a_pct": 16.67,
-      "set_c_overlap": 3,
-      "set_c_pct": 25.0,
+      "set_c_overlap": 2,
+      "set_c_pct": 16.67,
       "set_b_topk_overlap": 10,
       "set_b_topk_pct": 90.91,
       "set_b_nosyn_overlap": 10,
@@ -8175,7 +8175,7 @@
         "KL Rahul",
         "Shubman Gill",
         "YBK Jaiswal",
-        "Dhruv Jurel"
+        "D Padikkal"
       ],
       "topk_xi_names": [
         "RA Jadeja",
@@ -8198,16 +8198,16 @@
       "opposition": "Japan",
       "outcome": "WIN",
       "squad_size": 19,
-      "set_a_overlap": 3,
-      "set_a_pct": 20.0,
+      "set_a_overlap": 4,
+      "set_a_pct": 26.67,
       "set_c_overlap": 5,
       "set_c_pct": 33.33,
       "set_b_topk_overlap": 5,
       "set_b_topk_pct": 45.45,
-      "set_b_nosyn_overlap": 6,
-      "set_b_nosyn_pct": 54.55,
-      "set_b_syn_overlap": 6,
-      "set_b_syn_pct": 54.55,
+      "set_b_nosyn_overlap": 5,
+      "set_b_nosyn_pct": 45.45,
+      "set_b_syn_overlap": 5,
+      "set_b_syn_pct": 45.45,
       "actual_xi_names": [
         "AR Patel",
         "Abhishek Sharma",
@@ -8232,7 +8232,7 @@
         "Prince Yadav",
         "B Kumar",
         "Yash Thakur",
-        "Ravi Bishnoi"
+        "Naman Dhir"
       ],
       "syn_milp_xi_names": [
         "Ishan Kishan",
@@ -8245,7 +8245,7 @@
         "Prince Yadav",
         "B Kumar",
         "Yash Thakur",
-        "Ravi Bishnoi"
+        "Naman Dhir"
       ],
       "topk_xi_names": [
         "Ishan Kishan",
@@ -8268,10 +8268,10 @@
       "opposition": "West Indies",
       "outcome": "WIN",
       "squad_size": 14,
-      "set_a_overlap": 4,
-      "set_a_pct": 28.57,
-      "set_c_overlap": 4,
-      "set_c_pct": 28.57,
+      "set_a_overlap": 3,
+      "set_a_pct": 21.43,
+      "set_c_overlap": 5,
+      "set_c_pct": 35.71,
       "set_b_topk_overlap": 8,
       "set_b_topk_pct": 72.73,
       "set_b_nosyn_overlap": 8,
@@ -8301,7 +8301,7 @@
         "RD Gaikwad",
         "Auqib Nabi",
         "Naman Dhir",
-        "Kuldeep Yadav",
+        "Nithish Kumar Reddy",
         "KL Rahul"
       ],
       "syn_milp_xi_names": [
@@ -8314,7 +8314,7 @@
         "RD Gaikwad",
         "Auqib Nabi",
         "Naman Dhir",
-        "Kuldeep Yadav",
+        "Nithish Kumar Reddy",
         "KL Rahul"
       ],
       "topk_xi_names": [
@@ -8338,10 +8338,10 @@
       "opposition": "West Indies",
       "outcome": "WIN",
       "squad_size": 14,
-      "set_a_overlap": 4,
-      "set_a_pct": 28.57,
-      "set_c_overlap": 5,
-      "set_c_pct": 35.71,
+      "set_a_overlap": 6,
+      "set_a_pct": 42.86,
+      "set_c_overlap": 6,
+      "set_c_pct": 42.86,
       "set_b_topk_overlap": 9,
       "set_b_topk_pct": 81.82,
       "set_b_nosyn_overlap": 8,
@@ -8371,8 +8371,8 @@
         "KL Rahul",
         "Mohammed Siraj",
         "Gurnoor Brar",
-        "Kuldeep Yadav",
-        "Nithish Kumar Reddy"
+        "Nithish Kumar Reddy",
+        "RD Gaikwad"
       ],
       "syn_milp_xi_names": [
         "RG Sharma",
@@ -8383,9 +8383,9 @@
         "Shubman Gill",
         "KL Rahul",
         "Mohammed Siraj",
-        "Gurnoor Brar",
         "Kuldeep Yadav",
-        "Nithish Kumar Reddy"
+        "Nithish Kumar Reddy",
+        "Naman Dhir"
       ],
       "topk_xi_names": [
         "RG Sharma",
@@ -8408,10 +8408,10 @@
       "opposition": "Sri Lanka",
       "outcome": "WIN",
       "squad_size": 19,
-      "set_a_overlap": 3,
-      "set_a_pct": 20.0,
-      "set_c_overlap": 3,
-      "set_c_pct": 20.0,
+      "set_a_overlap": 1,
+      "set_a_pct": 6.67,
+      "set_c_overlap": 2,
+      "set_c_pct": 13.33,
       "set_b_topk_overlap": 6,
       "set_b_topk_pct": 54.55,
       "set_b_nosyn_overlap": 6,
@@ -8442,7 +8442,7 @@
         "Nithish Kumar Reddy",
         "SS Iyer",
         "Abhishek Sharma",
-        "Kuldeep Yadav"
+        "Naman Dhir"
       ],
       "syn_milp_xi_names": [
         "V Suryavanshi",
@@ -8455,7 +8455,7 @@
         "Nithish Kumar Reddy",
         "SS Iyer",
         "Abhishek Sharma",
-        "Kuldeep Yadav"
+        "Naman Dhir"
       ],
       "topk_xi_names": [
         "V Suryavanshi",
@@ -8478,16 +8478,16 @@
       "opposition": "West Indies",
       "outcome": "LOSS",
       "squad_size": 14,
-      "set_a_overlap": 4,
-      "set_a_pct": 28.57,
+      "set_a_overlap": 5,
+      "set_a_pct": 35.71,
       "set_c_overlap": 5,
       "set_c_pct": 35.71,
       "set_b_topk_overlap": 8,
       "set_b_topk_pct": 72.73,
       "set_b_nosyn_overlap": 8,
       "set_b_nosyn_pct": 72.73,
-      "set_b_syn_overlap": 8,
-      "set_b_syn_pct": 72.73,
+      "set_b_syn_overlap": 9,
+      "set_b_syn_pct": 81.82,
       "actual_xi_names": [
         "A Kamboj",
         "Gurnoor Brar",
@@ -8510,9 +8510,9 @@
         "Shubman Gill",
         "Gurnoor Brar",
         "M Prasidh Krishna",
-        "Kuldeep Yadav",
         "KL Rahul",
-        "Nithish Kumar Reddy"
+        "Nithish Kumar Reddy",
+        "RD Gaikwad"
       ],
       "syn_milp_xi_names": [
         "RA Jadeja",
@@ -8522,10 +8522,10 @@
         "Auqib Nabi",
         "Shubman Gill",
         "Gurnoor Brar",
-        "M Prasidh Krishna",
         "Kuldeep Yadav",
         "KL Rahul",
-        "Nithish Kumar Reddy"
+        "Nithish Kumar Reddy",
+        "RD Gaikwad"
       ],
       "topk_xi_names": [
         "RA Jadeja",
@@ -8582,7 +8582,7 @@
         "JJ Bumrah",
         "Ishan Kishan",
         "Washington Sundar",
-        "SV Samson"
+        "Tilak Varma"
       ],
       "syn_milp_xi_names": [
         "AR Patel",
@@ -8626,8 +8626,8 @@
       "set_b_topk_pct": 54.55,
       "set_b_nosyn_overlap": 6,
       "set_b_nosyn_pct": 54.55,
-      "set_b_syn_overlap": 6,
-      "set_b_syn_pct": 54.55,
+      "set_b_syn_overlap": 7,
+      "set_b_syn_pct": 63.64,
       "actual_xi_names": [
         "AR Patel",
         "Abhishek Sharma",
@@ -8651,8 +8651,8 @@
         "Prince Yadav",
         "Washington Sundar",
         "JJ Bumrah",
-        "S Dube",
-        "Ishan Kishan"
+        "Ishan Kishan",
+        "Tilak Varma"
       ],
       "syn_milp_xi_names": [
         "Abhishek Sharma",
@@ -8663,9 +8663,9 @@
         "B Kumar",
         "Prince Yadav",
         "Washington Sundar",
-        "JJ Bumrah",
         "S Dube",
-        "Ishan Kishan"
+        "Ishan Kishan",
+        "Tilak Varma"
       ],
       "topk_xi_names": [
         "Abhishek Sharma",
@@ -8694,8 +8694,8 @@
       "set_c_pct": 33.33,
       "set_b_topk_overlap": 6,
       "set_b_topk_pct": 54.55,
-      "set_b_nosyn_overlap": 6,
-      "set_b_nosyn_pct": 54.55,
+      "set_b_nosyn_overlap": 7,
+      "set_b_nosyn_pct": 63.64,
       "set_b_syn_overlap": 6,
       "set_b_syn_pct": 54.55,
       "actual_xi_names": [
@@ -8722,7 +8722,7 @@
         "Washington Sundar",
         "SV Samson",
         "MP Yadav",
-        "JJ Bumrah"
+        "Naman Dhir"
       ],
       "syn_milp_xi_names": [
         "AR Patel",
@@ -8734,8 +8734,8 @@
         "Prince Yadav",
         "Washington Sundar",
         "SV Samson",
-        "MP Yadav",
-        "JJ Bumrah"
+        "JJ Bumrah",
+        "Naman Dhir"
       ],
       "topk_xi_names": [
         "AR Patel",
@@ -8760,8 +8760,8 @@
       "squad_size": 19,
       "set_a_overlap": 4,
       "set_a_pct": 26.67,
-      "set_c_overlap": 4,
-      "set_c_pct": 26.67,
+      "set_c_overlap": 5,
+      "set_c_pct": 33.33,
       "set_b_topk_overlap": 7,
       "set_b_topk_pct": 63.64,
       "set_b_nosyn_overlap": 7,
@@ -8792,7 +8792,7 @@
         "SS Iyer",
         "Washington Sundar",
         "JJ Bumrah",
-        "Arshdeep Singh"
+        "Naman Dhir"
       ],
       "syn_milp_xi_names": [
         "AR Patel",
@@ -8805,7 +8805,7 @@
         "SS Iyer",
         "Washington Sundar",
         "JJ Bumrah",
-        "Arshdeep Singh"
+        "Naman Dhir"
       ],
       "topk_xi_names": [
         "AR Patel",
@@ -8834,10 +8834,10 @@
       "set_c_pct": 33.33,
       "set_b_topk_overlap": 7,
       "set_b_topk_pct": 63.64,
-      "set_b_nosyn_overlap": 7,
-      "set_b_nosyn_pct": 63.64,
-      "set_b_syn_overlap": 7,
-      "set_b_syn_pct": 63.64,
+      "set_b_nosyn_overlap": 9,
+      "set_b_nosyn_pct": 81.82,
+      "set_b_syn_overlap": 9,
+      "set_b_syn_pct": 81.82,
       "actual_xi_names": [
         "AR Patel",
         "Abhishek Sharma",
@@ -8861,8 +8861,8 @@
         "SV Samson",
         "B Kumar",
         "Prince Yadav",
-        "Washington Sundar",
-        "JJ Bumrah"
+        "Naman Dhir",
+        "SS Iyer"
       ],
       "syn_milp_xi_names": [
         "Ishan Kishan",
@@ -8874,8 +8874,8 @@
         "SV Samson",
         "B Kumar",
         "Prince Yadav",
-        "Washington Sundar",
-        "JJ Bumrah"
+        "Naman Dhir",
+        "SS Iyer"
       ],
       "topk_xi_names": [
         "Ishan Kishan",
@@ -8898,16 +8898,16 @@
       "opposition": "West Indies",
       "outcome": "OTHER",
       "squad_size": 19,
-      "set_a_overlap": 3,
-      "set_a_pct": 20.0,
+      "set_a_overlap": 4,
+      "set_a_pct": 26.67,
       "set_c_overlap": 5,
       "set_c_pct": 33.33,
       "set_b_topk_overlap": 7,
       "set_b_topk_pct": 63.64,
-      "set_b_nosyn_overlap": 7,
-      "set_b_nosyn_pct": 63.64,
-      "set_b_syn_overlap": 7,
-      "set_b_syn_pct": 63.64,
+      "set_b_nosyn_overlap": 8,
+      "set_b_nosyn_pct": 72.73,
+      "set_b_syn_overlap": 8,
+      "set_b_syn_pct": 72.73,
       "actual_xi_names": [
         "AR Patel",
         "Abhishek Sharma",
@@ -8929,10 +8929,10 @@
         "AR Patel",
         "V Suryavanshi",
         "B Kumar",
-        "Washington Sundar",
         "JJ Bumrah",
         "Arshdeep Singh",
-        "Prince Yadav"
+        "SS Iyer",
+        "Naman Dhir"
       ],
       "syn_milp_xi_names": [
         "SV Samson",
@@ -8942,10 +8942,10 @@
         "AR Patel",
         "V Suryavanshi",
         "B Kumar",
-        "Washington Sundar",
         "JJ Bumrah",
         "Arshdeep Singh",
-        "Prince Yadav"
+        "SS Iyer",
+        "Naman Dhir"
       ],
       "topk_xi_names": [
         "SV Samson",
@@ -8968,16 +8968,16 @@
       "opposition": "New Zealand",
       "outcome": "WIN",
       "squad_size": 19,
-      "set_a_overlap": 3,
-      "set_a_pct": 20.0,
-      "set_c_overlap": 3,
-      "set_c_pct": 20.0,
+      "set_a_overlap": 4,
+      "set_a_pct": 26.67,
+      "set_c_overlap": 4,
+      "set_c_pct": 26.67,
       "set_b_topk_overlap": 7,
       "set_b_topk_pct": 63.64,
-      "set_b_nosyn_overlap": 8,
-      "set_b_nosyn_pct": 72.73,
-      "set_b_syn_overlap": 8,
-      "set_b_syn_pct": 72.73,
+      "set_b_nosyn_overlap": 7,
+      "set_b_nosyn_pct": 63.64,
+      "set_b_syn_overlap": 7,
+      "set_b_syn_pct": 63.64,
       "actual_xi_names": [
         "AR Patel",
         "Abhishek Sharma",
@@ -9000,9 +9000,9 @@
         "V Suryavanshi",
         "JJ Bumrah",
         "Washington Sundar",
-        "AR Patel",
+        "Kuldeep Yadav",
         "MP Yadav",
-        "Arshdeep Singh"
+        "Tilak Varma"
       ],
       "syn_milp_xi_names": [
         "Ishan Kishan",
@@ -9013,9 +9013,9 @@
         "V Suryavanshi",
         "JJ Bumrah",
         "Washington Sundar",
-        "AR Patel",
-        "MP Yadav",
-        "Arshdeep Singh"
+        "Kuldeep Yadav",
+        "Arshdeep Singh",
+        "Tilak Varma"
       ],
       "topk_xi_names": [
         "Ishan Kishan",
@@ -9038,16 +9038,16 @@
       "opposition": "New Zealand",
       "outcome": "WIN",
       "squad_size": 19,
-      "set_a_overlap": 5,
-      "set_a_pct": 33.33,
-      "set_c_overlap": 6,
-      "set_c_pct": 40.0,
+      "set_a_overlap": 2,
+      "set_a_pct": 13.33,
+      "set_c_overlap": 4,
+      "set_c_pct": 26.67,
       "set_b_topk_overlap": 8,
       "set_b_topk_pct": 72.73,
-      "set_b_nosyn_overlap": 7,
-      "set_b_nosyn_pct": 63.64,
-      "set_b_syn_overlap": 7,
-      "set_b_syn_pct": 63.64,
+      "set_b_nosyn_overlap": 9,
+      "set_b_nosyn_pct": 81.82,
+      "set_b_syn_overlap": 9,
+      "set_b_syn_pct": 81.82,
       "actual_xi_names": [
         "AR Patel",
         "Abhishek Sharma",
@@ -9069,10 +9069,10 @@
         "Nithish Kumar Reddy",
         "Washington Sundar",
         "JJ Bumrah",
-        "Ishan Kishan",
         "SS Iyer",
         "Arshdeep Singh",
-        "MP Yadav"
+        "B Kumar",
+        "Tilak Varma"
       ],
       "syn_milp_xi_names": [
         "SV Samson",
@@ -9082,10 +9082,10 @@
         "Nithish Kumar Reddy",
         "Washington Sundar",
         "JJ Bumrah",
-        "Ishan Kishan",
         "SS Iyer",
         "Arshdeep Singh",
-        "MP Yadav"
+        "B Kumar",
+        "Tilak Varma"
       ],
       "topk_xi_names": [
         "SV Samson",

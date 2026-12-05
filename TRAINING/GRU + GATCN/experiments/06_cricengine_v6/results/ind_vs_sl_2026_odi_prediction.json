@@ -1,0 +1,2453 @@
+{
+  "as_of_date": "2026-12-05",
+  "format": "ODI",
+  "opponent_reference": "Sri Lanka XI from 2026-10-22 (ODI match 1550715)",
+  "opponent_xi": [
+    "WIA Fernando",
+    "PHKD Mendis",
+    "BKG Mendis",
+    "P Rathnayake",
+    "MD Shanaka",
+    "J Liyanage",
+    "SSD Arachchige",
+    "DN Wellalage",
+    "E Malinga",
+    "AM Fernando",
+    "D Madushanka"
+  ],
+  "own_15_squad": {
+    "success": true,
+    "role_tally": {
+      "BATTER": 5,
+      "WICKETKEEPER": 2,
+      "ALLROUNDER": 3,
+      "BOWLER": 5,
+      "PACE": 6,
+      "SPIN": 2
+    },
+    "official_overlap": 7,
+    "graph_edges": 902,
+    "selected": [
+      {
+        "player_id": "fe93fd9d",
+        "canonical_name": "RA Jadeja",
+        "tactical_role": "ALLROUNDER",
+        "bowling_class": "SPIN",
+        "pred_runs": 17.4,
+        "runs_std": 0.89,
+        "pi90_low": 0.0,
+        "pi90_high": 47.1,
+        "pred_wkts": 0.76,
+        "wkts_std": 0.099,
+        "model_rating": 95.0,
+        "in_official_squad": true,
+        "top_h2h_attn": [
+          {
+            "source_name": "E Malinga",
+            "source_team": "Sri Lanka",
+            "attention": 0.119,
+            "h2h_balls": 1,
+            "h2h_runs": 1,
+            "h2h_wkts": 0
+          },
+          {
+            "source_name": "D Madushanka",
+            "source_team": "Sri Lanka",
+            "attention": 0.0964,
+            "h2h_balls": 4,
+            "h2h_runs": 4,
+            "h2h_wkts": 1
+          }
+        ]
+      },
+      {
+        "player_id": "740742ef",
+        "canonical_name": "RG Sharma",
+        "tactical_role": "BATTER",
+        "bowling_class": "NONE",
+        "pred_runs": 34.4,
+        "runs_std": 0.65,
+        "pi90_low": 4.7,
+        "pi90_high": 64.2,
+        "pred_wkts": -0.01,
+        "wkts_std": 0.013,
+        "model_rating": 94.5,
+        "in_official_squad": true,
+        "top_h2h_attn": [
+          {
+            "source_name": "AM Fernando",
+            "source_team": "Sri Lanka",
+            "attention": 0.1892,
+            "h2h_balls": 33,
+            "h2h_runs": 64,
+            "h2h_wkts": 0
+          },
+          {
+            "source_name": "E Malinga",
+            "source_team": "Sri Lanka",
+            "attention": 0.1548,
+            "h2h_balls": 3,
+            "h2h_runs": 2,
+            "h2h_wkts": 1
+          }
+        ]
+      },
+      {
+        "player_id": "ba607b88",
+        "canonical_name": "V Kohli",
+        "tactical_role": "BATTER",
+        "bowling_class": "NONE",
+        "pred_runs": 31.5,
+        "runs_std": 1.41,
+        "pi90_low": 1.8,
+        "pi90_high": 61.3,
+        "pred_wkts": -0.03,
+        "wkts_std": 0.011,
+        "model_rating": 87.6,
+        "in_official_squad": true,
+        "top_h2h_attn": [
+          {
+            "source_name": "E Malinga",
+            "source_team": "Sri Lanka",
+            "attention": 0.1937,
+            "h2h_balls": 10,
+            "h2h_runs": 20,
+            "h2h_wkts": 0
+          },
+          {
+            "source_name": "AM Fernando",
+            "source_team": "Sri Lanka",
+            "attention": 0.1479,
+            "h2h_balls": 15,
+            "h2h_runs": 18,
+            "h2h_wkts": 0
+          }
+        ]
+      },
+      {
+        "player_id": "2e171977",
+        "canonical_name": "AR Patel",
+        "tactical_role": "ALLROUNDER",
+        "bowling_class": "SPIN",
+        "pred_runs": 16.5,
+        "runs_std": 1.56,
+        "pi90_low": 0.0,
+        "pi90_high": 46.3,
+        "pred_wkts": 0.66,
+        "wkts_std": 0.074,
+        "model_rating": 86.0,
+        "in_official_squad": false,
+        "top_h2h_attn": [
+          {
+            "source_name": "E Malinga",
+            "source_team": "Sri Lanka",
+            "attention": 0.0975,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          },
+          {
+            "source_name": "D Madushanka",
+            "source_team": "Sri Lanka",
+            "attention": 0.0933,
+            "h2h_balls": 15,
+            "h2h_runs": 27,
+            "h2h_wkts": 0
+          }
+        ]
+      },
+      {
+        "player_id": "8cf9814c",
+        "canonical_name": "Mohammed Shami",
+        "tactical_role": "PACE_BOWLER",
+        "bowling_class": "PACE",
+        "pred_runs": 3.7,
+        "runs_std": 0.96,
+        "pi90_low": 0.0,
+        "pi90_high": 33.4,
+        "pred_wkts": 1.31,
+        "wkts_std": 0.018,
+        "model_rating": 85.3,
+        "in_official_squad": false,
+        "top_h2h_attn": [
+          {
+            "source_name": "E Malinga",
+            "source_team": "Sri Lanka",
+            "attention": 0.1279,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          },
+          {
+            "source_name": "AM Fernando",
+            "source_team": "Sri Lanka",
+            "attention": 0.1057,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          }
+        ]
+      },
+      {
+        "player_id": "fcc21ace",
+        "canonical_name": "A Kamboj",
+        "tactical_role": "PACE_BOWLER",
+        "bowling_class": "PACE",
+        "pred_runs": 4.9,
+        "runs_std": 0.56,
+        "pi90_low": 0.0,
+        "pi90_high": 34.6,
+        "pred_wkts": 1.22,
+        "wkts_std": 0.054,
+        "model_rating": 84.8,
+        "in_official_squad": false,
+        "top_h2h_attn": [
+          {
+            "source_name": "D Madushanka",
+            "source_team": "Sri Lanka",
+            "attention": 0.1072,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          },
+          {
+            "source_name": "DN Wellalage",
+            "source_team": "Sri Lanka",
+            "attention": 0.1069,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          }
+        ]
+      },
+      {
+        "player_id": "77b1aa15",
+        "canonical_name": "Harshit Rana",
+        "tactical_role": "PACE_BOWLER",
+        "bowling_class": "PACE",
+        "pred_runs": 9.6,
+        "runs_std": 1.09,
+        "pi90_low": 0.0,
+        "pi90_high": 39.4,
+        "pred_wkts": 0.97,
+        "wkts_std": 0.065,
+        "model_rating": 84.0,
+        "in_official_squad": false,
+        "top_h2h_attn": [
+          {
+            "source_name": "AM Fernando",
+            "source_team": "Sri Lanka",
+            "attention": 0.0958,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          },
+          {
+            "source_name": "D Madushanka",
+            "source_team": "Sri Lanka",
+            "attention": 0.0949,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          }
+        ]
+      },
+      {
+        "player_id": "80b2fb19",
+        "canonical_name": "Prince Yadav",
+        "tactical_role": "PACE_BOWLER",
+        "bowling_class": "PACE",
+        "pred_runs": 2.6,
+        "runs_std": 0.49,
+        "pi90_low": 0.0,
+        "pi90_high": 32.4,
+        "pred_wkts": 1.31,
+        "wkts_std": 0.028,
+        "model_rating": 83.6,
+        "in_official_squad": false,
+        "top_h2h_attn": [
+          {
+            "source_name": "E Malinga",
+            "source_team": "Sri Lanka",
+            "attention": 0.1177,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          },
+          {
+            "source_name": "D Madushanka",
+            "source_team": "Sri Lanka",
+            "attention": 0.1047,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          }
+        ]
+      },
+      {
+        "player_id": "462411b3",
+        "canonical_name": "JJ Bumrah",
+        "tactical_role": "PACE_BOWLER",
+        "bowling_class": "PACE",
+        "pred_runs": 2.8,
+        "runs_std": 1.03,
+        "pi90_low": 0.0,
+        "pi90_high": 32.6,
+        "pred_wkts": 1.29,
+        "wkts_std": 0.077,
+        "model_rating": 81.6,
+        "in_official_squad": true,
+        "top_h2h_attn": [
+          {
+            "source_name": "E Malinga",
+            "source_team": "Sri Lanka",
+            "attention": 0.1061,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          },
+          {
+            "source_name": "D Madushanka",
+            "source_team": "Sri Lanka",
+            "attention": 0.0974,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          }
+        ]
+      },
+      {
+        "player_id": "1abb78f8",
+        "canonical_name": "SN Thakur",
+        "tactical_role": "ALLROUNDER",
+        "bowling_class": "PACE",
+        "pred_runs": 6.7,
+        "runs_std": 0.89,
+        "pi90_low": 0.0,
+        "pi90_high": 36.5,
+        "pred_wkts": 1.06,
+        "wkts_std": 0.018,
+        "model_rating": 81.3,
+        "in_official_squad": false,
+        "top_h2h_attn": [
+          {
+            "source_name": "E Malinga",
+            "source_team": "Sri Lanka",
+            "attention": 0.1211,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          },
+          {
+            "source_name": "D Madushanka",
+            "source_team": "Sri Lanka",
+            "attention": 0.1059,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          }
+        ]
+      },
+      {
+        "player_id": "b17e2f24",
+        "canonical_name": "KL Rahul",
+        "tactical_role": "WICKETKEEPER",
+        "bowling_class": "NONE",
+        "pred_runs": 27.9,
+        "runs_std": 1.27,
+        "pi90_low": 0.0,
+        "pi90_high": 57.6,
+        "pred_wkts": -0.04,
+        "wkts_std": 0.003,
+        "model_rating": 80.5,
+        "in_official_squad": true,
+        "top_h2h_attn": [
+          {
+            "source_name": "E Malinga",
+            "source_team": "Sri Lanka",
+            "attention": 0.1817,
+            "h2h_balls": 8,
+            "h2h_runs": 10,
+            "h2h_wkts": 0
+          },
+          {
+            "source_name": "D Madushanka",
+            "source_team": "Sri Lanka",
+            "attention": 0.1394,
+            "h2h_balls": 10,
+            "h2h_runs": 5,
+            "h2h_wkts": 0
+          }
+        ]
+      },
+      {
+        "player_id": "b4b99816",
+        "canonical_name": "Shubman Gill",
+        "tactical_role": "BATTER",
+        "bowling_class": "NONE",
+        "pred_runs": 28.7,
+        "runs_std": 1.33,
+        "pi90_low": 0.0,
+        "pi90_high": 58.5,
+        "pred_wkts": -0.01,
+        "wkts_std": 0.012,
+        "model_rating": 78.8,
+        "in_official_squad": true,
+        "top_h2h_attn": [
+          {
+            "source_name": "E Malinga",
+            "source_team": "Sri Lanka",
+            "attention": 0.1927,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          },
+          {
+            "source_name": "D Madushanka",
+            "source_team": "Sri Lanka",
+            "attention": 0.1616,
+            "h2h_balls": 51,
+            "h2h_runs": 85,
+            "h2h_wkts": 2
+          }
+        ]
+      },
+      {
+        "player_id": "919a3be2",
+        "canonical_name": "RR Pant",
+        "tactical_role": "WICKETKEEPER",
+        "bowling_class": "NONE",
+        "pred_runs": 25.8,
+        "runs_std": 0.94,
+        "pi90_low": 0.0,
+        "pi90_high": 55.6,
+        "pred_wkts": -0.03,
+        "wkts_std": 0.01,
+        "model_rating": 75.4,
+        "in_official_squad": false,
+        "top_h2h_attn": [
+          {
+            "source_name": "E Malinga",
+            "source_team": "Sri Lanka",
+            "attention": 0.1525,
+            "h2h_balls": 16,
+            "h2h_runs": 18,
+            "h2h_wkts": 1
+          },
+          {
+            "source_name": "AM Fernando",
+            "source_team": "Sri Lanka",
+            "attention": 0.1286,
+            "h2h_balls": 40,
+            "h2h_runs": 25,
+            "h2h_wkts": 0
+          }
+        ]
+      },
+      {
+        "player_id": "85ec8e33",
+        "canonical_name": "SS Iyer",
+        "tactical_role": "BATTER",
+        "bowling_class": "NONE",
+        "pred_runs": 26.6,
+        "runs_std": 1.66,
+        "pi90_low": 0.0,
+        "pi90_high": 56.3,
+        "pred_wkts": 0.01,
+        "wkts_std": 0.012,
+        "model_rating": 74.7,
+        "in_official_squad": true,
+        "top_h2h_attn": [
+          {
+            "source_name": "E Malinga",
+            "source_team": "Sri Lanka",
+            "attention": 0.1302,
+            "h2h_balls": 17,
+            "h2h_runs": 43,
+            "h2h_wkts": 1
+          },
+          {
+            "source_name": "D Madushanka",
+            "source_team": "Sri Lanka",
+            "attention": 0.0992,
+            "h2h_balls": 16,
+            "h2h_runs": 27,
+            "h2h_wkts": 1
+          }
+        ]
+      },
+      {
+        "player_id": "fffa744b",
+        "canonical_name": "Naman Dhir",
+        "tactical_role": "BATTER",
+        "bowling_class": "NONE",
+        "pred_runs": 16.1,
+        "runs_std": 0.38,
+        "pi90_low": 0.0,
+        "pi90_high": 45.8,
+        "pred_wkts": 0.32,
+        "wkts_std": 0.05,
+        "model_rating": 67.8,
+        "in_official_squad": false,
+        "top_h2h_attn": [
+          {
+            "source_name": "P Rathnayake",
+            "source_team": "Sri Lanka",
+            "attention": 0.1013,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          },
+          {
+            "source_name": "AM Fernando",
+            "source_team": "Sri Lanka",
+            "attention": 0.0923,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          }
+        ]
+      }
+    ],
+    "top_ranked_pool": [
+      {
+        "player_id": "fe93fd9d",
+        "canonical_name": "RA Jadeja",
+        "tactical_role": "ALLROUNDER",
+        "bowling_class": "SPIN",
+        "pred_runs": 17.4,
+        "runs_std": 0.89,
+        "pi90_low": 0.0,
+        "pi90_high": 47.1,
+        "pred_wkts": 0.76,
+        "wkts_std": 0.099,
+        "model_rating": 95.0,
+        "in_official_squad": true,
+        "top_h2h_attn": [
+          {
+            "source_name": "E Malinga",
+            "source_team": "Sri Lanka",
+            "attention": 0.119,
+            "h2h_balls": 1,
+            "h2h_runs": 1,
+            "h2h_wkts": 0
+          },
+          {
+            "source_name": "D Madushanka",
+            "source_team": "Sri Lanka",
+            "attention": 0.0964,
+            "h2h_balls": 4,
+            "h2h_runs": 4,
+            "h2h_wkts": 1
+          }
+        ]
+      },
+      {
+        "player_id": "740742ef",
+        "canonical_name": "RG Sharma",
+        "tactical_role": "BATTER",
+        "bowling_class": "NONE",
+        "pred_runs": 34.4,
+        "runs_std": 0.65,
+        "pi90_low": 4.7,
+        "pi90_high": 64.2,
+        "pred_wkts": -0.01,
+        "wkts_std": 0.013,
+        "model_rating": 94.5,
+        "in_official_squad": true,
+        "top_h2h_attn": [
+          {
+            "source_name": "AM Fernando",
+            "source_team": "Sri Lanka",
+            "attention": 0.1892,
+            "h2h_balls": 33,
+            "h2h_runs": 64,
+            "h2h_wkts": 0
+          },
+          {
+            "source_name": "E Malinga",
+            "source_team": "Sri Lanka",
+            "attention": 0.1548,
+            "h2h_balls": 3,
+            "h2h_runs": 2,
+            "h2h_wkts": 1
+          }
+        ]
+      },
+      {
+        "player_id": "ba607b88",
+        "canonical_name": "V Kohli",
+        "tactical_role": "BATTER",
+        "bowling_class": "NONE",
+        "pred_runs": 31.5,
+        "runs_std": 1.41,
+        "pi90_low": 1.8,
+        "pi90_high": 61.3,
+        "pred_wkts": -0.03,
+        "wkts_std": 0.011,
+        "model_rating": 87.6,
+        "in_official_squad": true,
+        "top_h2h_attn": [
+          {
+            "source_name": "E Malinga",
+            "source_team": "Sri Lanka",
+            "attention": 0.1937,
+            "h2h_balls": 10,
+            "h2h_runs": 20,
+            "h2h_wkts": 0
+          },
+          {
+            "source_name": "AM Fernando",
+            "source_team": "Sri Lanka",
+            "attention": 0.1479,
+            "h2h_balls": 15,
+            "h2h_runs": 18,
+            "h2h_wkts": 0
+          }
+        ]
+      },
+      {
+        "player_id": "2e171977",
+        "canonical_name": "AR Patel",
+        "tactical_role": "ALLROUNDER",
+        "bowling_class": "SPIN",
+        "pred_runs": 16.5,
+        "runs_std": 1.56,
+        "pi90_low": 0.0,
+        "pi90_high": 46.3,
+        "pred_wkts": 0.66,
+        "wkts_std": 0.074,
+        "model_rating": 86.0,
+        "in_official_squad": false,
+        "top_h2h_attn": [
+          {
+            "source_name": "E Malinga",
+            "source_team": "Sri Lanka",
+            "attention": 0.0975,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          },
+          {
+            "source_name": "D Madushanka",
+            "source_team": "Sri Lanka",
+            "attention": 0.0933,
+            "h2h_balls": 15,
+            "h2h_runs": 27,
+            "h2h_wkts": 0
+          }
+        ]
+      },
+      {
+        "player_id": "8cf9814c",
+        "canonical_name": "Mohammed Shami",
+        "tactical_role": "PACE_BOWLER",
+        "bowling_class": "PACE",
+        "pred_runs": 3.7,
+        "runs_std": 0.96,
+        "pi90_low": 0.0,
+        "pi90_high": 33.4,
+        "pred_wkts": 1.31,
+        "wkts_std": 0.018,
+        "model_rating": 85.3,
+        "in_official_squad": false,
+        "top_h2h_attn": [
+          {
+            "source_name": "E Malinga",
+            "source_team": "Sri Lanka",
+            "attention": 0.1279,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          },
+          {
+            "source_name": "AM Fernando",
+            "source_team": "Sri Lanka",
+            "attention": 0.1057,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          }
+        ]
+      },
+      {
+        "player_id": "fcc21ace",
+        "canonical_name": "A Kamboj",
+        "tactical_role": "PACE_BOWLER",
+        "bowling_class": "PACE",
+        "pred_runs": 4.9,
+        "runs_std": 0.56,
+        "pi90_low": 0.0,
+        "pi90_high": 34.6,
+        "pred_wkts": 1.22,
+        "wkts_std": 0.054,
+        "model_rating": 84.8,
+        "in_official_squad": false,
+        "top_h2h_attn": [
+          {
+            "source_name": "D Madushanka",
+            "source_team": "Sri Lanka",
+            "attention": 0.1072,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          },
+          {
+            "source_name": "DN Wellalage",
+            "source_team": "Sri Lanka",
+            "attention": 0.1069,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          }
+        ]
+      },
+      {
+        "player_id": "77b1aa15",
+        "canonical_name": "Harshit Rana",
+        "tactical_role": "PACE_BOWLER",
+        "bowling_class": "PACE",
+        "pred_runs": 9.6,
+        "runs_std": 1.09,
+        "pi90_low": 0.0,
+        "pi90_high": 39.4,
+        "pred_wkts": 0.97,
+        "wkts_std": 0.065,
+        "model_rating": 84.0,
+        "in_official_squad": false,
+        "top_h2h_attn": [
+          {
+            "source_name": "AM Fernando",
+            "source_team": "Sri Lanka",
+            "attention": 0.0958,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          },
+          {
+            "source_name": "D Madushanka",
+            "source_team": "Sri Lanka",
+            "attention": 0.0949,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          }
+        ]
+      },
+      {
+        "player_id": "80b2fb19",
+        "canonical_name": "Prince Yadav",
+        "tactical_role": "PACE_BOWLER",
+        "bowling_class": "PACE",
+        "pred_runs": 2.6,
+        "runs_std": 0.49,
+        "pi90_low": 0.0,
+        "pi90_high": 32.4,
+        "pred_wkts": 1.31,
+        "wkts_std": 0.028,
+        "model_rating": 83.6,
+        "in_official_squad": false,
+        "top_h2h_attn": [
+          {
+            "source_name": "E Malinga",
+            "source_team": "Sri Lanka",
+            "attention": 0.1177,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          },
+          {
+            "source_name": "D Madushanka",
+            "source_team": "Sri Lanka",
+            "attention": 0.1047,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          }
+        ]
+      },
+      {
+        "player_id": "462411b3",
+        "canonical_name": "JJ Bumrah",
+        "tactical_role": "PACE_BOWLER",
+        "bowling_class": "PACE",
+        "pred_runs": 2.8,
+        "runs_std": 1.03,
+        "pi90_low": 0.0,
+        "pi90_high": 32.6,
+        "pred_wkts": 1.29,
+        "wkts_std": 0.077,
+        "model_rating": 81.6,
+        "in_official_squad": true,
+        "top_h2h_attn": [
+          {
+            "source_name": "E Malinga",
+            "source_team": "Sri Lanka",
+            "attention": 0.1061,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          },
+          {
+            "source_name": "D Madushanka",
+            "source_team": "Sri Lanka",
+            "attention": 0.0974,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          }
+        ]
+      },
+      {
+        "player_id": "1abb78f8",
+        "canonical_name": "SN Thakur",
+        "tactical_role": "ALLROUNDER",
+        "bowling_class": "PACE",
+        "pred_runs": 6.7,
+        "runs_std": 0.89,
+        "pi90_low": 0.0,
+        "pi90_high": 36.5,
+        "pred_wkts": 1.06,
+        "wkts_std": 0.018,
+        "model_rating": 81.3,
+        "in_official_squad": false,
+        "top_h2h_attn": [
+          {
+            "source_name": "E Malinga",
+            "source_team": "Sri Lanka",
+            "attention": 0.1211,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          },
+          {
+            "source_name": "D Madushanka",
+            "source_team": "Sri Lanka",
+            "attention": 0.1059,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          }
+        ]
+      },
+      {
+        "player_id": "7c3c0337",
+        "canonical_name": "Auqib Nabi",
+        "tactical_role": "PACE_BOWLER",
+        "bowling_class": "PACE",
+        "pred_runs": 4.7,
+        "runs_std": 0.09,
+        "pi90_low": 0.0,
+        "pi90_high": 34.5,
+        "pred_wkts": 1.12,
+        "wkts_std": 0.03,
+        "model_rating": 80.6,
+        "in_official_squad": false,
+        "top_h2h_attn": [
+          {
+            "source_name": "E Malinga",
+            "source_team": "Sri Lanka",
+            "attention": 0.1075,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          },
+          {
+            "source_name": "DN Wellalage",
+            "source_team": "Sri Lanka",
+            "attention": 0.0993,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          }
+        ]
+      },
+      {
+        "player_id": "b17e2f24",
+        "canonical_name": "KL Rahul",
+        "tactical_role": "WICKETKEEPER",
+        "bowling_class": "NONE",
+        "pred_runs": 27.9,
+        "runs_std": 1.27,
+        "pi90_low": 0.0,
+        "pi90_high": 57.6,
+        "pred_wkts": -0.04,
+        "wkts_std": 0.003,
+        "model_rating": 80.5,
+        "in_official_squad": true,
+        "top_h2h_attn": [
+          {
+            "source_name": "E Malinga",
+            "source_team": "Sri Lanka",
+            "attention": 0.1817,
+            "h2h_balls": 8,
+            "h2h_runs": 10,
+            "h2h_wkts": 0
+          },
+          {
+            "source_name": "D Madushanka",
+            "source_team": "Sri Lanka",
+            "attention": 0.1394,
+            "h2h_balls": 10,
+            "h2h_runs": 5,
+            "h2h_wkts": 0
+          }
+        ]
+      },
+      {
+        "player_id": "eef2536f",
+        "canonical_name": "Avesh Khan",
+        "tactical_role": "PACE_BOWLER",
+        "bowling_class": "PACE",
+        "pred_runs": 3.7,
+        "runs_std": 0.82,
+        "pi90_low": 0.0,
+        "pi90_high": 33.5,
+        "pred_wkts": 1.18,
+        "wkts_std": 0.043,
+        "model_rating": 79.0,
+        "in_official_squad": false,
+        "top_h2h_attn": [
+          {
+            "source_name": "E Malinga",
+            "source_team": "Sri Lanka",
+            "attention": 0.0963,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          },
+          {
+            "source_name": "AM Fernando",
+            "source_team": "Sri Lanka",
+            "attention": 0.0941,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          }
+        ]
+      },
+      {
+        "player_id": "b4b99816",
+        "canonical_name": "Shubman Gill",
+        "tactical_role": "BATTER",
+        "bowling_class": "NONE",
+        "pred_runs": 28.7,
+        "runs_std": 1.33,
+        "pi90_low": 0.0,
+        "pi90_high": 58.5,
+        "pred_wkts": -0.01,
+        "wkts_std": 0.012,
+        "model_rating": 78.8,
+        "in_official_squad": true,
+        "top_h2h_attn": [
+          {
+            "source_name": "E Malinga",
+            "source_team": "Sri Lanka",
+            "attention": 0.1927,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          },
+          {
+            "source_name": "D Madushanka",
+            "source_team": "Sri Lanka",
+            "attention": 0.1616,
+            "h2h_balls": 51,
+            "h2h_runs": 85,
+            "h2h_wkts": 2
+          }
+        ]
+      },
+      {
+        "player_id": "dbe50b21",
+        "canonical_name": "HH Pandya",
+        "tactical_role": "ALLROUNDER",
+        "bowling_class": "PACE",
+        "pred_runs": 18.2,
+        "runs_std": 0.78,
+        "pi90_low": 0.0,
+        "pi90_high": 47.9,
+        "pred_wkts": 0.44,
+        "wkts_std": 0.038,
+        "model_rating": 77.9,
+        "in_official_squad": false,
+        "top_h2h_attn": [
+          {
+            "source_name": "AM Fernando",
+            "source_team": "Sri Lanka",
+            "attention": 0.1284,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          },
+          {
+            "source_name": "E Malinga",
+            "source_team": "Sri Lanka",
+            "attention": 0.1202,
+            "h2h_balls": 8,
+            "h2h_runs": 12,
+            "h2h_wkts": 1
+          }
+        ]
+      },
+      {
+        "player_id": "5b7ab5a9",
+        "canonical_name": "CV Varun",
+        "tactical_role": "SPIN_BOWLER",
+        "bowling_class": "SPIN",
+        "pred_runs": 3.8,
+        "runs_std": 0.8,
+        "pi90_low": 0.0,
+        "pi90_high": 33.6,
+        "pred_wkts": 1.13,
+        "wkts_std": 0.059,
+        "model_rating": 77.0,
+        "in_official_squad": false,
+        "top_h2h_attn": [
+          {
+            "source_name": "E Malinga",
+            "source_team": "Sri Lanka",
+            "attention": 0.0955,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          },
+          {
+            "source_name": "AM Fernando",
+            "source_team": "Sri Lanka",
+            "attention": 0.0932,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          }
+        ]
+      },
+      {
+        "player_id": "8d2c70ad",
+        "canonical_name": "Kuldeep Yadav",
+        "tactical_role": "SPIN_BOWLER",
+        "bowling_class": "SPIN",
+        "pred_runs": 4.9,
+        "runs_std": 1.19,
+        "pi90_low": 0.0,
+        "pi90_high": 34.7,
+        "pred_wkts": 1.06,
+        "wkts_std": 0.07,
+        "model_rating": 76.7,
+        "in_official_squad": true,
+        "top_h2h_attn": [
+          {
+            "source_name": "E Malinga",
+            "source_team": "Sri Lanka",
+            "attention": 0.1137,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          },
+          {
+            "source_name": "DN Wellalage",
+            "source_team": "Sri Lanka",
+            "attention": 0.102,
+            "h2h_balls": 49,
+            "h2h_runs": 38,
+            "h2h_wkts": 1
+          }
+        ]
+      },
+      {
+        "player_id": "85e0cf10",
+        "canonical_name": "M Prasidh Krishna",
+        "tactical_role": "PACE_BOWLER",
+        "bowling_class": "PACE",
+        "pred_runs": 3.0,
+        "runs_std": 0.87,
+        "pi90_low": 0.0,
+        "pi90_high": 32.8,
+        "pred_wkts": 1.15,
+        "wkts_std": 0.01,
+        "model_rating": 75.8,
+        "in_official_squad": false,
+        "top_h2h_attn": [
+          {
+            "source_name": "DN Wellalage",
+            "source_team": "Sri Lanka",
+            "attention": 0.1052,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          },
+          {
+            "source_name": "E Malinga",
+            "source_team": "Sri Lanka",
+            "attention": 0.1002,
+            "h2h_balls": 2,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          }
+        ]
+      },
+      {
+        "player_id": "1e66c162",
+        "canonical_name": "JD Unadkat",
+        "tactical_role": "PACE_BOWLER",
+        "bowling_class": "PACE",
+        "pred_runs": 3.1,
+        "runs_std": 0.92,
+        "pi90_low": 0.0,
+        "pi90_high": 32.9,
+        "pred_wkts": 1.14,
+        "wkts_std": 0.008,
+        "model_rating": 75.7,
+        "in_official_squad": false,
+        "top_h2h_attn": [
+          {
+            "source_name": "E Malinga",
+            "source_team": "Sri Lanka",
+            "attention": 0.0967,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          },
+          {
+            "source_name": "AM Fernando",
+            "source_team": "Sri Lanka",
+            "attention": 0.0948,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          }
+        ]
+      },
+      {
+        "player_id": "919a3be2",
+        "canonical_name": "RR Pant",
+        "tactical_role": "WICKETKEEPER",
+        "bowling_class": "NONE",
+        "pred_runs": 25.8,
+        "runs_std": 0.94,
+        "pi90_low": 0.0,
+        "pi90_high": 55.6,
+        "pred_wkts": -0.03,
+        "wkts_std": 0.01,
+        "model_rating": 75.4,
+        "in_official_squad": false,
+        "top_h2h_attn": [
+          {
+            "source_name": "E Malinga",
+            "source_team": "Sri Lanka",
+            "attention": 0.1525,
+            "h2h_balls": 16,
+            "h2h_runs": 18,
+            "h2h_wkts": 1
+          },
+          {
+            "source_name": "AM Fernando",
+            "source_team": "Sri Lanka",
+            "attention": 0.1286,
+            "h2h_balls": 40,
+            "h2h_runs": 25,
+            "h2h_wkts": 0
+          }
+        ]
+      },
+      {
+        "player_id": "85ec8e33",
+        "canonical_name": "SS Iyer",
+        "tactical_role": "BATTER",
+        "bowling_class": "NONE",
+        "pred_runs": 26.6,
+        "runs_std": 1.66,
+        "pi90_low": 0.0,
+        "pi90_high": 56.3,
+        "pred_wkts": 0.01,
+        "wkts_std": 0.012,
+        "model_rating": 74.7,
+        "in_official_squad": true,
+        "top_h2h_attn": [
+          {
+            "source_name": "E Malinga",
+            "source_team": "Sri Lanka",
+            "attention": 0.1302,
+            "h2h_balls": 17,
+            "h2h_runs": 43,
+            "h2h_wkts": 1
+          },
+          {
+            "source_name": "D Madushanka",
+            "source_team": "Sri Lanka",
+            "attention": 0.0992,
+            "h2h_balls": 16,
+            "h2h_runs": 27,
+            "h2h_wkts": 1
+          }
+        ]
+      },
+      {
+        "player_id": "244048f6",
+        "canonical_name": "Arshdeep Singh",
+        "tactical_role": "PACE_BOWLER",
+        "bowling_class": "PACE",
+        "pred_runs": 4.3,
+        "runs_std": 1.04,
+        "pi90_low": 0.0,
+        "pi90_high": 34.1,
+        "pred_wkts": 1.06,
+        "wkts_std": 0.045,
+        "model_rating": 74.4,
+        "in_official_squad": true,
+        "top_h2h_attn": [
+          {
+            "source_name": "E Malinga",
+            "source_team": "Sri Lanka",
+            "attention": 0.1015,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          },
+          {
+            "source_name": "DN Wellalage",
+            "source_team": "Sri Lanka",
+            "attention": 0.1011,
+            "h2h_balls": 17,
+            "h2h_runs": 22,
+            "h2h_wkts": 0
+          }
+        ]
+      },
+      {
+        "player_id": "99258814",
+        "canonical_name": "Gurnoor Brar",
+        "tactical_role": "PACE_BOWLER",
+        "bowling_class": "PACE",
+        "pred_runs": 5.9,
+        "runs_std": 0.83,
+        "pi90_low": 0.0,
+        "pi90_high": 35.7,
+        "pred_wkts": 0.97,
+        "wkts_std": 0.061,
+        "model_rating": 74.1,
+        "in_official_squad": true,
+        "top_h2h_attn": [
+          {
+            "source_name": "E Malinga",
+            "source_team": "Sri Lanka",
+            "attention": 0.1,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          },
+          {
+            "source_name": "D Madushanka",
+            "source_team": "Sri Lanka",
+            "attention": 0.0962,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          }
+        ]
+      },
+      {
+        "player_id": "2f49c897",
+        "canonical_name": "Mohammed Siraj",
+        "tactical_role": "PACE_BOWLER",
+        "bowling_class": "PACE",
+        "pred_runs": 3.1,
+        "runs_std": 1.04,
+        "pi90_low": 0.0,
+        "pi90_high": 32.8,
+        "pred_wkts": 1.11,
+        "wkts_std": 0.016,
+        "model_rating": 73.5,
+        "in_official_squad": true,
+        "top_h2h_attn": [
+          {
+            "source_name": "E Malinga",
+            "source_team": "Sri Lanka",
+            "attention": 0.1029,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          },
+          {
+            "source_name": "DN Wellalage",
+            "source_team": "Sri Lanka",
+            "attention": 0.0995,
+            "h2h_balls": 32,
+            "h2h_runs": 34,
+            "h2h_wkts": 1
+          }
+        ]
+      },
+      {
+        "player_id": "2cffab74",
+        "canonical_name": "Mukesh Kumar",
+        "tactical_role": "PACE_BOWLER",
+        "bowling_class": "PACE",
+        "pred_runs": 0.9,
+        "runs_std": 0.81,
+        "pi90_low": 0.0,
+        "pi90_high": 30.7,
+        "pred_wkts": 1.17,
+        "wkts_std": 0.047,
+        "model_rating": 70.6,
+        "in_official_squad": false,
+        "top_h2h_attn": [
+          {
+            "source_name": "E Malinga",
+            "source_team": "Sri Lanka",
+            "attention": 0.098,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          },
+          {
+            "source_name": "AM Fernando",
+            "source_team": "Sri Lanka",
+            "attention": 0.0964,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          }
+        ]
+      },
+      {
+        "player_id": "04a418e8",
+        "canonical_name": "R Parag",
+        "tactical_role": "ALLROUNDER",
+        "bowling_class": "SPIN",
+        "pred_runs": 18.2,
+        "runs_std": 0.46,
+        "pi90_low": 0.0,
+        "pi90_high": 48.0,
+        "pred_wkts": 0.27,
+        "wkts_std": 0.05,
+        "model_rating": 69.2,
+        "in_official_squad": false,
+        "top_h2h_attn": [
+          {
+            "source_name": "AM Fernando",
+            "source_team": "Sri Lanka",
+            "attention": 0.0936,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          },
+          {
+            "source_name": "E Malinga",
+            "source_team": "Sri Lanka",
+            "attention": 0.093,
+            "h2h_balls": 2,
+            "h2h_runs": 4,
+            "h2h_wkts": 0
+          }
+        ]
+      },
+      {
+        "player_id": "fffa744b",
+        "canonical_name": "Naman Dhir",
+        "tactical_role": "BATTER",
+        "bowling_class": "NONE",
+        "pred_runs": 16.1,
+        "runs_std": 0.38,
+        "pi90_low": 0.0,
+        "pi90_high": 45.8,
+        "pred_wkts": 0.32,
+        "wkts_std": 0.05,
+        "model_rating": 67.8,
+        "in_official_squad": false,
+        "top_h2h_attn": [
+          {
+            "source_name": "P Rathnayake",
+            "source_team": "Sri Lanka",
+            "attention": 0.1013,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          },
+          {
+            "source_name": "AM Fernando",
+            "source_team": "Sri Lanka",
+            "attention": 0.0923,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          }
+        ]
+      },
+      {
+        "player_id": "752f7486",
+        "canonical_name": "Ishan Kishan",
+        "tactical_role": "WICKETKEEPER",
+        "bowling_class": "NONE",
+        "pred_runs": 22.6,
+        "runs_std": 0.99,
+        "pi90_low": 0.0,
+        "pi90_high": 52.3,
+        "pred_wkts": -0.0,
+        "wkts_std": 0.005,
+        "model_rating": 67.4,
+        "in_official_squad": true,
+        "top_h2h_attn": [
+          {
+            "source_name": "E Malinga",
+            "source_team": "Sri Lanka",
+            "attention": 0.1078,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          },
+          {
+            "source_name": "P Rathnayake",
+            "source_team": "Sri Lanka",
+            "attention": 0.0974,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          }
+        ]
+      },
+      {
+        "player_id": "aad0c365",
+        "canonical_name": "Nithish Kumar Reddy",
+        "tactical_role": "ALLROUNDER",
+        "bowling_class": "PACE",
+        "pred_runs": 15.3,
+        "runs_std": 0.47,
+        "pi90_low": 0.0,
+        "pi90_high": 45.0,
+        "pred_wkts": 0.37,
+        "wkts_std": 0.057,
+        "model_rating": 66.6,
+        "in_official_squad": true,
+        "top_h2h_attn": [
+          {
+            "source_name": "P Rathnayake",
+            "source_team": "Sri Lanka",
+            "attention": 0.0971,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          },
+          {
+            "source_name": "E Malinga",
+            "source_team": "Sri Lanka",
+            "attention": 0.0955,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          }
+        ]
+      },
+      {
+        "player_id": "6c19c6e5",
+        "canonical_name": "YBK Jaiswal",
+        "tactical_role": "BATTER",
+        "bowling_class": "NONE",
+        "pred_runs": 22.6,
+        "runs_std": 0.45,
+        "pi90_low": 0.0,
+        "pi90_high": 52.4,
+        "pred_wkts": 0.01,
+        "wkts_std": 0.002,
+        "model_rating": 65.6,
+        "in_official_squad": false,
+        "top_h2h_attn": [
+          {
+            "source_name": "E Malinga",
+            "source_team": "Sri Lanka",
+            "attention": 0.122,
+            "h2h_balls": 9,
+            "h2h_runs": 15,
+            "h2h_wkts": 1
+          },
+          {
+            "source_name": "D Madushanka",
+            "source_team": "Sri Lanka",
+            "attention": 0.1117,
+            "h2h_balls": 3,
+            "h2h_runs": 6,
+            "h2h_wkts": 0
+          }
+        ]
+      }
+    ]
+  },
+  "official_15_scored": [
+    {
+      "player_id": "fe93fd9d",
+      "canonical_name": "RA Jadeja",
+      "tactical_role": "ALLROUNDER",
+      "bowling_class": "SPIN",
+      "pred_runs": 14.7,
+      "runs_std": 0.56,
+      "pi90_low": 0.0,
+      "pi90_high": 44.4,
+      "pred_wkts": 0.99,
+      "wkts_std": 0.096,
+      "model_rating": 95.0,
+      "in_official_squad": true,
+      "top_h2h_attn": [
+        {
+          "source_name": "E Malinga",
+          "source_team": "Sri Lanka",
+          "attention": 0.119,
+          "h2h_balls": 1,
+          "h2h_runs": 1,
+          "h2h_wkts": 0
+        },
+        {
+          "source_name": "D Madushanka",
+          "source_team": "Sri Lanka",
+          "attention": 0.0964,
+          "h2h_balls": 4,
+          "h2h_runs": 4,
+          "h2h_wkts": 1
+        }
+      ]
+    },
+    {
+      "player_id": "740742ef",
+      "canonical_name": "RG Sharma",
+      "tactical_role": "BATTER",
+      "bowling_class": "NONE",
+      "pred_runs": 32.9,
+      "runs_std": 0.33,
+      "pi90_low": 3.2,
+      "pi90_high": 62.7,
+      "pred_wkts": 0.01,
+      "wkts_std": 0.011,
+      "model_rating": 85.6,
+      "in_official_squad": true,
+      "top_h2h_attn": [
+        {
+          "source_name": "AM Fernando",
+          "source_team": "Sri Lanka",
+          "attention": 0.1892,
+          "h2h_balls": 33,
+          "h2h_runs": 64,
+          "h2h_wkts": 0
+        },
+        {
+          "source_name": "E Malinga",
+          "source_team": "Sri Lanka",
+          "attention": 0.1548,
+          "h2h_balls": 3,
+          "h2h_runs": 2,
+          "h2h_wkts": 1
+        }
+      ]
+    },
+    {
+      "player_id": "462411b3",
+      "canonical_name": "JJ Bumrah",
+      "tactical_role": "PACE_BOWLER",
+      "bowling_class": "PACE",
+      "pred_runs": 0.6,
+      "runs_std": 0.62,
+      "pi90_low": 0.0,
+      "pi90_high": 30.3,
+      "pred_wkts": 1.55,
+      "wkts_std": 0.087,
+      "model_rating": 82.2,
+      "in_official_squad": true,
+      "top_h2h_attn": [
+        {
+          "source_name": "E Malinga",
+          "source_team": "Sri Lanka",
+          "attention": 0.1061,
+          "h2h_balls": 0,
+          "h2h_runs": 0,
+          "h2h_wkts": 0
+        },
+        {
+          "source_name": "D Madushanka",
+          "source_team": "Sri Lanka",
+          "attention": 0.0974,
+          "h2h_balls": 0,
+          "h2h_runs": 0,
+          "h2h_wkts": 0
+        }
+      ]
+    },
+    {
+      "player_id": "ba607b88",
+      "canonical_name": "V Kohli",
+      "tactical_role": "BATTER",
+      "bowling_class": "NONE",
+      "pred_runs": 29.8,
+      "runs_std": 0.9,
+      "pi90_low": 0.1,
+      "pi90_high": 59.6,
+      "pred_wkts": -0.02,
+      "wkts_std": 0.009,
+      "model_rating": 76.7,
+      "in_official_squad": true,
+      "top_h2h_attn": [
+        {
+          "source_name": "E Malinga",
+          "source_team": "Sri Lanka",
+          "attention": 0.1937,
+          "h2h_balls": 10,
+          "h2h_runs": 20,
+          "h2h_wkts": 0
+        },
+        {
+          "source_name": "AM Fernando",
+          "source_team": "Sri Lanka",
+          "attention": 0.1479,
+          "h2h_balls": 15,
+          "h2h_runs": 18,
+          "h2h_wkts": 0
+        }
+      ]
+    },
+    {
+      "player_id": "8d2c70ad",
+      "canonical_name": "Kuldeep Yadav",
+      "tactical_role": "SPIN_BOWLER",
+      "bowling_class": "SPIN",
+      "pred_runs": 2.6,
+      "runs_std": 0.87,
+      "pi90_low": 0.0,
+      "pi90_high": 32.3,
+      "pred_wkts": 1.31,
+      "wkts_std": 0.064,
+      "model_rating": 75.1,
+      "in_official_squad": true,
+      "top_h2h_attn": [
+        {
+          "source_name": "E Malinga",
+          "source_team": "Sri Lanka",
+          "attention": 0.1137,
+          "h2h_balls": 0,
+          "h2h_runs": 0,
+          "h2h_wkts": 0
+        },
+        {
+          "source_name": "DN Wellalage",
+          "source_team": "Sri Lanka",
+          "attention": 0.102,
+          "h2h_balls": 49,
+          "h2h_runs": 38,
+          "h2h_wkts": 1
+        }
+      ]
+    },
+    {
+      "player_id": "244048f6",
+      "canonical_name": "Arshdeep Singh",
+      "tactical_role": "PACE_BOWLER",
+      "bowling_class": "PACE",
+      "pred_runs": 2.1,
+      "runs_std": 0.77,
+      "pi90_low": 0.0,
+      "pi90_high": 31.8,
+      "pred_wkts": 1.31,
+      "wkts_std": 0.055,
+      "model_rating": 72.5,
+      "in_official_squad": true,
+      "top_h2h_attn": [
+        {
+          "source_name": "E Malinga",
+          "source_team": "Sri Lanka",
+          "attention": 0.1015,
+          "h2h_balls": 0,
+          "h2h_runs": 0,
+          "h2h_wkts": 0
+        },
+        {
+          "source_name": "DN Wellalage",
+          "source_team": "Sri Lanka",
+          "attention": 0.1011,
+          "h2h_balls": 17,
+          "h2h_runs": 22,
+          "h2h_wkts": 0
+        }
+      ]
+    },
+    {
+      "player_id": "2f49c897",
+      "canonical_name": "Mohammed Siraj",
+      "tactical_role": "PACE_BOWLER",
+      "bowling_class": "PACE",
+      "pred_runs": 0.9,
+      "runs_std": 0.73,
+      "pi90_low": 0.0,
+      "pi90_high": 30.6,
+      "pred_wkts": 1.37,
+      "wkts_std": 0.018,
+      "model_rating": 71.9,
+      "in_official_squad": true,
+      "top_h2h_attn": [
+        {
+          "source_name": "E Malinga",
+          "source_team": "Sri Lanka",
+          "attention": 0.1029,
+          "h2h_balls": 0,
+          "h2h_runs": 0,
+          "h2h_wkts": 0
+        },
+        {
+          "source_name": "DN Wellalage",
+          "source_team": "Sri Lanka",
+          "attention": 0.0995,
+          "h2h_balls": 32,
+          "h2h_runs": 34,
+          "h2h_wkts": 1
+        }
+      ]
+    },
+    {
+      "player_id": "99258814",
+      "canonical_name": "Gurnoor Brar",
+      "tactical_role": "PACE_BOWLER",
+      "bowling_class": "PACE",
+      "pred_runs": 3.6,
+      "runs_std": 0.52,
+      "pi90_low": 0.0,
+      "pi90_high": 33.4,
+      "pred_wkts": 1.21,
+      "wkts_std": 0.061,
+      "model_rating": 71.5,
+      "in_official_squad": true,
+      "top_h2h_attn": [
+        {
+          "source_name": "E Malinga",
+          "source_team": "Sri Lanka",
+          "attention": 0.1,
+          "h2h_balls": 0,
+          "h2h_runs": 0,
+          "h2h_wkts": 0
+        },
+        {
+          "source_name": "D Madushanka",
+          "source_team": "Sri Lanka",
+          "attention": 0.0962,
+          "h2h_balls": 0,
+          "h2h_runs": 0,
+          "h2h_wkts": 0
+        }
+      ]
+    },
+    {
+      "player_id": "b17e2f24",
+      "canonical_name": "KL Rahul",
+      "tactical_role": "WICKETKEEPER",
+      "bowling_class": "NONE",
+      "pred_runs": 26.1,
+      "runs_std": 0.92,
+      "pi90_low": 0.0,
+      "pi90_high": 55.9,
+      "pred_wkts": -0.03,
+      "wkts_std": 0.008,
+      "model_rating": 67.8,
+      "in_official_squad": true,
+      "top_h2h_attn": [
+        {
+          "source_name": "E Malinga",
+          "source_team": "Sri Lanka",
+          "attention": 0.1817,
+          "h2h_balls": 8,
+          "h2h_runs": 10,
+          "h2h_wkts": 0
+        },
+        {
+          "source_name": "D Madushanka",
+          "source_team": "Sri Lanka",
+          "attention": 0.1394,
+          "h2h_balls": 10,
+          "h2h_runs": 5,
+          "h2h_wkts": 0
+        }
+      ]
+    },
+    {
+      "player_id": "b4b99816",
+      "canonical_name": "Shubman Gill",
+      "tactical_role": "BATTER",
+      "bowling_class": "NONE",
+      "pred_runs": 27.4,
+      "runs_std": 1.26,
+      "pi90_low": 0.0,
+      "pi90_high": 57.2,
+      "pred_wkts": -0.0,
+      "wkts_std": 0.008,
+      "model_rating": 66.5,
+      "in_official_squad": true,
+      "top_h2h_attn": [
+        {
+          "source_name": "E Malinga",
+          "source_team": "Sri Lanka",
+          "attention": 0.1927,
+          "h2h_balls": 0,
+          "h2h_runs": 0,
+          "h2h_wkts": 0
+        },
+        {
+          "source_name": "D Madushanka",
+          "source_team": "Sri Lanka",
+          "attention": 0.1616,
+          "h2h_balls": 51,
+          "h2h_runs": 85,
+          "h2h_wkts": 2
+        }
+      ]
+    },
+    {
+      "player_id": "85ec8e33",
+      "canonical_name": "SS Iyer",
+      "tactical_role": "BATTER",
+      "bowling_class": "NONE",
+      "pred_runs": 25.1,
+      "runs_std": 1.45,
+      "pi90_low": 0.0,
+      "pi90_high": 54.8,
+      "pred_wkts": 0.03,
+      "wkts_std": 0.015,
+      "model_rating": 61.9,
+      "in_official_squad": true,
+      "top_h2h_attn": [
+        {
+          "source_name": "E Malinga",
+          "source_team": "Sri Lanka",
+          "attention": 0.1302,
+          "h2h_balls": 17,
+          "h2h_runs": 43,
+          "h2h_wkts": 1
+        },
+        {
+          "source_name": "D Madushanka",
+          "source_team": "Sri Lanka",
+          "attention": 0.0992,
+          "h2h_balls": 16,
+          "h2h_runs": 27,
+          "h2h_wkts": 1
+        }
+      ]
+    },
+    {
+      "player_id": "aad0c365",
+      "canonical_name": "Nithish Kumar Reddy",
+      "tactical_role": "ALLROUNDER",
+      "bowling_class": "PACE",
+      "pred_runs": 13.2,
+      "runs_std": 0.37,
+      "pi90_low": 0.0,
+      "pi90_high": 43.0,
+      "pred_wkts": 0.5,
+      "wkts_std": 0.062,
+      "model_rating": 58.3,
+      "in_official_squad": true,
+      "top_h2h_attn": [
+        {
+          "source_name": "P Rathnayake",
+          "source_team": "Sri Lanka",
+          "attention": 0.0971,
+          "h2h_balls": 0,
+          "h2h_runs": 0,
+          "h2h_wkts": 0
+        },
+        {
+          "source_name": "E Malinga",
+          "source_team": "Sri Lanka",
+          "attention": 0.0955,
+          "h2h_balls": 0,
+          "h2h_runs": 0,
+          "h2h_wkts": 0
+        }
+      ]
+    },
+    {
+      "player_id": "f19ccfad",
+      "canonical_name": "Washington Sundar",
+      "tactical_role": "ALLROUNDER",
+      "bowling_class": "SPIN",
+      "pred_runs": 13.6,
+      "runs_std": 0.87,
+      "pi90_low": 0.0,
+      "pi90_high": 43.3,
+      "pred_wkts": 0.41,
+      "wkts_std": 0.004,
+      "model_rating": 53.4,
+      "in_official_squad": true,
+      "top_h2h_attn": [
+        {
+          "source_name": "E Malinga",
+          "source_team": "Sri Lanka",
+          "attention": 0.0977,
+          "h2h_balls": 9,
+          "h2h_runs": 20,
+          "h2h_wkts": 0
+        },
+        {
+          "source_name": "D Madushanka",
+          "source_team": "Sri Lanka",
+          "attention": 0.095,
+          "h2h_balls": 0,
+          "h2h_runs": 0,
+          "h2h_wkts": 0
+        }
+      ]
+    },
+    {
+      "player_id": "752f7486",
+      "canonical_name": "Ishan Kishan",
+      "tactical_role": "WICKETKEEPER",
+      "bowling_class": "NONE",
+      "pred_runs": 21.1,
+      "runs_std": 0.75,
+      "pi90_low": 0.0,
+      "pi90_high": 50.8,
+      "pred_wkts": 0.0,
+      "wkts_std": 0.004,
+      "model_rating": 52.7,
+      "in_official_squad": true,
+      "top_h2h_attn": [
+        {
+          "source_name": "E Malinga",
+          "source_team": "Sri Lanka",
+          "attention": 0.1078,
+          "h2h_balls": 0,
+          "h2h_runs": 0,
+          "h2h_wkts": 0
+        },
+        {
+          "source_name": "P Rathnayake",
+          "source_team": "Sri Lanka",
+          "attention": 0.0974,
+          "h2h_balls": 0,
+          "h2h_runs": 0,
+          "h2h_wkts": 0
+        }
+      ]
+    },
+    {
+      "player_id": "45a43fe2",
+      "canonical_name": "RD Gaikwad",
+      "tactical_role": "BATTER",
+      "bowling_class": "NONE",
+      "pred_runs": 20.8,
+      "runs_std": 0.64,
+      "pi90_low": 0.0,
+      "pi90_high": 50.6,
+      "pred_wkts": -0.0,
+      "wkts_std": 0.007,
+      "model_rating": 50.0,
+      "in_official_squad": true,
+      "top_h2h_attn": [
+        {
+          "source_name": "D Madushanka",
+          "source_team": "Sri Lanka",
+          "attention": 0.1198,
+          "h2h_balls": 0,
+          "h2h_runs": 0,
+          "h2h_wkts": 0
+        },
+        {
+          "source_name": "AM Fernando",
+          "source_team": "Sri Lanka",
+          "attention": 0.1151,
+          "h2h_balls": 0,
+          "h2h_runs": 0,
+          "h2h_wkts": 0
+        }
+      ]
+    }
+  ],
+  "official_playing_xi": {
+    "success": true,
+    "role_tally": {
+      "BATTER": 4,
+      "WICKETKEEPER": 1,
+      "ALLROUNDER": 2,
+      "BOWLER": 4,
+      "PACE": 4,
+      "SPIN": 2
+    },
+    "graph_edges": 330,
+    "selected": [
+      {
+        "player_id": "fe93fd9d",
+        "canonical_name": "RA Jadeja",
+        "tactical_role": "ALLROUNDER",
+        "bowling_class": "SPIN",
+        "pred_runs": 14.7,
+        "runs_std": 0.56,
+        "pi90_low": 0.0,
+        "pi90_high": 44.4,
+        "pred_wkts": 0.99,
+        "wkts_std": 0.096,
+        "model_rating": 95.0,
+        "in_official_squad": true,
+        "top_h2h_attn": [
+          {
+            "source_name": "E Malinga",
+            "source_team": "Sri Lanka",
+            "attention": 0.119,
+            "h2h_balls": 1,
+            "h2h_runs": 1,
+            "h2h_wkts": 0
+          },
+          {
+            "source_name": "D Madushanka",
+            "source_team": "Sri Lanka",
+            "attention": 0.0964,
+            "h2h_balls": 4,
+            "h2h_runs": 4,
+            "h2h_wkts": 1
+          }
+        ]
+      },
+      {
+        "player_id": "740742ef",
+        "canonical_name": "RG Sharma",
+        "tactical_role": "BATTER",
+        "bowling_class": "NONE",
+        "pred_runs": 32.9,
+        "runs_std": 0.33,
+        "pi90_low": 3.2,
+        "pi90_high": 62.7,
+        "pred_wkts": 0.01,
+        "wkts_std": 0.011,
+        "model_rating": 85.6,
+        "in_official_squad": true,
+        "top_h2h_attn": [
+          {
+            "source_name": "AM Fernando",
+            "source_team": "Sri Lanka",
+            "attention": 0.1892,
+            "h2h_balls": 33,
+            "h2h_runs": 64,
+            "h2h_wkts": 0
+          },
+          {
+            "source_name": "E Malinga",
+            "source_team": "Sri Lanka",
+            "attention": 0.1548,
+            "h2h_balls": 3,
+            "h2h_runs": 2,
+            "h2h_wkts": 1
+          }
+        ]
+      },
+      {
+        "player_id": "462411b3",
+        "canonical_name": "JJ Bumrah",
+        "tactical_role": "PACE_BOWLER",
+        "bowling_class": "PACE",
+        "pred_runs": 0.6,
+        "runs_std": 0.62,
+        "pi90_low": 0.0,
+        "pi90_high": 30.3,
+        "pred_wkts": 1.55,
+        "wkts_std": 0.087,
+        "model_rating": 82.2,
+        "in_official_squad": true,
+        "top_h2h_attn": [
+          {
+            "source_name": "E Malinga",
+            "source_team": "Sri Lanka",
+            "attention": 0.1061,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          },
+          {
+            "source_name": "D Madushanka",
+            "source_team": "Sri Lanka",
+            "attention": 0.0974,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          }
+        ]
+      },
+      {
+        "player_id": "ba607b88",
+        "canonical_name": "V Kohli",
+        "tactical_role": "BATTER",
+        "bowling_class": "NONE",
+        "pred_runs": 29.8,
+        "runs_std": 0.9,
+        "pi90_low": 0.1,
+        "pi90_high": 59.6,
+        "pred_wkts": -0.02,
+        "wkts_std": 0.009,
+        "model_rating": 76.7,
+        "in_official_squad": true,
+        "top_h2h_attn": [
+          {
+            "source_name": "E Malinga",
+            "source_team": "Sri Lanka",
+            "attention": 0.1937,
+            "h2h_balls": 10,
+            "h2h_runs": 20,
+            "h2h_wkts": 0
+          },
+          {
+            "source_name": "AM Fernando",
+            "source_team": "Sri Lanka",
+            "attention": 0.1479,
+            "h2h_balls": 15,
+            "h2h_runs": 18,
+            "h2h_wkts": 0
+          }
+        ]
+      },
+      {
+        "player_id": "8d2c70ad",
+        "canonical_name": "Kuldeep Yadav",
+        "tactical_role": "SPIN_BOWLER",
+        "bowling_class": "SPIN",
+        "pred_runs": 2.6,
+        "runs_std": 0.87,
+        "pi90_low": 0.0,
+        "pi90_high": 32.3,
+        "pred_wkts": 1.31,
+        "wkts_std": 0.064,
+        "model_rating": 75.1,
+        "in_official_squad": true,
+        "top_h2h_attn": [
+          {
+            "source_name": "E Malinga",
+            "source_team": "Sri Lanka",
+            "attention": 0.1137,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          },
+          {
+            "source_name": "DN Wellalage",
+            "source_team": "Sri Lanka",
+            "attention": 0.102,
+            "h2h_balls": 49,
+            "h2h_runs": 38,
+            "h2h_wkts": 1
+          }
+        ]
+      },
+      {
+        "player_id": "244048f6",
+        "canonical_name": "Arshdeep Singh",
+        "tactical_role": "PACE_BOWLER",
+        "bowling_class": "PACE",
+        "pred_runs": 2.1,
+        "runs_std": 0.77,
+        "pi90_low": 0.0,
+        "pi90_high": 31.8,
+        "pred_wkts": 1.31,
+        "wkts_std": 0.055,
+        "model_rating": 72.5,
+        "in_official_squad": true,
+        "top_h2h_attn": [
+          {
+            "source_name": "E Malinga",
+            "source_team": "Sri Lanka",
+            "attention": 0.1015,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          },
+          {
+            "source_name": "DN Wellalage",
+            "source_team": "Sri Lanka",
+            "attention": 0.1011,
+            "h2h_balls": 17,
+            "h2h_runs": 22,
+            "h2h_wkts": 0
+          }
+        ]
+      },
+      {
+        "player_id": "2f49c897",
+        "canonical_name": "Mohammed Siraj",
+        "tactical_role": "PACE_BOWLER",
+        "bowling_class": "PACE",
+        "pred_runs": 0.9,
+        "runs_std": 0.73,
+        "pi90_low": 0.0,
+        "pi90_high": 30.6,
+        "pred_wkts": 1.37,
+        "wkts_std": 0.018,
+        "model_rating": 71.9,
+        "in_official_squad": true,
+        "top_h2h_attn": [
+          {
+            "source_name": "E Malinga",
+            "source_team": "Sri Lanka",
+            "attention": 0.1029,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          },
+          {
+            "source_name": "DN Wellalage",
+            "source_team": "Sri Lanka",
+            "attention": 0.0995,
+            "h2h_balls": 32,
+            "h2h_runs": 34,
+            "h2h_wkts": 1
+          }
+        ]
+      },
+      {
+        "player_id": "b17e2f24",
+        "canonical_name": "KL Rahul",
+        "tactical_role": "WICKETKEEPER",
+        "bowling_class": "NONE",
+        "pred_runs": 26.1,
+        "runs_std": 0.92,
+        "pi90_low": 0.0,
+        "pi90_high": 55.9,
+        "pred_wkts": -0.03,
+        "wkts_std": 0.008,
+        "model_rating": 67.8,
+        "in_official_squad": true,
+        "top_h2h_attn": [
+          {
+            "source_name": "E Malinga",
+            "source_team": "Sri Lanka",
+            "attention": 0.1817,
+            "h2h_balls": 8,
+            "h2h_runs": 10,
+            "h2h_wkts": 0
+          },
+          {
+            "source_name": "D Madushanka",
+            "source_team": "Sri Lanka",
+            "attention": 0.1394,
+            "h2h_balls": 10,
+            "h2h_runs": 5,
+            "h2h_wkts": 0
+          }
+        ]
+      },
+      {
+        "player_id": "b4b99816",
+        "canonical_name": "Shubman Gill",
+        "tactical_role": "BATTER",
+        "bowling_class": "NONE",
+        "pred_runs": 27.4,
+        "runs_std": 1.26,
+        "pi90_low": 0.0,
+        "pi90_high": 57.2,
+        "pred_wkts": -0.0,
+        "wkts_std": 0.008,
+        "model_rating": 66.5,
+        "in_official_squad": true,
+        "top_h2h_attn": [
+          {
+            "source_name": "E Malinga",
+            "source_team": "Sri Lanka",
+            "attention": 0.1927,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          },
+          {
+            "source_name": "D Madushanka",
+            "source_team": "Sri Lanka",
+            "attention": 0.1616,
+            "h2h_balls": 51,
+            "h2h_runs": 85,
+            "h2h_wkts": 2
+          }
+        ]
+      },
+      {
+        "player_id": "85ec8e33",
+        "canonical_name": "SS Iyer",
+        "tactical_role": "BATTER",
+        "bowling_class": "NONE",
+        "pred_runs": 25.1,
+        "runs_std": 1.45,
+        "pi90_low": 0.0,
+        "pi90_high": 54.8,
+        "pred_wkts": 0.03,
+        "wkts_std": 0.015,
+        "model_rating": 61.9,
+        "in_official_squad": true,
+        "top_h2h_attn": [
+          {
+            "source_name": "E Malinga",
+            "source_team": "Sri Lanka",
+            "attention": 0.1302,
+            "h2h_balls": 17,
+            "h2h_runs": 43,
+            "h2h_wkts": 1
+          },
+          {
+            "source_name": "D Madushanka",
+            "source_team": "Sri Lanka",
+            "attention": 0.0992,
+            "h2h_balls": 16,
+            "h2h_runs": 27,
+            "h2h_wkts": 1
+          }
+        ]
+      },
+      {
+        "player_id": "aad0c365",
+        "canonical_name": "Nithish Kumar Reddy",
+        "tactical_role": "ALLROUNDER",
+        "bowling_class": "PACE",
+        "pred_runs": 13.2,
+        "runs_std": 0.37,
+        "pi90_low": 0.0,
+        "pi90_high": 43.0,
+        "pred_wkts": 0.5,
+        "wkts_std": 0.062,
+        "model_rating": 58.3,
+        "in_official_squad": true,
+        "top_h2h_attn": [
+          {
+            "source_name": "P Rathnayake",
+            "source_team": "Sri Lanka",
+            "attention": 0.0971,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          },
+          {
+            "source_name": "E Malinga",
+            "source_team": "Sri Lanka",
+            "attention": 0.0955,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          }
+        ]
+      }
+    ],
+    "reserves_bench": [
+      {
+        "player_id": "99258814",
+        "canonical_name": "Gurnoor Brar",
+        "tactical_role": "PACE_BOWLER",
+        "bowling_class": "PACE",
+        "pred_runs": 3.6,
+        "runs_std": 0.52,
+        "pi90_low": 0.0,
+        "pi90_high": 33.4,
+        "pred_wkts": 1.21,
+        "wkts_std": 0.061,
+        "model_rating": 71.5,
+        "in_official_squad": true,
+        "top_h2h_attn": [
+          {
+            "source_name": "E Malinga",
+            "source_team": "Sri Lanka",
+            "attention": 0.1,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          },
+          {
+            "source_name": "D Madushanka",
+            "source_team": "Sri Lanka",
+            "attention": 0.0962,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          }
+        ]
+      },
+      {
+        "player_id": "f19ccfad",
+        "canonical_name": "Washington Sundar",
+        "tactical_role": "ALLROUNDER",
+        "bowling_class": "SPIN",
+        "pred_runs": 13.6,
+        "runs_std": 0.87,
+        "pi90_low": 0.0,
+        "pi90_high": 43.3,
+        "pred_wkts": 0.41,
+        "wkts_std": 0.004,
+        "model_rating": 53.4,
+        "in_official_squad": true,
+        "top_h2h_attn": [
+          {
+            "source_name": "E Malinga",
+            "source_team": "Sri Lanka",
+            "attention": 0.0977,
+            "h2h_balls": 9,
+            "h2h_runs": 20,
+            "h2h_wkts": 0
+          },
+          {
+            "source_name": "D Madushanka",
+            "source_team": "Sri Lanka",
+            "attention": 0.095,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          }
+        ]
+      },
+      {
+        "player_id": "752f7486",
+        "canonical_name": "Ishan Kishan",
+        "tactical_role": "WICKETKEEPER",
+        "bowling_class": "NONE",
+        "pred_runs": 21.1,
+        "runs_std": 0.75,
+        "pi90_low": 0.0,
+        "pi90_high": 50.8,
+        "pred_wkts": 0.0,
+        "wkts_std": 0.004,
+        "model_rating": 52.7,
+        "in_official_squad": true,
+        "top_h2h_attn": [
+          {
+            "source_name": "E Malinga",
+            "source_team": "Sri Lanka",
+            "attention": 0.1078,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          },
+          {
+            "source_name": "P Rathnayake",
+            "source_team": "Sri Lanka",
+            "attention": 0.0974,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          }
+        ]
+      },
+      {
+        "player_id": "45a43fe2",
+        "canonical_name": "RD Gaikwad",
+        "tactical_role": "BATTER",
+        "bowling_class": "NONE",
+        "pred_runs": 20.8,
+        "runs_std": 0.64,
+        "pi90_low": 0.0,
+        "pi90_high": 50.6,
+        "pred_wkts": -0.0,
+        "wkts_std": 0.007,
+        "model_rating": 50.0,
+        "in_official_squad": true,
+        "top_h2h_attn": [
+          {
+            "source_name": "D Madushanka",
+            "source_team": "Sri Lanka",
+            "attention": 0.1198,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          },
+          {
+            "source_name": "AM Fernando",
+            "source_team": "Sri Lanka",
+            "attention": 0.1151,
+            "h2h_balls": 0,
+            "h2h_runs": 0,
+            "h2h_wkts": 0
+          }
+        ]
+      }
+    ]
+  }
+}

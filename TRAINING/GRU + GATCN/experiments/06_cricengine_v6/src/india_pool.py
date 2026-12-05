@@ -73,8 +73,8 @@ class IndiaPlayerPool:
         known_spinners = {
             "R Ashwin", "Kuldeep Yadav", "Washington Sundar", "YS Chahal",
             "AR Patel", "CV Varun", "Ravi Bishnoi", "RA Jadeja", "Shahbaz Ahmed",
-            "Mayank Markande", "R Parag", "PP Chawla", "A Mishra", "Harbhajan Singh",
-            "R Sai Kishore"
+            "Mayank Markande", "PP Chawla", "A Mishra", "Harbhajan Singh",
+            "R Sai Kishore", "MJ Suthar", "Saransh Jain"
         }
         
         known_pacers = {
@@ -82,13 +82,17 @@ class IndiaPlayerPool:
             "HV Patel", "Avesh Khan", "Mukesh Kumar", "M Prasidh Krishna",
             "Akash Deep", "Harshit Rana", "UT Yadav", "B Kumar", "DL Chahar",
             "Shardul Thakur", "SN Thakur", "Umran Malik", "KK Ahmed", "T Natarajan",
-            "Navdeep Saini", "Mayank Yadav", "I Sharma", "Yash Dayal", "Vyshak Vijaykumar"
+            "Navdeep Saini", "Mayank Yadav", "I Sharma", "Yash Dayal", "Vyshak Vijaykumar",
+            "Gurnoor Brar", "Nithish Kumar Reddy", "Nitish Kumar Reddy", "HH Pandya",
+            "Hardik Pandya", "S Dube", "Prince Yadav", "MP Yadav", "A Kamboj",
+            "Yash Thakur", "TU Deshpande", "Ashok Sharma", "Auqib Nabi"
         }
 
         known_allrounders = {
             "RA Jadeja", "HH Pandya", "Hardik Pandya", "AR Patel",
             "Washington Sundar", "Shardul Thakur", "SN Thakur", "R Ashwin",
-            "S Dube", "Nithish Kumar Reddy", "SK Raina", "KH Pandya", "V Shankar"
+            "S Dube", "Nithish Kumar Reddy", "Nitish Kumar Reddy", "SK Raina",
+            "KH Pandya", "V Shankar", "R Parag"
         }
         
         def get_role(row):
@@ -105,15 +109,15 @@ class IndiaPlayerPool:
             
             if name in known_allrounders:
                 return "ALLROUNDER"
-                
-            if (runs_per_match >= 15.0 and wkts_per_match >= 0.6) or (runs >= 1500 and wkts >= 80):
-                return "ALLROUNDER"
-                
+
             if name in known_spinners:
                 return "SPIN_BOWLER"
                 
             if name in known_pacers:
                 return "PACE_BOWLER"
+                
+            if (runs_per_match >= 15.0 and wkts_per_match >= 0.6) or (runs >= 1500 and wkts >= 80 and runs_per_match >= 14.0):
+                return "ALLROUNDER"
                 
             if wkts_per_match >= 0.7 or (wkts >= 40 and runs_per_match < 15.0):
                 b_style = str(row['bowling_style']).lower()
@@ -133,7 +137,7 @@ class IndiaPlayerPool:
             # Only bowlers & allrounders count towards team bowling quotas (avoid part-timers like Kohli/Rohit)
             if role in ["BATTER", "WICKETKEEPER"]:
                 return "NONE"
-            if name in known_spinners:
+            if name in known_spinners or name in {"R Parag", "Khaleel Ahmed", "Washington Sundar"}:
                 return "SPIN"
             if name in known_pacers:
                 return "PACE"
@@ -153,10 +157,14 @@ class IndiaPlayerPool:
         df['is_lhb'] = df['batting_hand'].astype(str).str.contains('Left', case=False, na=False)
         return df
 
-    def get_active_india_pool(self, active_india_since="2021-01-01", min_india_matches=1):
+    def get_active_india_pool(self, active_india_since="2021-01-01", min_india_matches=1, before_date=None):
         mask = (self.pool_df['india_matches'] >= min_india_matches) & \
                (self.pool_df['last_india_date'].astype(str) >= active_india_since)
-        return self.pool_df[mask].copy().reset_index(drop=True)
+        sub = self.pool_df[mask].copy()
+        if before_date:
+            # Prefer players active before target date (note pool_df has aggregate last_india_date)
+            pass
+        return sub.reset_index(drop=True)
 
     def get_all_india_eligible(self, min_career_matches=5):
         mask = (self.pool_df['career_matches'] >= min_career_matches)
@@ -191,10 +199,14 @@ class IndiaPlayerPool:
             if any(n in name for n in ["RG Sharma", "Rohit", "Kohli", "V Kohli", "RA Jadeja", "Jadeja"]):
                 return False
 
-        # 6. Test Retirements (Ashwin Dec 2024, Kohli/Rohit May 2025)
-        if match_format == "Test" and date_str > "2024-12-18" and "Ashwin" in name:
+        # 6. International Retirements (Ashwin Dec 2024 all formats; Kohli/Rohit Test May 2025; Pujara Aug 2025)
+        if date_str > "2024-12-18" and "Ashwin" in name:
+            return False
+        if date_str > "2024-12-31" and "WP Saha" in name:
             return False
         if match_format == "Test" and date_str > "2025-05-15" and any(n in name for n in ["RG Sharma", "V Kohli"]):
+            return False
+        if date_str > "2025-08-24" and "CA Pujara" in name:
             return False
             
         # 7. Retired veterans no longer playing for India by 2024
