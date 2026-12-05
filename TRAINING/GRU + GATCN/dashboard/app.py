@@ -134,6 +134,73 @@ SL_2026_OFFICIAL_SQUAD_IDS = [
 ]
 SL_2026_OFFICIAL_SET = set(SL_2026_OFFICIAL_SQUAD_IDS)
 
+# Official 15-player Sri Lanka ODI Squad for India Tour Dec 2026 (announced 2026-12-03)
+SL_2026_OPP_SQUAD_IDS = [
+    "5d1e7582",  # BKG Mendis (Kusal Mendis, C / WK)
+    "8ee36b18",  # P Nissanka (Pathum Nissanka)
+    "9550470d",  # WIA Fernando (Avishka Fernando)
+    "c1fdfb46",  # P Rathnayake (Pavan Rathnayake)
+    "08548b13",  # PHKD Mendis (Kamindu Mendis)
+    "84212ffb",  # J Liyanage (Janith Liyanage)
+    "4bbfddd5",  # GS Dinusha (Sonal Dinusha)
+    "3ff033bb",  # MD Shanaka (Dasun Shanaka)
+    "a97c8ec2",  # PWH de Silva (Wanindu Hasaranga)
+    "736123bb",  # DN Wellalage (Dunith Wellalage)
+    "f24c6701",  # M Theekshana (Maheesh Theekshana)
+    "327b58d3",  # PVD Chameera (Dushmantha Chameera)
+    "de3d549a",  # AM Fernando (Asitha Fernando)
+    "de7d833e",  # D Madushanka (Dilshan Madushanka)
+    "5750bcb4",  # E Malinga (Eshan Malinga)
+]
+
+UPCOMING_SERIES_FIXTURES = [
+    {
+        "fixture_id": "ind_sl_2026_odi1",
+        "title": "1st ODI (ODI 1 of 3)",
+        "date_label": "Sun, 13 Dec 2026 • 2:00 PM IST",
+        "before_date": "2026-12-13",
+        "team": "India",
+        "opponent": "Sri Lanka",
+        "format": "ODI",
+        "venue": "Dr. Y.S. Rajasekhara Reddy ACA-VDCA Cricket Stadium, Visakhapatnam",
+        "venue_short": "Visakhapatnam",
+        "home_mode": "home",
+        "comp_tier": "2",
+        "pool_mode": "sl_2026_official",
+        "opp_squad_pids": SL_2026_OPP_SQUAD_IDS,
+    },
+    {
+        "fixture_id": "ind_sl_2026_odi2",
+        "title": "2nd ODI (ODI 2 of 3)",
+        "date_label": "Wed, 16 Dec 2026 • 2:00 PM IST",
+        "before_date": "2026-12-16",
+        "team": "India",
+        "opponent": "Sri Lanka",
+        "format": "ODI",
+        "venue": "M Chinnaswamy Stadium, Bengaluru",
+        "venue_short": "Bengaluru",
+        "home_mode": "home",
+        "comp_tier": "2",
+        "pool_mode": "sl_2026_official",
+        "opp_squad_pids": SL_2026_OPP_SQUAD_IDS,
+    },
+    {
+        "fixture_id": "ind_sl_2026_odi3",
+        "title": "3rd ODI (ODI 3 of 3)",
+        "date_label": "Sat, 19 Dec 2026 • 2:00 PM IST",
+        "before_date": "2026-12-19",
+        "team": "India",
+        "opponent": "Sri Lanka",
+        "format": "ODI",
+        "venue": "Narendra Modi Stadium, Ahmedabad",
+        "venue_short": "Ahmedabad",
+        "home_mode": "home",
+        "comp_tier": "2",
+        "pool_mode": "sl_2026_official",
+        "opp_squad_pids": SL_2026_OPP_SQUAD_IDS,
+    },
+]
+
 COMMON_CRICKET_ALIASES = {
     "rohit sharma": "RG Sharma",
     "virat kohli": "V Kohli",
@@ -169,6 +236,10 @@ COMMON_CRICKET_ALIASES = {
     "wanindu hasaranga": "PWH de Silva",
     "pathum nissanka": "P Nissanka",
     "kusal mendis": "BKG Mendis",
+    "kamindu mendis": "PHKD Mendis",
+    "avishka fernando": "WIA Fernando",
+    "asitha fernando": "AM Fernando",
+    "sonal dinusha": "GS Dinusha",
     "charith asalanka": "KIC Asalanka",
     "maheesh theekshana": "M Theekshana",
 }
@@ -202,9 +273,8 @@ def _load_player_and_venue_lookups():
             FROM read_parquet('{V6_PM_PARQUET}')
             WHERE canonical_venue_name IS NOT NULL AND TRIM(canonical_venue_name) != ''
             GROUP BY canonical_venue_name
-            HAVING COUNT(DISTINCT match_id) >= 5
+            HAVING COUNT(DISTINCT match_id) >= 3
             ORDER BY matches DESC, canonical_venue_name ASC
-            LIMIT 100
         """).df()
     india_roles = {
         r["player_id"]: (r["tactical_role"], r["bowling_class"], bool(str(r.get("batting_hand", "")).lower().startswith("left")))
@@ -362,6 +432,9 @@ def _build_team_candidates(team_name, before_date, fmt, pool_mode="active_pool",
                 is_spin = any(k in bs for k in ("spin", "orthodox", "break", "chinaman")) or "spin" in pc or (float(r["wb_pp_rate"]) < 0.45)
             if int(r["stumpings"]) >= 3 or "keeper" in rr:
                 role, bcls = "WICKETKEEPER", "NONE"
+            elif cname in {"MD Shanaka", "PWH de Silva", "DN Wellalage"}:
+                role = "ALLROUNDER"
+                bcls = "PACE" if cname == "MD Shanaka" else "SPIN"
             elif float(r["rpm"]) >= 15.0 and float(r["wpm"]) >= 0.45:
                 role, bcls = "ALLROUNDER", ("SPIN" if is_spin else "PACE")
             elif float(r["wpm"]) >= 0.65 or "bowler" in rr:
@@ -1035,6 +1108,7 @@ def _execute_future_team_pipeline(params):
     strict_bounds = _pbool("strict", True)
     custom_pids = _parse_pid_list(params.get("custom_pids"))
     custom_opp_pids = _parse_pid_list(params.get("opp_pids"))
+    opp_squad_pids = _parse_pid_list(params.get("opp_squad_pids"))
 
     defaults = PlayingXIOptimizer.standard_bcci_rules(fmt, target_size)
     xi_bounds = {
@@ -1053,6 +1127,25 @@ def _execute_future_team_pipeline(params):
     }
 
     opp_pids, opp_names, opp_match_info = _fetch_opponent_xi(opponent, before_date, fmt, custom_opp_pids=custom_opp_pids)
+    opp_bench = []
+    # When an opponent touring squad (>11 players, e.g. SLC Dec 2026 15-squad) is provided without a fixed 11-XI,
+    # pre-select the opponent's strongest role-balanced 11-XI against focus_team at this fixture first.
+    if not custom_opp_pids and len(opp_squad_pids) > 11 and opponent and opponent != "NONE":
+        opp_cand_df = _build_team_candidates(opponent, before_date, fmt, pool_mode="custom_squad", filter_inj=False, custom_pids=opp_squad_pids)
+        if len(opp_cand_df) >= 11:
+            opp_home_mode = {"home": "away", "away": "home", "neutral": "neutral", "auto": "auto"}.get(home_mode, "auto")
+            opp_focus_base = _build_team_candidates(focus_team, before_date, fmt, pool_mode="sl_2026_official" if (focus_team == "India" and pool_mode == "sl_2026_official") else "active_pool", pool_exp=pool_exp, filter_inj=filter_inj).head(11)
+            opp_xi_defs = PlayingXIOptimizer.standard_bcci_rules(fmt, 11)
+            opp_res, _ = _score_and_solve_stage(
+                opp_cand_df, 11, opp_xi_defs, opponent, focus_team,
+                opp_focus_base["player_id"].tolist(), opp_focus_base["canonical_name"].tolist(), None,
+                before_date, fmt, venue_name, opp_home_mode, comp_tier, sync_ctx, synergy_weight, False, set(),
+            )
+            if opp_res:
+                opp_pids = [p["player_id"] for p in opp_res["selected"]]
+                opp_names = [p["canonical_name"] for p in opp_res["selected"]]
+                opp_bench = opp_res.get("bench", [])
+                opp_match_info = f"Predicted {opponent} 11-XI from announced {len(opp_cand_df)}-squad"
     compare_set = set(custom_pids) if custom_pids else (SL_2026_OFFICIAL_SET if (focus_team == "India" and opponent == "Sri Lanka") else set())
     ctx_summary = {
         "team": focus_team,
@@ -1133,6 +1226,7 @@ def _execute_future_team_pipeline(params):
             "objective_value": stage_b["objective_value"],
             "total_synergy": stage_b["total_synergy"],
             "opponent_predictions": stage_b["opponent_predictions"],
+            "opp_bench": opp_bench,
         }, 200
 
     cand_df = _build_team_candidates(
@@ -1163,6 +1257,7 @@ def _execute_future_team_pipeline(params):
         "bench": res["bench"],
         "all_candidates": res["all_candidates"],
         "opponent_predictions": res["opponent_predictions"],
+        "opp_bench": opp_bench,
     }, 200
 
 
@@ -1247,6 +1342,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
                     "years": years,
                     "venues": TOP_VENUES_LIST,
                     "sl_2026_official_players": sl_players,
+                    "upcoming_fixtures": UPCOMING_SERIES_FIXTURES,
                     "seq_cols": SEQ_COLS,
                     "ctx_cols": CTX_COLS,
                     "edge_cols": EDGE_COLS,

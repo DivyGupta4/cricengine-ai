@@ -227,14 +227,15 @@
     <!-- TAB 5: FUTURE MATCH & BIPARTITE MILP TEAM SELECTOR -->
     <section id="tab-selector" class="panel">
       <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
-          <div style="font-weight:700;color:var(--blue)">Future Match &amp; Series Predictor (Exp 6 3-Seed Bipartite GRU+GATCN + Disjoint 4-Role MILP)</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+          <div style="font-weight:700;color:var(--blue)">Upcoming India Fixtures &amp; Future Match Predictor (Exp 6 3-Seed Bipartite GRU+GATCN + MILP)</div>
           <div style="display:flex;gap:6px;flex-wrap:wrap">
-            <button class="btn sm accent" onclick="applyPreset('sl_two_stage')">1. IND vs SL 2026 Two-Stage (Own 15 + Official 11)</button>
-            <button class="btn sm" onclick="applyPreset('sl_official_11')">2. SL 2026 Official 11-XI Only</button>
-            <button class="btn sm secondary" onclick="applyPreset('future_custom')">3. Blank Future Fixture</button>
+            <button class="btn sm accent" onclick="loadUpcomingFixture('ind_sl_2026_odi1')">Predict 1st ODI (Sun 13 Dec)</button>
+            <button class="btn sm" onclick="applyPreset('sl_official_11')">Official 11-XI Only</button>
+            <button class="btn sm secondary" onclick="applyPreset('future_custom')">Blank Future Fixture</button>
           </div>
         </div>
+        <div id="s-upcoming-cards" class="grid-cards" style="grid-template-columns:repeat(auto-fit,minmax(270px,1fr));margin-bottom:10px"></div>
 
         <div class="filters" style="margin-bottom:8px;background:#f8fafc;padding:8px 10px">
           <label>Team: <select id="s-team" onchange="onFocusTeamChange()"><option value="India" selected>India</option></select></label>
@@ -345,7 +346,33 @@
 <script>
 let meta = {}, mPage = 1, tPage = 1, activeTable = 'v6.player_match_v6';
 let currentMatchData = null, currentPlayerData = null, exp6OverviewLoaded = false, exp6MatchesLoaded = false;
-let customSquadList = [], customOppList = [];
+let customSquadList = [], customOppList = [], activeOppSquadPids = [];
+
+function loadUpcomingFixture(fid) {
+  const fx = (meta.upcoming_fixtures || []).find(f => f.fixture_id === fid);
+  if (!fx) { applyPreset('sl_two_stage'); return; }
+  document.getElementById('s-team').value = fx.team;
+  document.getElementById('s-opp').value = fx.opponent;
+  document.getElementById('s-fmt').value = fx.format;
+  document.getElementById('s-date').value = fx.before_date;
+  document.getElementById('s-venue').value = fx.venue;
+  document.getElementById('s-home').value = fx.home_mode;
+  document.getElementById('s-tier').value = fx.comp_tier;
+  document.getElementById('s-sync').checked = true;
+  document.getElementById('s-exp').value = 'fmt_played';
+  document.getElementById('s-inj').checked = true;
+  document.getElementById('s-strict').checked = true;
+  document.getElementById('s-pool').value = fx.pool_mode || 'sl_2026_official';
+  document.getElementById('s-workflow').value = 'two_stage';
+  document.getElementById('s-size').value = '11';
+  activeOppSquadPids = (fx.opp_squad_pids || []).slice();
+  customOppList = [];
+  renderRosterChips('opp');
+  onFocusTeamChange();
+  onWorkflowChange();
+  applyBcciDefaults();
+  runTeamOptimizer();
+}
 
 async function api(url, opts) {
   const r = await fetch(url, opts);
@@ -361,7 +388,10 @@ function switchTab(name, btn) {
     if (!exp6OverviewLoaded) loadExp6Overview();
     if (!exp6MatchesLoaded) loadExp6Matches();
   }
-  if (name === 'selector' && !document.getElementById('s-result').innerHTML) runTeamOptimizer();
+  if (name === 'selector' && !document.getElementById('s-result').innerHTML) {
+    if ((meta.upcoming_fixtures || []).length) loadUpcomingFixture('ind_sl_2026_odi1');
+    else runTeamOptimizer();
+  }
 }
 
 function showExp6View(sec, btn) {
@@ -511,6 +541,7 @@ function pickSuggest(kind, p) {
 }
 
 function applyPreset(kind) {
+  activeOppSquadPids = [];
   if (kind === 'future_custom') {
     document.getElementById('s-team').value = 'India';
     document.getElementById('s-opp').value = 'Australia';
@@ -597,6 +628,7 @@ async function runTeamOptimizer() {
     min_bowlers: parseInt(document.getElementById('s-bowl').value, 10),
     custom_pids: customSquadList.map(p => p.player_id),
     opp_pids: customOppList.map(p => p.player_id),
+    opp_squad_pids: customOppList.length ? [] : activeOppSquadPids,
   };
   const d = await api('/api/predict_future_match', {
     method: 'POST',
@@ -613,7 +645,7 @@ async function runTeamOptimizer() {
     <div class="card">
       <details>
         <summary style="cursor:pointer;font-weight:700;color:var(--accent)">Opponent XI Projections &amp; Threat Watch (${d.opponent_context})</summary>
-        <div style="margin-top:10px">${_renderPlayerTableCard(d.opponent_predictions, 'Projected Opponent XI Output', 'Threat Score', '')}</div>
+        <div style="margin-top:10px">${_renderPlayerTableCard(d.opponent_predictions, 'Projected Opponent XI Output', 'Threat Score', '')}${(d.opp_bench && d.opp_bench.length) ? _renderPlayerTableCard(d.opp_bench, 'Opponent Squad Bench / Unselected', 'Threat Score', '') : ''}</div>
       </details>
     </div>` : '';
 
@@ -675,6 +707,15 @@ async function init() {
   (meta.venues || []).forEach(v => {
     sven.innerHTML += `<option value="${v.venue_name}">${v.venue_name} (${v.matches}m • PF ${v.park_factor})</option>`;
   });
+  const uc = document.getElementById('s-upcoming-cards');
+  if (uc && (meta.upcoming_fixtures || []).length) {
+    uc.innerHTML = meta.upcoming_fixtures.map(fx => `
+      <div class="match-card" onclick="loadUpcomingFixture('${fx.fixture_id}')" style="border-left:4px solid var(--accent);padding:10px 12px">
+        <div class="mc-top"><span class="fmt-pill ${fx.format}">${fx.title}</span><span>${fx.date_label}</span></div>
+        <div class="mc-teams" style="font-size:14px">${fx.team} vs ${fx.opponent}</div>
+        <div style="font-size:11.8px;color:#475569">${fx.venue_short} (${fx.home_mode.toUpperCase()}) • Announced 15 vs 15</div>
+      </div>`).join('');
+  }
   const my = document.getElementById('m-year');
   meta.years.forEach(y => my.innerHTML += `<option value="${y}">${y}</option>`);
 
