@@ -1,9 +1,12 @@
 import os
+import re
 import sys
 import json
 import io
+import difflib
 import threading
 import urllib.parse
+from datetime import datetime, timedelta
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 import duckdb
 import numpy as np
@@ -131,6 +134,414 @@ SL_2026_OFFICIAL_SQUAD_IDS = [
 ]
 SL_2026_OFFICIAL_SET = set(SL_2026_OFFICIAL_SQUAD_IDS)
 
+COMMON_CRICKET_ALIASES = {
+    "rohit sharma": "RG Sharma",
+    "virat kohli": "V Kohli",
+    "shreyas iyer": "SS Iyer",
+    "ruturaj gaikwad": "RD Gaikwad",
+    "ravindra jadeja": "RA Jadeja",
+    "nitish kumar reddy": "Nithish Kumar Reddy",
+    "nithish kumar reddy": "Nithish Kumar Reddy",
+    "mohd siraj": "Mohammed Siraj",
+    "mohammed siraj": "Mohammed Siraj",
+    "mohd shami": "Mohammed Shami",
+    "mohammed shami": "Mohammed Shami",
+    "jasprit bumrah": "JJ Bumrah",
+    "axar patel": "AR Patel",
+    "hardik pandya": "HH Pandya",
+    "suryakumar yadav": "SA Yadav",
+    "surya kumar yadav": "SA Yadav",
+    "yuzvendra chahal": "YS Chahal",
+    "sanju samson": "SV Samson",
+    "rishabh pant": "RR Pant",
+    "varun chakravarthy": "CV Varun",
+    "varun chakaravarthy": "CV Varun",
+    "riyan parag": "R Parag",
+    "ravichandran ashwin": "R Ashwin",
+    "pat cummins": "PJ Cummins",
+    "mitchell starc": "MA Starc",
+    "travis head": "TM Head",
+    "josh hazlewood": "JR Hazlewood",
+    "adam zampa": "A Zampa",
+    "glenn maxwell": "GJ Maxwell",
+    "steve smith": "SPD Smith",
+    "alex carey": "AT Carey",
+    "wanindu hasaranga": "PWH de Silva",
+    "pathum nissanka": "P Nissanka",
+    "kusal mendis": "BKG Mendis",
+    "charith asalanka": "KIC Asalanka",
+    "maheesh theekshana": "M Theekshana",
+}
+
+
+def _norm_name_txt(s):
+    s = re.sub(r"^\s*\d+[\.\)]\s*", "", str(s or ""))
+    s = re.sub(r"\([^)]*\)", "", s)
+    s = s.replace(".", " ").lower()
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def _load_player_and_venue_lookups():
+    with db_lock:
+        p_df = con.execute(f"""
+            WITH stats AS (
+                SELECT player_id, COUNT(DISTINCT match_id) AS caps, MODE(team_name) AS main_team
+                FROM read_parquet('{V6_PM_PARQUET}')
+                GROUP BY player_id
+            )
+            SELECT e.player_id, e.canonical_name, e.full_name, e.unique_name,
+                   e.nationality, e.batting_hand, e.bowling_style, e.current_role,
+                   COALESCE(s.caps, 0) AS caps, COALESCE(s.main_team, e.nationality, '') AS main_team
+            FROM read_parquet('{ENRICHED_PLAYER_PARQUET}') e
+            LEFT JOIN stats s ON e.player_id = s.player_id
+        """).df()
+        v_df = con.execute(f"""
+            SELECT canonical_venue_name AS venue_name,
+                   COUNT(DISTINCT match_id) AS matches,
+                   ROUND(AVG(venue_historical_park_factor), 3) AS park_factor
+            FROM read_parquet('{V6_PM_PARQUET}')
+            WHERE canonical_venue_name IS NOT NULL AND TRIM(canonical_venue_name) != ''
+            GROUP BY canonical_venue_name
+            HAVING COUNT(DISTINCT match_id) >= 5
+            ORDER BY matches DESC, canonical_venue_name ASC
+            LIMIT 100
+        """).df()
+    india_roles = {
+        r["player_id"]: (r["tactical_role"], r["bowling_class"], bool(str(r.get("batting_hand", "")).lower().startswith("left")))
+        for _, r in INDIA_POOL.pool_df.iterrows()
+    }
+    records = df_to_records(p_df)
+    for rec in records:
+        ir = india_roles.get(rec["player_id"])
+        rec["tactical_role"] = ir[0] if ir else str(rec.get("current_role") or "BATTER")
+        rec["bowling_class"] = ir[1] if ir else ("SPIN" if "spin" in str(rec.get("bowling_style") or "").lower() else ("PACE" if "fast" in str(rec.get("bowling_style") or "").lower() or "medium" in str(rec.get("bowling_style") or "").lower() else "NONE"))
+        rec["_c_norm"] = _norm_name_txt(rec["canonical_name"])
+        rec["_f_norm"] = _norm_name_txt(rec.get("full_name"))
+        rec["_u_norm"] = _norm_name_txt(rec.get("unique_name"))
+        rec["_toks"] = rec["_c_norm"].split()
+    return records, df_to_records(v_df)
+
+
+def _resolve_player_queries(raw_names, team_pref=""):
+    if isinstance(raw_names, str):
+        tokens = [x.strip() for x in re.split(r"[,;\n]+", raw_names) if x.strip()]
+    else:
+        tokens = [str(x).strip() for x in (raw_names or []) if str(x).strip()]
+
+    t_low = str(team_pref or "").strip().lower()
+
+    def _score_cand(r, q_norm, exact_bonus):
+        same_t = 1 if (t_low and (str(r.get("nationality") or "").lower() == t_low or str(r.get("main_team") or "").lower() == t_low)) else 0
+        return (exact_bonus, same_t, int(r.get("caps") or 0))
+
+    resolved, seen_ids, unmatched = [], set(), []
+    for raw in tokens:
+        qn = _norm_name_txt(raw)
+        if not qn:
+            continue
+        aliased = _norm_name_txt(COMMON_CRICKET_ALIASES.get(qn, ""))
+        q_toks = qn.split()
+
+        best_r, best_sc = None, (-1, -1, -1)
+        for r in PLAYER_LOOKUP_RECORDS:
+            if aliased and r["_c_norm"] == aliased:
+                sc = _score_cand(r, qn, 105)
+            elif r["_c_norm"] == qn or r["_f_norm"] == qn or r["_u_norm"] == qn:
+                sc = _score_cand(r, qn, 100)
+            elif len(q_toks) >= 2 and len(r["_toks"]) >= 2 and r["_toks"][-1] == q_toks[-1] and (r["_toks"][0].startswith(q_toks[0][0]) or q_toks[0].startswith(r["_toks"][0][0])):
+                sc = _score_cand(r, qn, 85)
+            elif len(q_toks) == 1 and len(r["_toks"]) >= 1 and r["_toks"][-1] == qn:
+                sc = _score_cand(r, qn, 75)
+            elif len(qn) >= 4 and (qn in r["_c_norm"] or qn in r["_f_norm"]):
+                sc = _score_cand(r, qn, 65)
+            else:
+                continue
+            if sc > best_sc:
+                best_sc = sc
+                best_r = r
+
+        if best_r is None and len(qn) >= 4:
+            all_names = [r["_c_norm"] for r in PLAYER_LOOKUP_RECORDS]
+            close = difflib.get_close_matches(qn, all_names, n=3, cutoff=0.78)
+            if close:
+                cand_pool = [r for r in PLAYER_LOOKUP_RECORDS if r["_c_norm"] in close]
+                best_r = max(cand_pool, key=lambda r: _score_cand(r, qn, 50))
+
+        if best_r is not None:
+            pid = best_r["player_id"]
+            if pid not in seen_ids:
+                seen_ids.add(pid)
+                resolved.append({
+                    "query": raw,
+                    "player_id": pid,
+                    "canonical_name": best_r["canonical_name"],
+                    "full_name": best_r.get("full_name"),
+                    "nationality": best_r.get("nationality") or best_r.get("main_team"),
+                    "tactical_role": best_r["tactical_role"],
+                    "bowling_class": best_r["bowling_class"],
+                    "caps": int(best_r.get("caps") or 0),
+                })
+        else:
+            unmatched.append(raw)
+    return resolved, unmatched
+
+
+def _build_team_candidates(team_name, before_date, fmt, pool_mode="active_pool", pool_exp="fmt_played", filter_inj=True, custom_pids=None):
+    bdate_esc = sql_escape(before_date)
+    fmt_esc = sql_escape(fmt)
+    ref_yr = max(2021, int(before_date[:4]) - 3)
+    dyn_since = f"{ref_yr}-01-01"
+
+    def _generic_roles_for_pids(pids):
+        if not pids:
+            return pd.DataFrame()
+        pids_sql = ", ".join([f"'{sql_escape(p)}'" for p in pids])
+        india_map = INDIA_POOL.pool_df.set_index("player_id")
+        intl_spinners = {
+            "NM Lyon", "A Zampa", "MP Kuhnemann", "T Murphy", "GJ Maxwell", "C Connolly",
+            "M Theekshana", "PWH de Silva", "DN Wellalage", "MJ Santner", "R Ravindra", "GP Phillips",
+            "KA Maharaj", "T Shamsi", "AK Markram", "AU Rashid", "MM Ali", "J Leach",
+            "TW Hartley", "Shoaib Bashir", "Rashid Khan", "Mujeeb Ur Rahman", "Noor Ahmad",
+            "Mohammad Nabi", "Abrar Ahmed", "Sajid Khan", "Noman Ali", "Shadab Khan",
+        }
+        intl_pacers = {"SM Boland", "PJ Cummins", "MA Starc", "JR Hazlewood", "MG Neser", "C Green", "MR Marsh", "BA Stokes"}
+        with db_lock:
+            st_df = con.execute(f"""
+                WITH pm AS (
+                    SELECT player_id,
+                           COUNT(DISTINCT match_id) AS caps,
+                           MAX(CAST(start_date AS VARCHAR)) AS last_dt,
+                           AVG(COALESCE(runs_scored, 0)) AS rpm,
+                           AVG(COALESCE(wickets_credited, 0)) AS wpm,
+                           SUM(COALESCE(stumpings_taken, 0)) AS stumpings,
+                           COALESCE(AVG(CASE WHEN match_format IN ('ODI','T20') AND has_bowled_num > 0 THEN (CASE WHEN pp_bowl_econ > 0 THEN 1.0 ELSE 0.0 END) END), 0.75) AS wb_pp_rate,
+                           MODE(enriched_role) AS raw_role
+                    FROM read_parquet('{V6_PM_PARQUET}')
+                    WHERE player_id IN ({pids_sql}) AND CAST(start_date AS VARCHAR) < '{bdate_esc}'
+                    GROUP BY player_id
+                )
+                SELECT e.player_id, e.canonical_name, e.nationality,
+                       COALESCE(e.batting_hand, 'Right-hand bat') AS batting_hand,
+                       COALESCE(e.bowling_style, 'Unknown') AS bowling_style,
+                       COALESCE(e.pace_spin_class, 'Unknown') AS pace_spin_class,
+                       COALESCE(pm.caps, 0) AS team_matches,
+                       COALESCE(pm.last_dt, '') AS last_match_date,
+                       COALESCE(pm.rpm, 0.0) AS rpm,
+                       COALESCE(pm.wpm, 0.0) AS wpm,
+                       COALESCE(pm.stumpings, 0) AS stumpings,
+                       COALESCE(pm.wb_pp_rate, 0.75) AS wb_pp_rate,
+                       COALESCE(pm.raw_role, e.current_role, 'BATTER') AS raw_role
+                FROM read_parquet('{ENRICHED_PLAYER_PARQUET}') e
+                LEFT JOIN pm ON e.player_id = pm.player_id
+                WHERE e.player_id IN ({pids_sql})
+            """).df()
+        rows = []
+        for _, r in st_df.iterrows():
+            pid = r["player_id"]
+            if pid in india_map.index:
+                ir = india_map.loc[pid]
+                rows.append({
+                    "player_id": pid,
+                    "canonical_name": ir["canonical_name"],
+                    "tactical_role": ir["tactical_role"],
+                    "bowling_class": ir["bowling_class"],
+                    "is_lhb": int(ir["is_lhb"]),
+                    "team_matches": int(ir["india_matches"]),
+                    "last_match_date": str(ir["last_india_date"])[:10],
+                })
+                continue
+            cname = str(r["canonical_name"])
+            bs = str(r["bowling_style"]).lower()
+            pc = str(r["pace_spin_class"]).lower()
+            rr = str(r["raw_role"]).lower()
+            if cname in intl_spinners:
+                is_spin = True
+            elif cname in intl_pacers:
+                is_spin = False
+            else:
+                is_spin = any(k in bs for k in ("spin", "orthodox", "break", "chinaman")) or "spin" in pc or (float(r["wb_pp_rate"]) < 0.45)
+            if int(r["stumpings"]) >= 3 or "keeper" in rr:
+                role, bcls = "WICKETKEEPER", "NONE"
+            elif float(r["rpm"]) >= 15.0 and float(r["wpm"]) >= 0.45:
+                role, bcls = "ALLROUNDER", ("SPIN" if is_spin else "PACE")
+            elif float(r["wpm"]) >= 0.65 or "bowler" in rr:
+                bcls = "SPIN" if is_spin else "PACE"
+                role = "SPIN_BOWLER" if bcls == "SPIN" else "PACE_BOWLER"
+            else:
+                role, bcls = "BATTER", "NONE"
+            rows.append({
+                "player_id": pid,
+                "canonical_name": r["canonical_name"],
+                "tactical_role": role,
+                "bowling_class": bcls,
+                "is_lhb": 1 if "left" in str(r["batting_hand"]).lower() else 0,
+                "team_matches": int(r["team_matches"]),
+                "last_match_date": str(r["last_match_date"])[:10],
+            })
+        return pd.DataFrame(rows)
+
+    if pool_mode == "sl_2026_official" and team_name == "India":
+        sub = INDIA_POOL.pool_df[INDIA_POOL.pool_df["player_id"].isin(SL_2026_OFFICIAL_SET)].copy()
+        if filter_inj:
+            sub = sub[sub.apply(lambda r: INDIA_POOL.is_player_available(r["canonical_name"], before_date, fmt), axis=1)].copy()
+        return sub.reset_index(drop=True)
+
+    if pool_mode == "custom_squad" and custom_pids:
+        df = _generic_roles_for_pids(list(dict.fromkeys(custom_pids)))
+        if filter_inj and team_name == "India" and len(df) > 0:
+            df = df[df.apply(lambda r: INDIA_POOL.is_player_available(r["canonical_name"], before_date, fmt), axis=1)].copy()
+        return df.reset_index(drop=True)
+
+    if team_name == "India":
+        min_caps = 10 if pool_exp == "caps10" else (5 if pool_exp == "caps5" else 1)
+        active = INDIA_POOL.get_active_india_pool(active_india_since=dyn_since, min_india_matches=min_caps)
+        if pool_exp == "fmt_played":
+            with db_lock:
+                fmt_pids = set(
+                    r[0] for r in con.execute(
+                        f"SELECT DISTINCT player_id FROM read_parquet('{V6_PM_PARQUET}') WHERE team_name='India' AND match_format='{fmt_esc}' AND CAST(start_date AS VARCHAR) >= '{sql_escape(dyn_since)}' AND CAST(start_date AS VARCHAR) < '{bdate_esc}'"
+                    ).fetchall()
+                )
+            active = active[active["player_id"].isin(fmt_pids)].copy()
+        if filter_inj:
+            active = active[active.apply(lambda r: INDIA_POOL.is_player_available(r["canonical_name"], before_date, fmt), axis=1)].copy()
+        active = active.sort_values(["india_matches", "last_india_date"], ascending=[False, False])
+        role_quotas = {"BATTER": 14, "WICKETKEEPER": 6, "ALLROUNDER": 10, "PACE_BOWLER": 14, "SPIN_BOWLER": 8}
+        return pd.concat([active[active["tactical_role"] == r].head(q) for r, q in role_quotas.items()]).drop_duplicates("player_id").reset_index(drop=True)
+
+    # Generic active international pool for any non-India team
+    t_esc = sql_escape(team_name)
+    min_caps = 10 if pool_exp == "caps10" else (5 if pool_exp == "caps5" else 1)
+    fmt_clause = f"AND match_format = '{fmt_esc}'" if pool_exp == "fmt_played" else ""
+    with db_lock:
+        pids_df = con.execute(f"""
+            SELECT player_id, COUNT(DISTINCT match_id) AS caps, MAX(CAST(start_date AS VARCHAR)) AS last_dt
+            FROM read_parquet('{V6_PM_PARQUET}')
+            WHERE team_name = '{t_esc}'
+              AND CAST(start_date AS VARCHAR) >= '{sql_escape(dyn_since)}'
+              AND CAST(start_date AS VARCHAR) < '{bdate_esc}'
+              {fmt_clause}
+            GROUP BY player_id
+            HAVING COUNT(DISTINCT match_id) >= {min_caps}
+            ORDER BY caps DESC, last_dt DESC
+            LIMIT 45
+        """).df()
+    df = _generic_roles_for_pids(pids_df["player_id"].tolist())
+    if len(df) > 0:
+        df = df.sort_values(["team_matches", "last_match_date"], ascending=[False, False]).reset_index(drop=True)
+    return df
+
+
+def _compute_future_context_overrides(all_pids, all_teams, focus_team, opp_team, before_date, fmt, venue_name="", home_mode="auto", comp_tier="auto", sync_ctx=False):
+    """Computes causal (< before_date) future-fixture context values when venue, condition, tier, or sync is set."""
+    use_override = bool(venue_name) or (home_mode != "auto") or (comp_tier != "auto") or sync_ctx
+    if not use_override or not all_pids:
+        return {}
+
+    bdate_esc = sql_escape(before_date)
+    fmt_esc = sql_escape(fmt)
+    pids_sql = ", ".join([f"'{sql_escape(p)}'" for p in all_pids])
+
+    with db_lock:
+        venue_pf = None
+        player_venue_map = {}
+        if venue_name:
+            v_esc = sql_escape(venue_name)
+            row_pf = con.execute(f"""
+                SELECT AVG(venue_historical_park_factor)
+                FROM read_parquet('{V6_PM_PARQUET}')
+                WHERE canonical_venue_name = '{v_esc}' AND match_format = '{fmt_esc}' AND CAST(start_date AS VARCHAR) < '{bdate_esc}'
+            """).fetchone()
+            if row_pf and row_pf[0] is not None:
+                venue_pf = float(row_pf[0])
+            else:
+                row_pf2 = con.execute(f"""
+                    SELECT AVG(venue_historical_park_factor)
+                    FROM read_parquet('{V6_PM_PARQUET}')
+                    WHERE canonical_venue_name = '{v_esc}' AND CAST(start_date AS VARCHAR) < '{bdate_esc}'
+                """).fetchone()
+                venue_pf = float(row_pf2[0]) if (row_pf2 and row_pf2[0] is not None) else 1.0
+
+            pv_df = con.execute(f"""
+                SELECT player_id, COUNT(DISTINCT match_id) AS vm,
+                       AVG(CASE WHEN has_batted_num > 0 THEN runs_scored END) AS v_avg
+                FROM read_parquet('{V6_PM_PARQUET}')
+                WHERE player_id IN ({pids_sql}) AND canonical_venue_name = '{v_esc}' AND CAST(start_date AS VARCHAR) < '{bdate_esc}'
+                GROUP BY player_id
+            """).df()
+            for _, rv in pv_df.iterrows():
+                player_venue_map[rv["player_id"]] = (1.0 if int(rv["vm"]) > 0 else 0.0, float(rv["v_avg"]) if pd.notna(rv["v_avg"]) else 0.0)
+
+        opp_stats_cache = {}
+        if sync_ctx:
+            for vs_team in {t for t in [opp_team, focus_team] if t and t != "NONE"}:
+                vs_esc = sql_escape(vs_team)
+                orow = con.execute(f"""
+                    SELECT AVG(opp_bat_baseline_avg), AVG(opp_bowl_baseline_econ),
+                           AVG(opposition_batting_quality_index), AVG(opposition_bowling_quality_index)
+                    FROM read_parquet('{V6_PM_PARQUET}')
+                    WHERE opposition_team = '{vs_esc}' AND match_format = '{fmt_esc}' AND CAST(start_date AS VARCHAR) < '{bdate_esc}'
+                """).fetchone()
+                if orow and orow[0] is not None:
+                    opp_stats_cache[vs_team] = {
+                        "opp_bat_baseline_avg": float(orow[0]),
+                        "opp_bowl_baseline_econ": float(orow[1]),
+                        "opposition_batting_quality_index": float(orow[2]),
+                        "opposition_bowling_quality_index": float(orow[3]),
+                    }
+
+        recency_map = {}
+        if sync_ctx:
+            dt_ref = datetime.strptime(before_date[:10], "%Y-%m-%d")
+            d90 = (dt_ref - timedelta(days=90)).strftime("%Y-%m-%d")
+            d365 = (dt_ref - timedelta(days=365)).strftime("%Y-%m-%d")
+            rec_df = con.execute(f"""
+                SELECT player_id,
+                       MAX(CAST(start_date AS VARCHAR)) AS last_dt,
+                       COUNT(DISTINCT CASE WHEN CAST(start_date AS VARCHAR) >= '{d90}' THEN match_id END) AS m90,
+                       COUNT(DISTINCT CASE WHEN CAST(start_date AS VARCHAR) >= '{d365}' THEN match_id END) AS m365
+                FROM read_parquet('{V6_PM_PARQUET}')
+                WHERE player_id IN ({pids_sql}) AND CAST(start_date AS VARCHAR) < '{bdate_esc}'
+                GROUP BY player_id
+            """).df()
+            for _, rr in rec_df.iterrows():
+                try:
+                    days_gap = max(0, (dt_ref - datetime.strptime(str(rr["last_dt"])[:10], "%Y-%m-%d")).days)
+                except Exception:
+                    days_gap = 30
+                recency_map[rr["player_id"]] = {
+                    "matches_last_90d": float(rr["m90"]),
+                    "matches_last_365d": float(rr["m365"]),
+                    "days_since_last_match_log": float(np.log1p(days_gap)),
+                }
+
+    overrides = {}
+    for pid, team_n in zip(all_pids, all_teams):
+        ov = {}
+        if venue_name:
+            ov["venue_historical_park_factor"] = venue_pf
+            has_vh, avg_vh = player_venue_map.get(pid, (0.0, 0.0))
+            ov["venue_player_has_history"] = has_vh
+            ov["venue_player_prior_avg_runs"] = avg_vh
+        if home_mode != "auto":
+            is_focus = (team_n == focus_team)
+            if home_mode == "neutral":
+                ov["is_home_num"], ov["is_neutral_num"] = 0.0, 1.0
+            elif home_mode == "home":
+                ov["is_home_num"], ov["is_neutral_num"] = (1.0 if is_focus else 0.0), 0.0
+            elif home_mode == "away":
+                ov["is_home_num"], ov["is_neutral_num"] = (0.0 if is_focus else 1.0), 0.0
+        if comp_tier != "auto":
+            ov["competition_tier"] = float(comp_tier)
+        if sync_ctx:
+            if pid in recency_map:
+                ov.update(recency_map[pid])
+            vs = opp_team if team_n == focus_team else focus_team
+            if vs in opp_stats_cache:
+                ov.update(opp_stats_cache[vs])
+        overrides[pid] = ov
+    return overrides
+
 
 def df_to_records(df):
     records = []
@@ -158,6 +569,10 @@ def sql_escape(val):
     return str(val).replace("'", "''")
 
 
+PLAYER_LOOKUP_RECORDS, TOP_VENUES_LIST = _load_player_and_venue_lookups()
+PLAYER_BY_ID = {r["player_id"]: r for r in PLAYER_LOOKUP_RECORDS}
+
+
 def _scale_matrix(arr, center, scale, scaler_type):
     z = ((arr.astype(np.float32) - center) / scale).astype(np.float32)
     if scaler_type == "robust":
@@ -175,10 +590,11 @@ def _build_hybrid_slice(hist_df, fmt_id, seq_len):
     return comb.reset_index(drop=True)
 
 
-def _fetch_v6_inputs(pids, before_date, fmt, target_match_id=None):
+def _fetch_v6_inputs(pids, before_date, fmt, target_match_id=None, future_overrides=None):
     """
     Constructs Exp 6 inputs for `pids` strictly < `before_date` (using target match's
-    exact pre-match context row when `target_match_id` is supplied and present in v6).
+    exact pre-match context row when `target_match_id` is supplied and present in v6, or
+    optional causal `future_overrides` per player_id for future fixtures).
     """
     n_tot = len(pids)
     fmt_id = Config.FORMAT_MAP.get(fmt, 2)
@@ -222,6 +638,7 @@ def _fetch_v6_inputs(pids, before_date, fmt, target_match_id=None):
     ctxs_scaled = np.zeros((n_tot, len(CTX_COLS)), dtype=np.float32)
     roles = np.zeros(n_tot, dtype=np.int64)
 
+    ctx_idx_map = {col: j for j, col in enumerate(CTX_COLS)}
     hist_by_pid = {pid: grp for pid, grp in hist_df.groupby("player_id", sort=False)} if len(hist_df) > 0 else {}
     for idx, pid in enumerate(pids):
         grp = hist_by_pid.get(pid)
@@ -239,7 +656,12 @@ def _fetch_v6_inputs(pids, before_date, fmt, target_match_id=None):
         elif grp is not None and len(grp) > 0:
             same_fmt = grp[grp["format_idx"] == fmt_id]
             last_row = same_fmt.iloc[-1] if len(same_fmt) > 0 else grp.iloc[-1]
-            raw_ctx = last_row[CTX_COLS].values.astype(np.float32)
+            raw_ctx = last_row[CTX_COLS].values.astype(np.float32).copy()
+            if future_overrides and pid in future_overrides:
+                for col, val in future_overrides[pid].items():
+                    j = ctx_idx_map.get(col)
+                    if j is not None and val is not None:
+                        raw_ctx[j] = float(val)
             ctxs_scaled[idx] = _scale_matrix(raw_ctx, SC0["ctx_center"], SC0["ctx_scale"], SC0["scaler_type"])
             roles[idx] = Config.ROLE_MAP.get(str(last_row["enriched_role"]), 0)
 
@@ -406,6 +828,344 @@ def _top_incoming_attention(node_idx, pids, names, teams, ens_out, pair_meta, to
     return out
 
 
+def _parse_pid_list(val):
+    if not val:
+        return []
+    if isinstance(val, str):
+        return [x.strip() for x in re.split(r"[,;\s]+", val) if x.strip()]
+    return [str(x).strip() for x in val if str(x).strip()]
+
+
+def _fetch_opponent_xi(opponent, before_date, fmt, custom_opp_pids=None):
+    if custom_opp_pids:
+        pids = [p for p in dict.fromkeys(custom_opp_pids) if p in PLAYER_BY_ID]
+        names = [PLAYER_BY_ID[p]["canonical_name"] for p in pids]
+        if pids:
+            return pids, names, f"Custom {opponent or 'Opponent'} XI ({len(pids)} players)"
+    if not opponent or opponent == "NONE":
+        return [], [], None
+    opp_esc = sql_escape(opponent)
+    bdate_esc = sql_escape(before_date)
+    with db_lock:
+        opp_mid_df = con.execute(f"""
+            SELECT match_id, match_format, CAST(start_date AS VARCHAR) AS start_date
+            FROM read_parquet('{V6_PM_PARQUET}')
+            WHERE team_name = '{opp_esc}' AND CAST(start_date AS VARCHAR) < '{bdate_esc}'
+            ORDER BY CASE WHEN match_format = '{sql_escape(fmt)}' THEN 0 ELSE 1 END ASC, start_date DESC
+            LIMIT 1
+        """).df()
+        if len(opp_mid_df) > 0:
+            ref_mid = str(opp_mid_df.iloc[0]["match_id"])
+            info = f"{opponent} XI from {str(opp_mid_df.iloc[0]['start_date'])[:10]} ({opp_mid_df.iloc[0]['match_format']}, match {ref_mid})"
+            opp_df = con.execute(f"""
+                SELECT f.player_id, pm.canonical_name
+                FROM read_parquet('{V6_PM_PARQUET}') f
+                JOIN dim_player_master pm ON f.player_id = pm.player_id
+                WHERE f.match_id = '{sql_escape(ref_mid)}' AND f.team_name = '{opp_esc}'
+                ORDER BY COALESCE(f.batting_position_clean, 99)
+                LIMIT 11
+            """).df()
+            return opp_df["player_id"].tolist(), opp_df["canonical_name"].tolist(), info
+    return [], [], None
+
+
+def _score_and_solve_stage(
+    cand_df,
+    target_size,
+    bounds,
+    focus_team,
+    opponent,
+    opp_pids,
+    opp_names,
+    opp_match_info,
+    before_date,
+    fmt,
+    venue_name,
+    home_mode,
+    comp_tier,
+    sync_ctx,
+    synergy_weight,
+    strict_bounds,
+    official_compare_set,
+):
+    if len(cand_df) < target_size:
+        return None, f"Only {len(cand_df)} eligible players available for size {target_size}."
+
+    n_ind = len(cand_df)
+    cand_pids = cand_df["player_id"].tolist()
+    cand_names = cand_df["canonical_name"].tolist()
+    all_pids = cand_pids + opp_pids
+    all_names = cand_names + opp_names
+    all_teams = [focus_team] * n_ind + [opponent or "Opponent"] * len(opp_pids)
+
+    future_ov = _compute_future_context_overrides(
+        all_pids, all_teams, focus_team, opponent, before_date, fmt,
+        venue_name=venue_name, home_mode=home_mode, comp_tier=comp_tier, sync_ctx=sync_ctx,
+    )
+    seqs_s, ctxs_s, roles, _ = _fetch_v6_inputs(all_pids, before_date, fmt, target_match_id=None, future_overrides=future_ov)
+    ei, ea, pair_meta, n_opp_edges = _fetch_bipartite_edges(all_pids, all_teams, before_date, match_id=None)
+    ens_out = _score_bipartite_ensemble(seqs_s, ctxs_s, roles, fmt, ei, ea)
+
+    raw_val = ens_out["raw_val"][:n_ind]
+    ratings = 50.0 + (raw_val - raw_val.min()) / (raw_val.max() - raw_val.min() + 1e-6) * 45.0
+    ind_emb = ens_out["mean_emb"][:n_ind]
+    lhb = torch.tensor(cand_df["is_lhb"].values)
+    bc = [{"PACE": 1, "SPIN": 2, "NONE": 0}.get(c, 0) for c in cand_df["bowling_class"].values]
+    S = EXP6_MODELS[0][1].extract_synergy_matrix(ind_emb, lhb, bc).numpy()
+
+    pr_ind = ens_out["pred_runs"][:n_ind]
+    pr_std = ens_out["runs_std"][:n_ind]
+    pw_ind = ens_out["pred_wkts"][:n_ind]
+    pw_std = ens_out["wkts_std"][:n_ind]
+
+    cand_df = cand_df.copy()
+    cand_df["pred_runs"] = np.round(pr_ind, 1)
+    cand_df["runs_std"] = np.round(pr_std, 2)
+    cand_df["pi90_low"] = np.round(np.maximum(0.0, pr_ind - PI90_HALFWIDTH), 1)
+    cand_df["pi90_high"] = np.round(pr_ind + PI90_HALFWIDTH, 1)
+    cand_df["pred_wkts"] = np.round(pw_ind, 2)
+    cand_df["wkts_std"] = np.round(pw_std, 3)
+    cand_df["model_rating"] = np.round(ratings, 1)
+    cand_df["in_official_squad"] = cand_df["player_id"].isin(official_compare_set)
+
+    top_attn_by_pid = {}
+    if len(opp_pids) > 0:
+        for idx_p in range(n_ind):
+            top_attn_by_pid[cand_pids[idx_p]] = _top_incoming_attention(
+                idx_p, all_pids, all_names, all_teams, ens_out, pair_meta, top_k=2
+            )
+    cand_df["top_h2h_attn"] = [top_attn_by_pid.get(p, []) for p in cand_pids]
+
+    opt = PlayingXIOptimizer(cand_df, ratings, S, synergy_weight=synergy_weight)
+    res = opt.solve(
+        format_name=fmt,
+        target_size=target_size,
+        k_pace=bounds["k_pace"],
+        k_spin=bounds["k_spin"],
+        min_keepers=bounds["min_keepers"],
+        max_keepers=bounds["max_keepers"],
+        min_spec_batters=bounds["min_spec_batters"],
+        max_spec_batters=bounds["max_spec_batters"],
+        min_allrounders=bounds["min_allrounders"],
+        max_allrounders=bounds["max_allrounders"],
+        min_spec_bowlers=bounds["min_spec_bowlers"],
+        max_spec_bowlers=bounds["max_spec_bowlers"],
+        min_bowlers=bounds["min_bowlers"],
+        min_batters=bounds["min_batters"],
+        adaptive_clamp=not strict_bounds,
+    )
+    if res is None or (strict_bounds and not res.get("success", False)):
+        return None, (res.get("error", "Infeasible MILP constraints") if res else "Not enough candidates")
+
+    sel_cols = [
+        "player_id", "canonical_name", "tactical_role", "bowling_class",
+        "pred_runs", "runs_std", "pi90_low", "pi90_high",
+        "pred_wkts", "wkts_std", "model_rating", "in_official_squad", "top_h2h_attn",
+    ]
+    sel = res["selected_xi"][sel_cols]
+    sel_ids_set = set(sel["player_id"].tolist())
+    bench_df = cand_df[~cand_df["player_id"].isin(sel_ids_set)][sel_cols].sort_values("model_rating", ascending=False)
+    all_cands_sorted = cand_df[sel_cols].sort_values("model_rating", ascending=False)
+
+    opp_preds = []
+    if len(opp_pids) > 0:
+        opp_raw = ens_out["raw_val"][n_ind:]
+        opp_rat = 50.0 + (opp_raw - opp_raw.min()) / (opp_raw.max() - opp_raw.min() + 1e-6) * 45.0
+        for oi, opid in enumerate(opp_pids):
+            gi = n_ind + oi
+            pr_o = float(ens_out["pred_runs"][gi])
+            pw_o = float(ens_out["pred_wkts"][gi])
+            info_rec = PLAYER_BY_ID.get(opid, {})
+            opp_preds.append({
+                "player_id": opid,
+                "canonical_name": opp_names[oi],
+                "tactical_role": info_rec.get("tactical_role", "PLAYER"),
+                "bowling_class": info_rec.get("bowling_class", "NONE"),
+                "pred_runs": round(pr_o, 1),
+                "runs_std": round(float(ens_out["runs_std"][gi]), 2),
+                "pi90_low": round(max(0.0, pr_o - PI90_HALFWIDTH), 1),
+                "pi90_high": round(pr_o + PI90_HALFWIDTH, 1),
+                "pred_wkts": round(pw_o, 2),
+                "wkts_std": round(float(ens_out["wkts_std"][gi]), 3),
+                "model_rating": round(float(opp_rat[oi]), 1),
+                "top_h2h_attn": _top_incoming_attention(gi, all_pids, all_names, all_teams, ens_out, pair_meta, top_k=2),
+            })
+
+    return {
+        "pool_size": int(n_ind),
+        "objective_value": round(res["objective_value"], 2),
+        "total_synergy": round(res["total_synergy"], 2),
+        "graph_edges": int(n_opp_edges),
+        "role_tally": res.get("role_tally", {}),
+        "official_squad_overlap": int(sel["in_official_squad"].sum()),
+        "selected": df_to_records(sel),
+        "bench": df_to_records(bench_df),
+        "all_candidates": df_to_records(all_cands_sorted),
+        "opponent_predictions": opp_preds,
+    }, None
+
+
+def _execute_future_team_pipeline(params):
+    pget = lambda k, d="": params.get(k, d) if params.get(k) not in (None, "") else d
+    def _pint(k, d):
+        v = params.get(k)
+        return int(v) if v not in (None, "") else int(d)
+    def _pbool(k, d=True):
+        v = params.get(k)
+        if v is None or v == "":
+            return d
+        if isinstance(v, bool):
+            return v
+        return str(v).lower() in ("1", "true", "yes", "on")
+
+    focus_team = str(pget("team", "India"))
+    fmt = str(pget("format", "ODI"))
+    target_size = _pint("target_size", 11)
+    workflow_mode = str(pget("workflow_mode", "single"))
+    pool_mode = str(pget("pool_mode", "active_pool"))
+    pool_exp = str(pget("pool_exp", "fmt_played"))
+    synergy_weight = float(pget("synergy_weight", 0.0))
+    before_date = str(pget("before_date", "2026-12-05"))
+    opponent = str(pget("opponent", "Sri Lanka"))
+    venue_name = str(pget("venue", "")).strip()
+    home_mode = str(pget("home_mode", "auto"))
+    comp_tier = str(pget("comp_tier", "auto"))
+    sync_ctx = _pbool("sync_ctx", False)
+    filter_inj = _pbool("filter_inj", True)
+    strict_bounds = _pbool("strict", True)
+    custom_pids = _parse_pid_list(params.get("custom_pids"))
+    custom_opp_pids = _parse_pid_list(params.get("opp_pids"))
+
+    defaults = PlayingXIOptimizer.standard_bcci_rules(fmt, target_size)
+    xi_bounds = {
+        "min_spec_batters": _pint("min_spec_batters", defaults["min_spec_batters"]),
+        "max_spec_batters": _pint("max_spec_batters", defaults["max_spec_batters"]),
+        "min_keepers": _pint("min_keepers", defaults["min_keepers"]),
+        "max_keepers": _pint("max_keepers", defaults["max_keepers"]),
+        "min_allrounders": _pint("min_allrounders", defaults["min_allrounders"]),
+        "max_allrounders": _pint("max_allrounders", defaults["max_allrounders"]),
+        "min_spec_bowlers": _pint("min_spec_bowlers", defaults["min_spec_bowlers"]),
+        "max_spec_bowlers": _pint("max_spec_bowlers", defaults["max_spec_bowlers"]),
+        "k_pace": _pint("k_pace", defaults["k_pace"]),
+        "k_spin": _pint("k_spin", defaults["k_spin"]),
+        "min_bowlers": _pint("min_bowlers", defaults["min_bowlers"]),
+        "min_batters": _pint("min_batters", defaults["min_batters"]),
+    }
+
+    opp_pids, opp_names, opp_match_info = _fetch_opponent_xi(opponent, before_date, fmt, custom_opp_pids=custom_opp_pids)
+    compare_set = set(custom_pids) if custom_pids else (SL_2026_OFFICIAL_SET if (focus_team == "India" and opponent == "Sri Lanka") else set())
+    ctx_summary = {
+        "team": focus_team,
+        "opponent": opponent,
+        "format": fmt,
+        "before_date": before_date,
+        "venue": venue_name or "Auto (Player Latest)",
+        "home_mode": home_mode,
+        "comp_tier": comp_tier,
+        "sync_ctx": sync_ctx,
+        "context_override_active": bool(venue_name) or (home_mode != "auto") or (comp_tier != "auto") or sync_ctx,
+    }
+
+    if workflow_mode == "two_stage":
+        sq_defs = PlayingXIOptimizer.standard_bcci_rules(fmt, 15)
+        squad_bounds = {
+            "min_spec_batters": _pint("squad_min_bat", 5),
+            "max_spec_batters": _pint("squad_max_bat", 5),
+            "min_keepers": _pint("squad_min_wk", 2),
+            "max_keepers": _pint("squad_max_wk", 2),
+            "min_allrounders": _pint("squad_min_ar", 3),
+            "max_allrounders": _pint("squad_max_ar", 3),
+            "min_spec_bowlers": _pint("squad_min_sbw", 5),
+            "max_spec_bowlers": _pint("squad_max_sbw", 5),
+            "k_pace": _pint("squad_k_pace", sq_defs["k_pace"]),
+            "k_spin": _pint("squad_k_spin", sq_defs["k_spin"]),
+            "min_bowlers": _pint("squad_min_bowlers", sq_defs["min_bowlers"]),
+            "min_batters": _pint("squad_min_batters", sq_defs["min_batters"]),
+        }
+        cand_a = _build_team_candidates(focus_team, before_date, fmt, pool_mode="active_pool", pool_exp=pool_exp, filter_inj=filter_inj)
+        stage_a, err_a = _score_and_solve_stage(
+            cand_a, 15, squad_bounds, focus_team, opponent, opp_pids, opp_names, opp_match_info,
+            before_date, fmt, venue_name, home_mode, comp_tier, sync_ctx, synergy_weight, strict_bounds, compare_set,
+        )
+        if err_a:
+            return {"error": f"Stage A (15-Squad): {err_a}"}, 400
+
+        if pool_mode == "sl_2026_official" and focus_team == "India":
+            cand_b = _build_team_candidates(focus_team, before_date, fmt, pool_mode="sl_2026_official", pool_exp=pool_exp, filter_inj=filter_inj)
+            stage_b_source = "Official BCCI SL 2026 15-Squad"
+        elif len(custom_pids) >= 11:
+            cand_b = _build_team_candidates(focus_team, before_date, fmt, pool_mode="custom_squad", pool_exp=pool_exp, filter_inj=filter_inj, custom_pids=custom_pids)
+            stage_b_source = f"Custom Announced Squad ({len(cand_b)} players)"
+        else:
+            own_15_pids = [p["player_id"] for p in stage_a["selected"]]
+            cand_b = cand_a[cand_a["player_id"].isin(own_15_pids)].reset_index(drop=True)
+            stage_b_source = "Stage A Model's Own 15-Squad"
+
+        xi_11_defs = PlayingXIOptimizer.standard_bcci_rules(fmt, 11)
+        xi_stage_bounds = {k: _pint(k, xi_11_defs[k]) if params.get(k) not in (None, "") else xi_11_defs[k] for k in xi_11_defs}
+        if target_size == 11:
+            xi_stage_bounds = xi_bounds
+
+        stage_b, err_b = _score_and_solve_stage(
+            cand_b, 11, xi_stage_bounds, focus_team, opponent, opp_pids, opp_names, opp_match_info,
+            before_date, fmt, venue_name, home_mode, comp_tier, sync_ctx, synergy_weight, strict_bounds, compare_set,
+        )
+        if err_b:
+            return {"error": f"Stage B (11-XI from {stage_b_source}): {err_b}"}, 400
+
+        return {
+            "workflow_mode": "two_stage",
+            "model_used": f"Exp 6 3-Seed BipartiteV6_GRU_GATCN (Role-MILP λ={synergy_weight:.2f})",
+            "pool_mode": pool_mode,
+            "match_context": ctx_summary,
+            "opponent_context": opp_match_info or "No opponent nodes selected (self-loop inference)",
+            "pi90_halfwidth": round(PI90_HALFWIDTH, 2),
+            "stage_a_own_squad": stage_a,
+            "stage_b_source": stage_b_source,
+            "stage_b_playing_xi": stage_b,
+            "selected": stage_b["selected"],
+            "bench": stage_b["bench"],
+            "role_tally": stage_b["role_tally"],
+            "official_squad_overlap": stage_a["official_squad_overlap"],
+            "has_official_compare": len(compare_set) > 0,
+            "candidate_pool_size": stage_a["pool_size"],
+            "graph_edges": stage_b["graph_edges"],
+            "objective_value": stage_b["objective_value"],
+            "total_synergy": stage_b["total_synergy"],
+            "opponent_predictions": stage_b["opponent_predictions"],
+        }, 200
+
+    cand_df = _build_team_candidates(
+        focus_team, before_date, fmt, pool_mode=pool_mode, pool_exp=pool_exp, filter_inj=filter_inj, custom_pids=custom_pids
+    )
+    res, err = _score_and_solve_stage(
+        cand_df, target_size, xi_bounds, focus_team, opponent, opp_pids, opp_names, opp_match_info,
+        before_date, fmt, venue_name, home_mode, comp_tier, sync_ctx, synergy_weight, strict_bounds, compare_set,
+    )
+    if err:
+        return {"error": err}, 400
+
+    return {
+        "workflow_mode": "single",
+        "model_used": f"Exp 6 3-Seed BipartiteV6_GRU_GATCN (Role-MILP λ={synergy_weight:.2f})",
+        "pool_mode": pool_mode,
+        "match_context": ctx_summary,
+        "candidate_pool_size": res["pool_size"],
+        "opponent_context": opp_match_info or "No opponent nodes selected (self-loop inference)",
+        "graph_edges": res["graph_edges"],
+        "pi90_halfwidth": round(PI90_HALFWIDTH, 2),
+        "objective_value": res["objective_value"],
+        "total_synergy": res["total_synergy"],
+        "role_tally": res["role_tally"],
+        "official_squad_overlap": res["official_squad_overlap"],
+        "has_official_compare": len(compare_set) > 0,
+        "selected": res["selected"],
+        "bench": res["bench"],
+        "all_candidates": res["all_candidates"],
+        "opponent_predictions": res["opponent_predictions"],
+    }, 200
+
+
 class DashboardHandler(BaseHTTPRequestHandler):
     def log_message(self, format, *args):
         pass
@@ -426,6 +1186,27 @@ class DashboardHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(data)))
         self.end_headers()
         self.wfile.write(data)
+
+    def _read_json_body(self):
+        n = int(self.headers.get("Content-Length", "0") or 0)
+        if n <= 0:
+            return {}
+        raw = self.rfile.read(n).decode("utf-8")
+        return json.loads(raw) if raw.strip() else {}
+
+    def do_POST(self):
+        path = urllib.parse.urlparse(self.path).path
+        try:
+            body = self._read_json_body()
+            if path == "/api/resolve_players":
+                resolved, unmatched = _resolve_player_queries(body.get("names", ""), team_pref=body.get("team", ""))
+                return self._send_json({"resolved": resolved, "unmatched": unmatched})
+            if path in ("/api/optimize_team", "/api/predict_future_match"):
+                payload, code = _execute_future_team_pipeline(body)
+                return self._send_json(payload, code)
+            return self._send_json({"error": "Not found"}, 404)
+        except Exception as e:
+            return self._send_json({"error": str(e)}, 500)
 
     def do_GET(self):
         parsed = urllib.parse.urlparse(self.path)
@@ -450,11 +1231,22 @@ class DashboardHandler(BaseHTTPRequestHandler):
                     formats = [r[0] for r in con.execute("SELECT DISTINCT match_format FROM dim_match ORDER BY 1").fetchall()]
                     teams = [r[0] for r in con.execute("SELECT DISTINCT team_1 FROM dim_match UNION SELECT DISTINCT team_2 FROM dim_match ORDER BY 1").fetchall()]
                     years = [str(r[0]) for r in con.execute("SELECT DISTINCT strftime(start_date, '%Y') AS y FROM dim_match WHERE start_date IS NOT NULL ORDER BY y DESC").fetchall()]
+                sl_players = [
+                    {
+                        "player_id": pid,
+                        "canonical_name": PLAYER_BY_ID[pid]["canonical_name"],
+                        "tactical_role": PLAYER_BY_ID[pid]["tactical_role"],
+                        "bowling_class": PLAYER_BY_ID[pid]["bowling_class"],
+                    }
+                    for pid in SL_2026_OFFICIAL_SQUAD_IDS if pid in PLAYER_BY_ID
+                ]
                 return self._send_json({
                     "tables": table_counts,
                     "formats": formats,
                     "teams": teams,
                     "years": years,
+                    "venues": TOP_VENUES_LIST,
+                    "sl_2026_official_players": sl_players,
                     "seq_cols": SEQ_COLS,
                     "ctx_cols": CTX_COLS,
                     "edge_cols": EDGE_COLS,
@@ -876,178 +1668,14 @@ class DashboardHandler(BaseHTTPRequestHandler):
                     "fixtures": fixtures,
                 })
 
-            if path == "/api/optimize_team":
-                fmt = qget("format", "ODI")
-                target_size = int(qget("target_size", "11"))
-                pool_mode = qget("pool_mode", "active_pool")
-                pool_exp = qget("pool_exp", "caps5")
-                synergy_weight = float(qget("synergy_weight", "0.0"))
-                before_date = qget("before_date", "2026-12-05")
-                opponent = qget("opponent", "Sri Lanka")
-                filter_inj = qget("filter_inj", "1") == "1"
-                strict_bounds = qget("strict", "1") == "1"
+            if path == "/api/resolve_players":
+                resolved, unmatched = _resolve_player_queries(qget("names", ""), team_pref=qget("team", ""))
+                return self._send_json({"resolved": resolved, "unmatched": unmatched})
 
-                defaults = PlayingXIOptimizer.standard_bcci_rules(fmt, target_size)
-                def _qint(key, default_val):
-                    raw = qget(key, "")
-                    return int(raw) if raw != "" else int(default_val)
-
-                min_spec_batters = _qint("min_spec_batters", defaults["min_spec_batters"])
-                max_spec_batters = _qint("max_spec_batters", defaults["max_spec_batters"])
-                min_keepers = _qint("min_keepers", defaults["min_keepers"])
-                max_keepers = _qint("max_keepers", defaults["max_keepers"])
-                min_allrounders = _qint("min_allrounders", defaults["min_allrounders"])
-                max_allrounders = _qint("max_allrounders", defaults["max_allrounders"])
-                min_spec_bowlers = _qint("min_spec_bowlers", defaults["min_spec_bowlers"])
-                max_spec_bowlers = _qint("max_spec_bowlers", defaults["max_spec_bowlers"])
-                k_pace = _qint("k_pace", defaults["k_pace"])
-                k_spin = _qint("k_spin", defaults["k_spin"])
-                min_bowlers = _qint("min_bowlers", defaults["min_bowlers"])
-                min_batters = _qint("min_batters", defaults["min_batters"])
-
-                if pool_mode == "sl_2026_official":
-                    sub_pool = INDIA_POOL.pool_df[INDIA_POOL.pool_df["player_id"].isin(SL_2026_OFFICIAL_SET)].copy()
-                    if filter_inj:
-                        sub_pool = sub_pool[
-                            sub_pool.apply(lambda r: INDIA_POOL.is_player_available(r["canonical_name"], before_date, fmt), axis=1)
-                        ].copy()
-                    cand_df = sub_pool.reset_index(drop=True)
-                else:
-                    ref_yr = max(2021, int(before_date[:4]) - 3)
-                    dyn_since = f"{ref_yr}-01-01"
-                    min_caps = 10 if pool_exp == "caps10" else (5 if pool_exp == "caps5" else 1)
-                    active_india = INDIA_POOL.get_active_india_pool(active_india_since=dyn_since, min_india_matches=min_caps)
-                    if pool_exp == "fmt_played":
-                        with db_lock:
-                            fmt_pids = set(
-                                r[0] for r in con.execute(
-                                    f"SELECT DISTINCT player_id FROM read_parquet('{V6_PM_PARQUET}') WHERE team_name='India' AND match_format='{sql_escape(fmt)}' AND CAST(start_date AS VARCHAR) >= '{sql_escape(dyn_since)}' AND CAST(start_date AS VARCHAR) < '{sql_escape(before_date)}'"
-                                ).fetchall()
-                            )
-                        active_india = active_india[active_india["player_id"].isin(fmt_pids)].copy()
-                    if filter_inj:
-                        active_india = active_india[
-                            active_india.apply(lambda r: INDIA_POOL.is_player_available(r["canonical_name"], before_date, fmt), axis=1)
-                        ].copy()
-                    active_india = active_india.sort_values(["india_matches", "last_india_date"], ascending=[False, False])
-                    role_quotas = {"BATTER": 14, "WICKETKEEPER": 6, "ALLROUNDER": 10, "PACE_BOWLER": 14, "SPIN_BOWLER": 8}
-                    cand_df = pd.concat(
-                        [active_india[active_india["tactical_role"] == r].head(q) for r, q in role_quotas.items()]
-                    ).drop_duplicates("player_id").reset_index(drop=True)
-
-                if len(cand_df) < target_size:
-                    return self._send_json({"error": f"Only {len(cand_df)} candidate players available for target size {target_size}."}, 400)
-
-                # Pull most recent opponent Starting XI before_date (same format first, fallback any format) for real H2H graph!
-                opp_pids, opp_names, opp_match_info = [], [], None
-                if opponent and opponent != "NONE":
-                    opp_esc = sql_escape(opponent)
-                    bdate_esc = sql_escape(before_date)
-                    with db_lock:
-                        opp_mid_df = con.execute(f"""
-                            SELECT match_id, match_format, CAST(start_date AS VARCHAR) AS start_date
-                            FROM read_parquet('{V6_PM_PARQUET}')
-                            WHERE team_name = '{opp_esc}' AND CAST(start_date AS VARCHAR) < '{bdate_esc}'
-                            ORDER BY CASE WHEN match_format = '{sql_escape(fmt)}' THEN 0 ELSE 1 END ASC, start_date DESC
-                            LIMIT 1
-                        """).df()
-                        if len(opp_mid_df) > 0:
-                            ref_mid = str(opp_mid_df.iloc[0]["match_id"])
-                            opp_match_info = f"{opponent} XI from {str(opp_mid_df.iloc[0]['start_date'])[:10]} ({opp_mid_df.iloc[0]['match_format']}, match {ref_mid})"
-                            opp_df = con.execute(f"""
-                                SELECT f.player_id, pm.canonical_name
-                                FROM read_parquet('{V6_PM_PARQUET}') f
-                                JOIN dim_player_master pm ON f.player_id = pm.player_id
-                                WHERE f.match_id = '{sql_escape(ref_mid)}' AND f.team_name = '{opp_esc}'
-                                ORDER BY COALESCE(f.batting_position_clean, 99)
-                                LIMIT 11
-                            """).df()
-                            opp_pids = opp_df["player_id"].tolist()
-                            opp_names = opp_df["canonical_name"].tolist()
-
-                n_ind = len(cand_df)
-                cand_pids = cand_df["player_id"].tolist()
-                cand_names = cand_df["canonical_name"].tolist()
-                all_pids = cand_pids + opp_pids
-                all_names = cand_names + opp_names
-                all_teams = ["India"] * n_ind + [opponent or "Opponent"] * len(opp_pids)
-
-                seqs_s, ctxs_s, roles, _ = _fetch_v6_inputs(all_pids, before_date, fmt, target_match_id=None)
-                ei, ea, pair_meta, n_opp_edges = _fetch_bipartite_edges(all_pids, all_teams, before_date, match_id=None)
-                ens_out = _score_bipartite_ensemble(seqs_s, ctxs_s, roles, fmt, ei, ea)
-
-                raw_val = ens_out["raw_val"][:n_ind]
-                ratings = 50.0 + (raw_val - raw_val.min()) / (raw_val.max() - raw_val.min() + 1e-6) * 45.0
-                ind_emb = ens_out["mean_emb"][:n_ind]
-                lhb = torch.tensor(cand_df["is_lhb"].values)
-                bc = [{"PACE": 1, "SPIN": 2, "NONE": 0}.get(c, 0) for c in cand_df["bowling_class"].values]
-                S = EXP6_MODELS[0][1].extract_synergy_matrix(ind_emb, lhb, bc).numpy()
-
-                pr_ind = ens_out["pred_runs"][:n_ind]
-                pr_std = ens_out["runs_std"][:n_ind]
-                pw_ind = ens_out["pred_wkts"][:n_ind]
-                pw_std = ens_out["wkts_std"][:n_ind]
-
-                cand_df["pred_runs"] = np.round(pr_ind, 1)
-                cand_df["runs_std"] = np.round(pr_std, 2)
-                cand_df["pi90_low"] = np.round(np.maximum(0.0, pr_ind - PI90_HALFWIDTH), 1)
-                cand_df["pi90_high"] = np.round(pr_ind + PI90_HALFWIDTH, 1)
-                cand_df["pred_wkts"] = np.round(pw_ind, 2)
-                cand_df["wkts_std"] = np.round(pw_std, 3)
-                cand_df["model_rating"] = np.round(ratings, 1)
-                cand_df["in_official_squad"] = cand_df["player_id"].isin(SL_2026_OFFICIAL_SET)
-
-                top_attn_by_pid = {}
-                if len(opp_pids) > 0:
-                    for idx_p in range(n_ind):
-                        top_attn_by_pid[cand_pids[idx_p]] = _top_incoming_attention(
-                            idx_p, all_pids, all_names, all_teams, ens_out, pair_meta, top_k=2
-                        )
-                cand_df["top_h2h_attn"] = [top_attn_by_pid.get(p, []) for p in cand_pids]
-
-                opt = PlayingXIOptimizer(cand_df, ratings, S, synergy_weight=synergy_weight)
-                res = opt.solve(
-                    format_name=fmt,
-                    target_size=target_size,
-                    k_pace=k_pace,
-                    k_spin=k_spin,
-                    min_keepers=min_keepers,
-                    max_keepers=max_keepers,
-                    min_spec_batters=min_spec_batters,
-                    max_spec_batters=max_spec_batters,
-                    min_allrounders=min_allrounders,
-                    max_allrounders=max_allrounders,
-                    min_spec_bowlers=min_spec_bowlers,
-                    max_spec_bowlers=max_spec_bowlers,
-                    min_bowlers=min_bowlers,
-                    min_batters=min_batters,
-                    adaptive_clamp=not strict_bounds,
-                )
-                if res is None or (strict_bounds and not res.get("success", False)):
-                    return self._send_json({"error": res.get("error", "Infeasible MILP constraints") if res else "Not enough candidates"}, 400)
-
-                sel_cols = [
-                    "player_id", "canonical_name", "tactical_role", "bowling_class",
-                    "pred_runs", "runs_std", "pi90_low", "pi90_high",
-                    "pred_wkts", "wkts_std", "model_rating", "in_official_squad", "top_h2h_attn",
-                ]
-                sel = res["selected_xi"][sel_cols]
-                all_cands_sorted = cand_df[sel_cols].sort_values("model_rating", ascending=False)
-                official_overlap = int(sel["in_official_squad"].sum())
-                return self._send_json({
-                    "model_used": f"Exp 6 3-Seed BipartiteV6_GRU_GATCN (Role-MILP λ={synergy_weight:.2f})",
-                    "pool_mode": pool_mode,
-                    "candidate_pool_size": int(n_ind),
-                    "opponent_context": opp_match_info or "No opponent nodes selected (self-loop inference)",
-                    "graph_edges": int(n_opp_edges),
-                    "pi90_halfwidth": round(PI90_HALFWIDTH, 2),
-                    "objective_value": round(res["objective_value"], 2),
-                    "total_synergy": round(res["total_synergy"], 2),
-                    "role_tally": res.get("role_tally", {}),
-                    "official_squad_overlap": official_overlap,
-                    "selected": df_to_records(sel),
-                    "all_candidates": df_to_records(all_cands_sorted),
-                })
+            if path in ("/api/optimize_team", "/api/predict_future_match"):
+                flat = {k: vals[0] for k, vals in qs.items() if vals}
+                payload, code = _execute_future_team_pipeline(flat)
+                return self._send_json(payload, code)
 
             return self._send_json({"error": "Not found"}, 404)
         except Exception as e:
