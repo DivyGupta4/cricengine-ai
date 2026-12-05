@@ -15,7 +15,12 @@ import torch
 import torch.nn.functional as F
 
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-DATA_DIR = os.path.join(BASE_DIR, "data")
+_FALLBACK_LAKE = os.path.abspath(os.path.join(BASE_DIR, "..", "..", "data", "datalake"))
+DATA_DIR = os.environ.get("CRICENGINE_DATA_DIR") or (
+    os.path.join(BASE_DIR, "data")
+    if os.path.exists(os.path.join(BASE_DIR, "data", "curated"))
+    else _FALLBACK_LAKE
+)
 DB_PATH = os.path.join(DATA_DIR, "curated", "cricengine.duckdb")
 ENRICHED_PLAYER_PARQUET = os.path.join(DATA_DIR, "enrichment_v3b", "dim_player_master_enriched.parquet")
 FEATURE_PARQUET_V3B = os.path.join(DATA_DIR, "feature_store_v3b", "player_match", "**", "*.parquet")
@@ -98,9 +103,14 @@ def _load_exp6_ensemble():
     return models
 
 
+torch.set_num_threads(1)
 db_lock = threading.Lock()
 infer_lock = threading.Lock()
 con = duckdb.connect(DB_PATH, read_only=True)
+try:
+    con.execute("SET memory_limit='180MB'; SET threads=2;")
+except Exception:
+    pass
 EXP6_MODELS = _load_exp6_ensemble()
 CFG0 = EXP6_MODELS[0][2]["cfg"]
 SC0 = EXP6_MODELS[0][2]["scaler_stats"]
@@ -1310,6 +1320,9 @@ class DashboardHandler(BaseHTTPRequestHandler):
         qget = lambda k, d="": qs.get(k, [d])[0]
 
         try:
+            if path == "/health":
+                return self._send_json({"ok": True})
+
             if path == "/" or path == "/index.html":
                 return self._send_file(os.path.join(STATIC_DIR, "index.html"), "text/html; charset=utf-8")
 
@@ -1780,8 +1793,12 @@ class DashboardHandler(BaseHTTPRequestHandler):
 
 def main():
     port = int(os.environ.get("PORT", "8505"))
-    server = ThreadingHTTPServer(("127.0.0.1", port), DashboardHandler)
-    print(f"CricEngine AI Exp 6 Explorer running at http://127.0.0.1:{port}")
+    host = os.environ.get(
+        "HOST",
+        "0.0.0.0" if (os.environ.get("RAILWAY_ENVIRONMENT") or os.environ.get("PORT")) else "127.0.0.1",
+    )
+    server = ThreadingHTTPServer((host, port), DashboardHandler)
+    print(f"CricEngine AI Exp 6 Explorer running at http://{host}:{port}", flush=True)
     server.serve_forever()
 
 

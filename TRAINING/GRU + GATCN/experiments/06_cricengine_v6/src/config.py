@@ -7,7 +7,12 @@ class Config:
     SEED = 42
 
     PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
-    DATA_DIR = os.path.join(PROJECT_ROOT, "data")
+    _FALLBACK_LAKE = os.path.abspath(os.path.join(PROJECT_ROOT, "..", "..", "data", "datalake"))
+    DATA_DIR = os.environ.get("CRICENGINE_DATA_DIR") or (
+        os.path.join(PROJECT_ROOT, "data")
+        if os.path.exists(os.path.join(PROJECT_ROOT, "data", "curated"))
+        else _FALLBACK_LAKE
+    )
     CANONICAL_DB_PATH = os.path.join(DATA_DIR, "curated", "cricengine.duckdb")
     FEATURE_STORE_V3B = os.path.join(DATA_DIR, "feature_store_v3b")
     FEATURE_STORE_PATH = FEATURE_STORE_V3B

@@ -1,0 +1,21 @@
+.git
+.venv
+venv
+__pycache__
+*.pyc
+.DS_Store
+*.log
+*.duckdb.wal
+*.duckdb.tmp*
+data/raw_cricsheet
+docs
+professor_demo
+distribution
+cricengine-ai-dataset
+TRAINING/GRU + GATCN/experiments/01_*
+TRAINING/GRU + GATCN/experiments/02_*
+TRAINING/GRU + GATCN/experiments/03_*
+TRAINING/GRU + GATCN/experiments/04_*
+TRAINING/GRU + GATCN/experiments/05_*
+TRAINING/GRU + GATCN/checkpoints
+TRAINING/GRU + GATCN/results
